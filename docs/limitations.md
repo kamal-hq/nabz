@@ -1,0 +1,10 @@
+# Nabz Known Limitations (v1.0 MVP)
+
+1. **KSE-30 universe only**: Coverage is limited to the 30 constituents of the KSE-30 index plus the KSE-100 benchmark index. Mid-cap and small-cap PSX companies are not included in v1.0.
+2. **Annual financial statements only**: Financial-health snapshots use annual fiscal-year data only. Interim quarterly shifts or off-balance-sheet events after the latest fiscal year are not reflected in pillar scores.
+3. **Financial-sector companies excluded**: Commercial banks (7 constituents) and investment holding companies (`ENGROH`) are marked `Not Scored (Financial Sector)` in v1.0 because corporate debt-to-equity and current-ratio rules do not apply to deposit-taking or financial holding structures.
+4. **Pending annual-report balance-sheet entry**: Public PSX company pages provide annual `Sales` and `Profit after Taxation` only. Balance-sheet inputs (`total_equity`, `total_debt`, `current_assets`, `current_liabilities`, `total_assets`, `total_liabilities`) remain blank until a human fills them from audited annual reports (`docs/manual_financials_todo.md`). Non-financial companies therefore truthfully show `Insufficient Data` until at least 3 of 4 pillars are computable.
+5. **Absolute scoring thresholds**: v1.0 applies uniform thresholds across all non-financial sectors (`config/scoring.yaml`) without sector-relative normalization. Capital-intensive utilities, refineries, and cyclical sectors should be interpreted alongside sector context.
+6. **Unadjusted corporate actions flagged, not altered**: Historical daily price drops/jumps over 40% (for example bonus share ex-dates on `MARI` and `SYS`) are flagged in `docs/coverage.md` rather than retroactively adjusted.
+7. **No forecasting or price targets**: Nabz summarizes historical disclosures and daily market data strictly for educational use. It never projects future earnings, target prices, or creditworthiness.
+8. **Placeholder commercial inputs**: `config/pricing.yaml`, `config/assumptions.yaml`, `data/seed/keywords.csv`, and `config/design_tokens.json` contain placeholder values pending manual market research and Figma token synchronization.
