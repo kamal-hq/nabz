@@ -1,0 +1,30 @@
+# Source pack (not part of code repo)
+Nabz.docx
+
+# Secrets & env
+.env
+.env.*
+!.env.example
+
+# Raw cached downloads & generated SQLite DB
+data/raw/
+data/nabz.db
+*.db
+*.db-journal
+*.db-wal
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
