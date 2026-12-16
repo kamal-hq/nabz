@@ -90,8 +90,14 @@ def init_db(
     db_path: Path = DB_PATH,
     migrations_dir: Path = MIGRATIONS_DIR,
     universe_csv: Path | None = None,
+    financials_csv: Path | None = None,
 ) -> dict[str, int | list[str]]:
-    """Idempotently initialize the SQLite database and seed dim_company."""
+    """Idempotently initialize SQLite, seed dim_company, and load financials seed if present."""
     applied = apply_migrations(db_path=db_path, migrations_dir=migrations_dir)
     seeded = seed_universe(db_path=db_path, universe_csv=universe_csv)
+    fin_path = financials_csv or (SEED_DATA_DIR / "financials_seed.csv")
+    if universe_csv is None and fin_path.exists():
+        from nabz.ingest.loader import load_financials, read_financials_seed
+
+        load_financials(read_financials_seed(fin_path), db_path=db_path)
     return {"applied_migrations": applied, "seeded_companies": seeded}

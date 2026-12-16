@@ -1,0 +1,53 @@
+methodology_version: "1.0"
+
+excluded_financial_sectors:
+  exact:
+    - "COMMERCIAL BANKS"
+    - "INSURANCE"
+    - "INV. BANKS / INV. COS. / SECURITIES COS."
+    - "MODARABAS"
+    - "LEASING COMPANIES"
+    - "CLOSE - END MUTUAL FUND"
+    - "REAL ESTATE INVESTMENT TRUST"
+  keywords:
+    - "bank"
+    - "insurance"
+    - "modaraba"
+    - "leasing"
+    - "securities"
+    - "mutual fund"
+    - "reit"
+
+min_pillars_required: 3
+
+pillars:
+  leverage:
+    weight: 0.25
+    best: 0.25
+    worst: 2.0
+  liquidity:
+    weight: 0.25
+    best: 2.0
+    worst: 0.6
+  profitability:
+    weight: 0.25
+    net_margin_best: 0.20
+    net_margin_worst: 0.0
+    roe_best: 0.25
+    roe_worst: 0.0
+  trend:
+    weight: 0.25
+    cagr_best: 0.15
+    cagr_worst: -0.15
+    loss_year_cap: 40.0
+    window_years: 3
+
+bands:
+  healthy_min: 75.0
+  mixed_min: 50.0
+  labels:
+    healthy: "Healthy"
+    mixed: "Mixed"
+    stretched: "Stretched"
+    insufficient_data: "Insufficient Data"
+    not_scored_financial: "Not Scored (Financial Sector)"
