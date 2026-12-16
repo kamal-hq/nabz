@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-04",
+  "prev_date": "2026-12-03",
+  "kse100": {
+    "close": 173789.3,
+    "prev_close": 174242.79,
+    "pct_change": -0.26
+  },
+  "top_gainers": [
+    {
+      "symbol": "MEBL",
+      "name": "Meezan Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 545.07,
+      "pct_change": 2.81,
+      "volume": 1429716
+    },
+    {
+      "symbol": "ENGROH",
+      "name": "Engro Holdings Limited",
+      "sector": "INV. BANKS / INV. COS. / SECURITIES COS.",
+      "close": 300.18,
+      "pct_change": 1.81,
+      "volume": 1816634
+    },
+    {
+      "symbol": "HUBC",
+      "name": "The Hub Power Company Limited",
+      "sector": "POWER GENERATION & DISTRIBUTION",
+      "close": 213.84,
+      "pct_change": 1.6,
+      "volume": 5312469
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 342.87,
+      "pct_change": -10.0,
+      "volume": 1877785
+    },
+    {
+      "symbol": "MLCF",
+      "name": "Maple Leaf Cement Factory Limited",
+      "sector": "CEMENT",
+      "close": 100.94,
+      "pct_change": -6.18,
+      "volume": 39480238
+    },
+    {
+      "symbol": "FCCL",
+      "name": "Fauji Cement Company Limited",
+      "sector": "CEMENT",
+      "close": 58.32,
+      "pct_change": -5.4,
+      "volume": 32521010
+    }
+  ],
+  "best_sector": {
+    "sector": "INV. BANKS / INV. COS. / SECURITIES COS.",
+    "avg_pct_change": 1.81,
+    "count": 1
+  },
+  "worst_sector": {
+    "sector": "CEMENT",
+    "avg_pct_change": -3.69,
+    "count": 4
+  },
+  "unusual_volume": {
+    "symbol": "FCCL",
+    "volume": 32521010,
+    "avg_20d_volume": 8792951.0,
+    "ratio": 3.7
+  },
+  "term_of_the_day": {
+    "term": "Market Capitalization",
+    "definition": "Total rupee value of a company's listed shares calculated as share price multiplied by shares outstanding.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

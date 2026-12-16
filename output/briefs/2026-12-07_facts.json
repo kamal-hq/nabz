@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-07",
+  "prev_date": "2026-12-04",
+  "kse100": {
+    "close": 171835.65,
+    "prev_close": 173789.3,
+    "pct_change": -1.12
+  },
+  "top_gainers": [
+    {
+      "symbol": "NBP",
+      "name": "National Bank of Pakistan",
+      "sector": "COMMERCIAL BANKS",
+      "close": 175.62,
+      "pct_change": 1.32,
+      "volume": 3068905
+    },
+    {
+      "symbol": "DGKC",
+      "name": "D.G. Khan Cement Company Limited",
+      "sector": "CEMENT",
+      "close": 197.95,
+      "pct_change": 0.49,
+      "volume": 2321182
+    },
+    {
+      "symbol": "MEBL",
+      "name": "Meezan Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 546.75,
+      "pct_change": 0.31,
+      "volume": 1475636
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 327.66,
+      "pct_change": -4.44,
+      "volume": 20828369
+    },
+    {
+      "symbol": "PPL",
+      "name": "Pakistan Petroleum Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 210.23,
+      "pct_change": -3.82,
+      "volume": 7549978
+    },
+    {
+      "symbol": "OGDC",
+      "name": "Oil & Gas Development Company Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 296.62,
+      "pct_change": -3.33,
+      "volume": 6242430
+    }
+  ],
+  "best_sector": {
+    "sector": "CEMENT",
+    "avg_pct_change": -0.01,
+    "count": 4
+  },
+  "worst_sector": {
+    "sector": "OIL & GAS EXPLORATION COMPANIES",
+    "avg_pct_change": -2.34,
+    "count": 4
+  },
+  "unusual_volume": {
+    "symbol": "UBL",
+    "volume": 20828369,
+    "avg_20d_volume": 1187803.0,
+    "ratio": 17.5
+  },
+  "term_of_the_day": {
+    "term": "Fiscal Year",
+    "definition": "Twelve-month accounting period a company uses for annual financial statements and tax reporting.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-02",
+  "prev_date": "2026-12-01",
+  "kse100": {
+    "close": 177094.88,
+    "prev_close": 177581.48,
+    "pct_change": -0.27
+  },
+  "top_gainers": [
+    {
+      "symbol": "SYS",
+      "name": "Systems Limited",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 116.87,
+      "pct_change": 4.18,
+      "volume": 5751210
+    },
+    {
+      "symbol": "FATIMA",
+      "name": "Fatima Fertilizer Company Limited",
+      "sector": "FERTILIZER",
+      "close": 153.63,
+      "pct_change": 3.52,
+      "volume": 4019356
+    },
+    {
+      "symbol": "EFERT",
+      "name": "Engro Fertilizers Limited",
+      "sector": "FERTILIZER",
+      "close": 220.01,
+      "pct_change": 0.52,
+      "volume": 962081
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 448.68,
+      "pct_change": -2.42,
+      "volume": 1226147
+    },
+    {
+      "symbol": "MLCF",
+      "name": "Maple Leaf Cement Factory Limited",
+      "sector": "CEMENT",
+      "close": 105.25,
+      "pct_change": -2.05,
+      "volume": 3627549
+    },
+    {
+      "symbol": "ATRL",
+      "name": "Attock Refinery Limited",
+      "sector": "REFINERY",
+      "close": 900.97,
+      "pct_change": -1.28,
+      "volume": 338945
+    }
+  ],
+  "best_sector": {
+    "sector": "TECHNOLOGY & COMMUNICATION",
+    "avg_pct_change": 2.12,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "REFINERY",
+    "avg_pct_change": -1.85,
+    "count": 2
+  },
+  "unusual_volume": {
+    "symbol": "PTC",
+    "volume": 21091784,
+    "avg_20d_volume": 2608982.0,
+    "ratio": 8.1
+  },
+  "term_of_the_day": {
+    "term": "Net Profit Margin",
+    "definition": "Percentage of total revenue remaining as net profit after operating expenses financing costs and taxes.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

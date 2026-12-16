@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-14",
+  "prev_date": "2026-12-11",
+  "kse100": {
+    "close": 170202.88,
+    "prev_close": 170407.69,
+    "pct_change": -0.12
+  },
+  "top_gainers": [
+    {
+      "symbol": "PTC",
+      "name": "Pakistan Telecommunication Company Ltd",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 44.36,
+      "pct_change": 2.47,
+      "volume": 4942004
+    },
+    {
+      "symbol": "BAFL",
+      "name": "Bank Alfalah Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 58.33,
+      "pct_change": 2.08,
+      "volume": 2276684
+    },
+    {
+      "symbol": "MCB",
+      "name": "MCB Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 390.01,
+      "pct_change": 1.06,
+      "volume": 362449
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "SAZEW",
+      "name": "Sazgar Engineering Works Limited",
+      "sector": "AUTOMOBILE ASSEMBLER",
+      "close": 1303.6,
+      "pct_change": -4.09,
+      "volume": 460923
+    },
+    {
+      "symbol": "OGDC",
+      "name": "Oil & Gas Development Company Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 284.81,
+      "pct_change": -2.02,
+      "volume": 2799112
+    },
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 289.83,
+      "pct_change": -1.75,
+      "volume": 7901849
+    }
+  ],
+  "best_sector": {
+    "sector": "TECHNOLOGY & COMMUNICATION",
+    "avg_pct_change": 1.7,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "AUTOMOBILE ASSEMBLER",
+    "avg_pct_change": -4.09,
+    "count": 1
+  },
+  "unusual_volume": {
+    "symbol": "SAZEW",
+    "volume": 460923,
+    "avg_20d_volume": 135892.0,
+    "ratio": 3.4
+  },
+  "term_of_the_day": {
+    "term": "Circuit Breaker",
+    "definition": "Daily price band set by the exchange to pause extreme single-session swings up or down.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

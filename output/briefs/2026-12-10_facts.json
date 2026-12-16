@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-10",
+  "prev_date": "2026-12-09",
+  "kse100": {
+    "close": 170560.77,
+    "prev_close": 171934.69,
+    "pct_change": -0.8
+  },
+  "top_gainers": [
+    {
+      "symbol": "KEL",
+      "name": "K-Electric Limited",
+      "sector": "POWER GENERATION & DISTRIBUTION",
+      "close": 5.9,
+      "pct_change": 1.55,
+      "volume": 14451338
+    },
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 453.69,
+      "pct_change": 0.94,
+      "volume": 843295
+    },
+    {
+      "symbol": "SNGP",
+      "name": "Sui Northern Gas Pipelines Limited",
+      "sector": "OIL & GAS MARKETING COMPANIES",
+      "close": 87.13,
+      "pct_change": 0.52,
+      "volume": 434280
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 304.33,
+      "pct_change": -4.55,
+      "volume": 11854494
+    },
+    {
+      "symbol": "FCCL",
+      "name": "Fauji Cement Company Limited",
+      "sector": "CEMENT",
+      "close": 57.28,
+      "pct_change": -2.34,
+      "volume": 4031570
+    },
+    {
+      "symbol": "PTC",
+      "name": "Pakistan Telecommunication Company Ltd",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 43.69,
+      "pct_change": -1.91,
+      "volume": 794403
+    }
+  ],
+  "best_sector": {
+    "sector": "POWER GENERATION & DISTRIBUTION",
+    "avg_pct_change": 0.56,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "PHARMACEUTICALS",
+    "avg_pct_change": -1.83,
+    "count": 1
+  },
+  "unusual_volume": {
+    "symbol": "UBL",
+    "volume": 11854494,
+    "avg_20d_volume": 2376200.0,
+    "ratio": 5.0
+  },
+  "term_of_the_day": {
+    "term": "Capital Expenditure",
+    "definition": "Money spent on long-term assets such as machinery plants or network infrastructure.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

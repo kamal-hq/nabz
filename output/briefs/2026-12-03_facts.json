@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-03",
+  "prev_date": "2026-12-02",
+  "kse100": {
+    "close": 174242.79,
+    "prev_close": 177094.88,
+    "pct_change": -1.61
+  },
+  "top_gainers": [
+    {
+      "symbol": "FCCL",
+      "name": "Fauji Cement Company Limited",
+      "sector": "CEMENT",
+      "close": 61.65,
+      "pct_change": 3.2,
+      "volume": 11151865
+    },
+    {
+      "symbol": "MLCF",
+      "name": "Maple Leaf Cement Factory Limited",
+      "sector": "CEMENT",
+      "close": 107.59,
+      "pct_change": 2.22,
+      "volume": 14928222
+    },
+    {
+      "symbol": "SYS",
+      "name": "Systems Limited",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 118.84,
+      "pct_change": 1.69,
+      "volume": 2622265
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 380.97,
+      "pct_change": -10.0,
+      "volume": 1697893
+    },
+    {
+      "symbol": "BAFL",
+      "name": "Bank Alfalah Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 57.97,
+      "pct_change": -3.17,
+      "volume": 7905757
+    },
+    {
+      "symbol": "MCB",
+      "name": "MCB Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 391.98,
+      "pct_change": -3.16,
+      "volume": 327628
+    }
+  ],
+  "best_sector": {
+    "sector": "CEMENT",
+    "avg_pct_change": 1.78,
+    "count": 4
+  },
+  "worst_sector": {
+    "sector": "COMMERCIAL BANKS",
+    "avg_pct_change": -3.83,
+    "count": 7
+  },
+  "unusual_volume": {
+    "symbol": "MEBL",
+    "volume": 3164284,
+    "avg_20d_volume": 695480.0,
+    "ratio": 4.5
+  },
+  "term_of_the_day": {
+    "term": "Free Float",
+    "definition": "Shares of a listed company that are available for public trading rather than held by sponsors or government.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

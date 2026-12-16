@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-15",
+  "prev_date": "2026-12-14",
+  "kse100": {
+    "close": 170163.52,
+    "prev_close": 170202.88,
+    "pct_change": -0.02
+  },
+  "top_gainers": [
+    {
+      "symbol": "EFERT",
+      "name": "Engro Fertilizers Limited",
+      "sector": "FERTILIZER",
+      "close": 222.96,
+      "pct_change": 1.58,
+      "volume": 1653998
+    },
+    {
+      "symbol": "NBP",
+      "name": "National Bank of Pakistan",
+      "sector": "COMMERCIAL BANKS",
+      "close": 178.1,
+      "pct_change": 1.04,
+      "volume": 1948129
+    },
+    {
+      "symbol": "LUCK",
+      "name": "Lucky Cement Limited",
+      "sector": "CEMENT",
+      "close": 419.3,
+      "pct_change": 0.55,
+      "volume": 565910
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "PAEL",
+      "name": "Pak Elektron Limited",
+      "sector": "CABLE & ELECTRICAL GOODS",
+      "close": 29.7,
+      "pct_change": -7.1,
+      "volume": 16617779
+    },
+    {
+      "symbol": "SAZEW",
+      "name": "Sazgar Engineering Works Limited",
+      "sector": "AUTOMOBILE ASSEMBLER",
+      "close": 1259.48,
+      "pct_change": -3.38,
+      "volume": 343385
+    },
+    {
+      "symbol": "KEL",
+      "name": "K-Electric Limited",
+      "sector": "POWER GENERATION & DISTRIBUTION",
+      "close": 5.65,
+      "pct_change": -2.25,
+      "volume": 15605311
+    }
+  ],
+  "best_sector": {
+    "sector": "FERTILIZER",
+    "avg_pct_change": 0.55,
+    "count": 3
+  },
+  "worst_sector": {
+    "sector": "CABLE & ELECTRICAL GOODS",
+    "avg_pct_change": -7.1,
+    "count": 1
+  },
+  "unusual_volume": {
+    "symbol": "PAEL",
+    "volume": 16617779,
+    "avg_20d_volume": 2676553.0,
+    "ratio": 6.2
+  },
+  "term_of_the_day": {
+    "term": "Net Profit Margin",
+    "definition": "Percentage of total revenue remaining as net profit after operating expenses financing costs and taxes.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

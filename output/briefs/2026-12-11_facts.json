@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-11",
+  "prev_date": "2026-12-10",
+  "kse100": {
+    "close": 170407.69,
+    "prev_close": 170560.77,
+    "pct_change": -0.09
+  },
+  "top_gainers": [
+    {
+      "symbol": "MLCF",
+      "name": "Maple Leaf Cement Factory Limited",
+      "sector": "CEMENT",
+      "close": 103.68,
+      "pct_change": 3.41,
+      "volume": 10479264
+    },
+    {
+      "symbol": "FCCL",
+      "name": "Fauji Cement Company Limited",
+      "sector": "CEMENT",
+      "close": 58.88,
+      "pct_change": 2.79,
+      "volume": 16427561
+    },
+    {
+      "symbol": "DGKC",
+      "name": "D.G. Khan Cement Company Limited",
+      "sector": "CEMENT",
+      "close": 202.69,
+      "pct_change": 2.1,
+      "volume": 3033546
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 436.42,
+      "pct_change": -3.81,
+      "volume": 711584
+    },
+    {
+      "symbol": "SAZEW",
+      "name": "Sazgar Engineering Works Limited",
+      "sector": "AUTOMOBILE ASSEMBLER",
+      "close": 1359.22,
+      "pct_change": -3.34,
+      "volume": 395076
+    },
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 294.99,
+      "pct_change": -3.07,
+      "volume": 15160667
+    }
+  ],
+  "best_sector": {
+    "sector": "CEMENT",
+    "avg_pct_change": 2.32,
+    "count": 4
+  },
+  "worst_sector": {
+    "sector": "AUTOMOBILE ASSEMBLER",
+    "avg_pct_change": -3.34,
+    "count": 1
+  },
+  "unusual_volume": {
+    "symbol": "UBL",
+    "volume": 15160667,
+    "avg_20d_volume": 2882939.0,
+    "ratio": 5.3
+  },
+  "term_of_the_day": {
+    "term": "Gross Margin",
+    "definition": "Gross profit divided by revenue showing core production profitability before overhead and taxes.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-09",
+  "prev_date": "2026-12-08",
+  "kse100": {
+    "close": 171934.69,
+    "prev_close": 171657.91,
+    "pct_change": 0.16
+  },
+  "top_gainers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 449.48,
+      "pct_change": 3.43,
+      "volume": 2378428
+    },
+    {
+      "symbol": "SYS",
+      "name": "Systems Limited",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 120.08,
+      "pct_change": 2.69,
+      "volume": 5817098
+    },
+    {
+      "symbol": "PTC",
+      "name": "Pakistan Telecommunication Company Ltd",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 44.54,
+      "pct_change": 2.39,
+      "volume": 2734406
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "FATIMA",
+      "name": "Fatima Fertilizer Company Limited",
+      "sector": "FERTILIZER",
+      "close": 150.07,
+      "pct_change": -1.98,
+      "volume": 727895
+    },
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 318.85,
+      "pct_change": -1.68,
+      "volume": 6901860
+    },
+    {
+      "symbol": "LUCK",
+      "name": "Lucky Cement Limited",
+      "sector": "CEMENT",
+      "close": 416.87,
+      "pct_change": -0.57,
+      "volume": 363295
+    }
+  ],
+  "best_sector": {
+    "sector": "TECHNOLOGY & COMMUNICATION",
+    "avg_pct_change": 2.54,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "FERTILIZER",
+    "avg_pct_change": -0.46,
+    "count": 3
+  },
+  "unusual_volume": {
+    "symbol": "SYS",
+    "volume": 5817098,
+    "avg_20d_volume": 1562916.0,
+    "ratio": 3.7
+  },
+  "term_of_the_day": {
+    "term": "Rights Issue",
+    "definition": "Offer allowing existing shareholders to subscribe for new shares at a stated price in proportion to current holdings.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

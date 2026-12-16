@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-08",
+  "prev_date": "2026-12-07",
+  "kse100": {
+    "close": 171657.91,
+    "prev_close": 171835.65,
+    "pct_change": -0.1
+  },
+  "top_gainers": [
+    {
+      "symbol": "KEL",
+      "name": "K-Electric Limited",
+      "sector": "POWER GENERATION & DISTRIBUTION",
+      "close": 5.79,
+      "pct_change": 1.22,
+      "volume": 24526875
+    },
+    {
+      "symbol": "LUCK",
+      "name": "Lucky Cement Limited",
+      "sector": "CEMENT",
+      "close": 419.27,
+      "pct_change": 0.95,
+      "volume": 540652
+    },
+    {
+      "symbol": "NBP",
+      "name": "National Bank of Pakistan",
+      "sector": "COMMERCIAL BANKS",
+      "close": 176.98,
+      "pct_change": 0.77,
+      "volume": 2085743
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 434.59,
+      "pct_change": -2.22,
+      "volume": 518760
+    },
+    {
+      "symbol": "PAEL",
+      "name": "Pak Elektron Limited",
+      "sector": "CABLE & ELECTRICAL GOODS",
+      "close": 32.39,
+      "pct_change": -1.49,
+      "volume": 2677700
+    },
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 324.31,
+      "pct_change": -1.02,
+      "volume": 4381953
+    }
+  ],
+  "best_sector": {
+    "sector": "POWER GENERATION & DISTRIBUTION",
+    "avg_pct_change": 0.8,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "CABLE & ELECTRICAL GOODS",
+    "avg_pct_change": -1.49,
+    "count": 1
+  },
+  "unusual_volume": {
+    "symbol": "KEL",
+    "volume": 24526875,
+    "avg_20d_volume": 10608183.0,
+    "ratio": 2.3
+  },
+  "term_of_the_day": {
+    "term": "Trading Volume",
+    "definition": "Total number of shares traded during a single exchange session.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}
