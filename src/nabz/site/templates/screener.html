@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>KSE-30 Screener</h1>
+<p class="muted">Filter and sort KSE-30 constituents client-side from exported snapshot data.</p>
+
+<section class="card" style="margin-bottom: 24px;">
+  <div class="controls">
+    <label class="skip-link" for="screener-search">Search symbol or name</label>
+    <input id="screener-search" type="text" placeholder="Search symbol or company...">
+    <label class="skip-link" for="screener-sector">Filter by sector</label>
+    <select id="screener-sector">
+      <option value="">All Sectors</option>
+    </select>
+    <label class="skip-link" for="screener-band">Filter by band</label>
+    <select id="screener-band">
+      <option value="">All Bands</option>
+    </select>
+    <label class="skip-link" for="screener-sort">Sort by</label>
+    <select id="screener-sort">
+      <option value="symbol:asc">Symbol (A-Z)</option>
+      <option value="total_score:desc">Total Score (High-Low)</option>
+      <option value="trend_score:desc">Trend Score (High-Low)</option>
+      <option value="latest_close:desc">Latest Close (High-Low)</option>
+    </select>
+  </div>
+
+  <div class="table-wrap">
+    <table id="screener-table">
+      <thead>
+        <tr>
+          <th>Symbol</th>
+          <th>Company</th>
+          <th>Sector</th>
+          <th>Latest Close (PKR)</th>
+          <th>Trend</th>
+          <th>Total Score</th>
+          <th>Band</th>
+        </tr>
+      </thead>
+      <tbody id="screener-tbody">
+        <tr><td colspan="7" class="muted">Loading screener data...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Saved Screens (Student Plan Placeholder)</h2>
+  <p class="muted">
+    Locked in illustration mode: custom saved screener presets and CSV exports are planned for the
+    Student tier (PKR 299/month placeholder). All public filtering above remains open to everyone in the MVP.
+  </p>
+  <a class="btn btn-secondary" href="{{ root_prefix }}pricing/index.html">Compare Illustrative Plans</a>
+</section>
+
+<script src="{{ root_prefix }}assets/screener.js" defer></script>
+{% endblock %}

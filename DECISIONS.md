@@ -25,3 +25,8 @@ Every key decision, data-source discovery, fallback, and assumption made during 
 - **Design tokens & AA contrast**: `config/design_tokens.json` uses the Component 2 editorial palette (`Ink #101820`, `Paper #F6F3EC`, `Surface #FFFFFF`, `Pulse #E4572E`, `Teal #0F6B63`, `Line #E3DED3`) with AA-compliant text variants (`muted #555D6B`, `pulse_text #B83B18`, `up_text #0E6B47`, `down_text #A62626`) for small text on warm paper/white surfaces; marked `PLACEHOLDER_PRE_FIGMA_SYNC`.
 - **Glossary status**: `data/seed/glossary.csv` contains 30 plain-English PSX/finance terms, all marked `needs_human_review` and checked against public-copy lint rules.
 - **Unusual volume threshold**: Unusual volume requires at least 5 prior trading sessions and flags the highest-ratio universe constituent with `volume > 2.0 * trailing_20d_average`.
+
+## Phase 5 — Static Website & Public-Copy Lint
+- **Portable relative paths**: Generated HTML pages use relative `root_prefix` links (`./`, `../`, `../../`) so the static bundle works cleanly on GitHub Pages project subpaths and local previews without hard-coded domain roots.
+- **Zero-dependency Markdown & charts**: Implemented a pure-Python Markdown renderer (`markdown_render.py`) for `METHODOLOGY.md` and inline SVG sparklines (`charts.py`) instead of adding client-side JS chart libraries.
+- **Placeholder pricing, keywords, and disabled integrations**: `config/pricing.yaml` and `data/seed/keywords.csv` are marked `PLACEHOLDER`; `WAITLIST_FORM_ACTION` and `ANALYTICS_ID` stay disabled unless configured in `.env`.

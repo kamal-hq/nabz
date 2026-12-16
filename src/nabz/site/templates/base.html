@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description }}">
+  {% if meta_keywords %}<meta name="keywords" content="{{ meta_keywords }}">{% endif %}
+  <meta property="og:title" content="{{ page_title }}">
+  <meta property="og:description" content="{{ meta_description }}">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="{{ root_prefix }}assets/style.css">
+  {% if analytics_id %}
+  <!-- Analytics configured via ANALYTICS_ID={{ analytics_id }} (snippet disabled in MVP) -->
+  {% else %}
+  <!-- Analytics placeholder disabled; set ANALYTICS_ID env var to configure later -->
+  {% endif %}
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="disclaimer-strip">
+    <div class="container">{{ disclaimer }}</div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="{{ root_prefix }}index.html">
+        <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true">
+          <polyline fill="none" stroke="#E4572E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+            points="1,11 7,11 10,4 14,17 18,8 21,11 27,11" />
+        </svg>
+        <span>nabz</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="{{ root_prefix }}screener/index.html">Screener</a></li>
+          <li><a href="{{ root_prefix }}companies/index.html">Companies</a></li>
+          <li><a href="{{ root_prefix }}sectors/index.html">Sectors</a></li>
+          <li><a href="{{ root_prefix }}briefs/index.html">Daily Briefs</a></li>
+          <li><a href="{{ root_prefix }}methodology/index.html">Methodology</a></li>
+          <li><a href="{{ root_prefix }}pricing/index.html">Pricing</a></li>
+          <li><a href="{{ root_prefix }}about/index.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>nabz</strong> — Open educational PSX market intelligence for Pakistani students and early-career analysts.</p>
+      <p>{{ disclaimer }}</p>
+    </div>
+  </footer>
+</body>
+</html>

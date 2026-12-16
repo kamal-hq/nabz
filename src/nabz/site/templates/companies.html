@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>KSE-30 Companies</h1>
+<p class="muted">Select any KSE-30 constituent to inspect its financial-health snapshot, inputs, and price history.</p>
+<div class="grid grid-3">
+  {% for c in companies %}
+  <article class="card">
+    <h2 style="margin-bottom: 4px;"><a href="{{ root_prefix }}companies/{{ c.symbol }}/index.html">{{ c.symbol }}</a></h2>
+    <p style="margin-bottom: 8px;">{{ c.name }}</p>
+    <p class="muted" style="font-size: 0.875rem;">{{ c.sector }}</p>
+    <p>
+      <span class="badge {{ c.badge_class }}">{{ c.badge_icon }} {{ c.band }}</span>
+      {% if c.total_score is not none %}
+      <span class="mono" style="margin-left: 8px;">{{ "%.2f"|format(c.total_score) }}</span>
+      {% endif %}
+    </p>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<article class="card">
+  <h1>About Nabz</h1>
+  <p>
+    Nabz (Urdu for <em>pulse</em>) is an open, educational market-intelligence project focused on the
+    Pakistan Stock Exchange (PSX). It helps business and finance students and early-career analysts
+    read daily market moves and inspect transparent company financial-health ratios without noise.
+  </p>
+  <h2>Core Commitments</h2>
+  <ul>
+    <li><strong>No invented numbers:</strong> Every metric traces to an explicit database record or is shown as Missing.</li>
+    <li><strong>Transparent rules:</strong> All scoring thresholds live in <code>config/scoring.yaml</code> and are explained in plain language.</li>
+    <li><strong>Neutral educational copy:</strong> Nabz provides zero investment advice, zero target prices, and zero credit ratings.</li>
+  </ul>
+  <h2>Key Limitations (v1.0 MVP)</h2>
+  <ul>
+    <li>Covers KSE-30 constituents only.</li>
+    <li>Uses annual financial statements only; financial-sector entities are excluded in v1.0.</li>
+    <li>Uses absolute corporate ratio thresholds without sector normalization or forecasting.</li>
+  </ul>
+  <p class="muted">{{ disclaimer }}</p>
+</article>
+{% endblock %}

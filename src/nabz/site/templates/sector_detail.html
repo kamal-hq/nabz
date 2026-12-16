@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="muted"><a href="{{ root_prefix }}sectors/index.html">Sectors</a> / {{ sector.name }}</p>
+<h1>{{ sector.name }}</h1>
+<div class="grid grid-3">
+  {% for c in sector.companies %}
+  <article class="card">
+    <h3><a href="{{ root_prefix }}companies/{{ c.symbol }}/index.html">{{ c.symbol }}</a></h3>
+    <p>{{ c.name }}</p>
+    <p><span class="badge {{ c.badge_class }}">{{ c.badge_icon }} {{ c.band }}</span></p>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

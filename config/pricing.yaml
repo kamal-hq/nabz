@@ -1,0 +1,46 @@
+status: "PLACEHOLDER"
+currency: "PKR"
+mvp_notice: "All MVP features and snapshots are publicly accessible at no charge. Tier pricing and saved features below are PLACEHOLDER values pending market research."
+
+tiers:
+  - id: "free"
+    name: "Free"
+    price_monthly_pkr: 0
+    price_label: "PKR 0 / month (PLACEHOLDER)"
+    tagline: "Daily market brief and public KSE-30 company snapshots."
+    cta_label: "Browse Snapshots"
+    cta_href: "/screener/"
+    highlighted: false
+    features:
+      - "Daily WhatsApp PSX market brief"
+      - "Public KSE-30 company snapshot pages"
+      - "Transparent v1.0 methodology documentation"
+      - "Educational glossary and sector views"
+
+  - id: "student"
+    name: "Student"
+    price_monthly_pkr: 299
+    price_label: "PKR 299 / month (PLACEHOLDER)"
+    tagline: "Built for business and finance students tracking PSX coursework."
+    cta_label: "Explore Student Plan"
+    cta_href: "/#waitlist"
+    highlighted: true
+    features:
+      - "Everything in Free"
+      - "Saved custom screener filters (illustrative)"
+      - "Full 5-year financial inputs CSV export (illustrative)"
+      - "Campus study-pack brief archive"
+
+  - id: "pro"
+    name: "Pro"
+    price_monthly_pkr: 1499
+    price_label: "PKR 1,499 / month (PLACEHOLDER)"
+    tagline: "Designed for early-career analysts needing faster workflow exports."
+    cta_label: "Switch to Pro"
+    cta_href: "/#waitlist"
+    highlighted: false
+    features:
+      - "Everything in Student"
+      - "Extended multi-company comparison exports (illustrative)"
+      - "Data-quality and trading-gap audit logs (illustrative)"
+      - "Priority feature feedback channel"

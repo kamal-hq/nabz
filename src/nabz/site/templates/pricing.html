@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Pricing Tiers</h1>
+<p class="muted">{{ pricing.mvp_notice }}</p>
+<div class="grid grid-3">
+  {% for tier in pricing.tiers %}
+  <article class="card {% if tier.highlighted %}card-highlight{% endif %}">
+    <h2>{{ tier.name }}</h2>
+    <p class="mono"><strong>{{ tier.price_label }}</strong></p>
+    <p class="muted">{{ tier.tagline }}</p>
+    <ul>
+      {% for feat in tier.features %}
+      <li>{{ feat }}</li>
+      {% endfor %}
+    </ul>
+    <a class="btn {% if tier.highlighted %}btn-primary{% else %}btn-secondary{% endif %}" href="{{ root_prefix }}{{ tier.cta_href.lstrip('/') }}">{{ tier.cta_label }}</a>
+  </article>
+  {% endfor %}
+</div>
+{% endblock %}

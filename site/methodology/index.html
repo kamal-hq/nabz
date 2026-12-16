@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Methodology v1.0 — Nabz</title>
+  <meta name="description" content="Plain-language guide to the Nabz 4-pillar financial-health score.">
+  <meta name="keywords" content="PSX financial health score methodology, corporate ratio scoring Pakistan">
+  <meta property="og:title" content="Methodology v1.0 — Nabz">
+  <meta property="og:description" content="Plain-language guide to the Nabz 4-pillar financial-health score.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+  <!-- Analytics placeholder disabled; set ANALYTICS_ID env var to configure later -->
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="disclaimer-strip">
+    <div class="container">Educational information only. Not investment advice. Not a credit rating.</div>
+  </div>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand-link" href="../index.html">
+        <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true">
+          <polyline fill="none" stroke="#E4572E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+            points="1,11 7,11 10,4 14,17 18,8 21,11 27,11" />
+        </svg>
+        <span>nabz</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../screener/index.html">Screener</a></li>
+          <li><a href="../companies/index.html">Companies</a></li>
+          <li><a href="../sectors/index.html">Sectors</a></li>
+          <li><a href="../briefs/index.html">Daily Briefs</a></li>
+          <li><a href="../methodology/index.html">Methodology</a></li>
+          <li><a href="../pricing/index.html">Pricing</a></li>
+          <li><a href="../about/index.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    
+<article class="card">
+  <h1>Nabz Financial-Health Snapshot Methodology (v1.0)</h1>
+<p><strong>Educational information only. Not investment advice. Not a credit rating.</strong></p>
+<hr>
+<h2>1. Purpose and Scope</h2>
+<p>The Nabz Financial-Health Snapshot summarizes a company's published annual financial statements into a single transparent <strong>0–100 score</strong> across four equal-weight pillars (<strong>25% each</strong>):</p>
+<ol>
+<li><strong>Leverage</strong> (solvency and debt burden)</li>
+<li><strong>Liquidity</strong> (short-term bill-paying cushion)</li>
+<li><strong>Profitability</strong> (margins and return on shareholders' equity)</li>
+<li><strong>Trend</strong> (3-year net profit growth consistency)</li>
+</ol>
+<h3>Who is scored in v1.0?</h3>
+<ul>
+<li><strong>Included</strong>: Non-financial companies in the KSE-30 universe.</li>
+<li><strong>Excluded (<code>Not Scored (Financial Sector)</code>)</strong>: Commercial banks, insurers, modarabas, leasing firms, investment banks/holding companies, and securities firms. Financial institutions hold customer deposits or policy reserves as core operating liabilities, so standard corporate debt-to-equity and current ratios do not apply to them.</li>
+</ul>
+<hr>
+<h2>2. How Linear Scoring Works</h2>
+<p>Every pillar maps a financial ratio onto a <strong>0 to 100</strong> scale using two fixed thresholds stored in <code>config/scoring.yaml</code>:</p>
+<ul>
+<li>At or beyond the <strong>best threshold</strong> -&gt; <strong>100</strong></li>
+<li>At or beyond the <strong>worst threshold</strong> -&gt; <strong>0</strong></li>
+<li>Between the two thresholds -&gt; <strong>straight-line (linear) interpolation</strong></li>
+</ul>
+<p>For metrics where <strong>higher is better</strong> (for example, Current Ratio):</p>
+<pre class="formula-block"><code>\text{Score} = \text{clamp}\left(\frac{\text{Value} - \text{Worst}}{\text{Best} - \text{Worst}} \times 100,\ 0,\ 100\right)</code></pre>
+<p>For metrics where <strong>lower is better</strong> (for example, Debt-to-Equity):</p>
+<pre class="formula-block"><code>\text{Score} = \text{clamp}\left(\frac{\text{Worst} - \text{Value}}{\text{Worst} - \text{Best}} \times 100,\ 0,\ 100\right)</code></pre>
+<hr>
+<h2>3. The Four Pillars (25% Weight Each)</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Pillar</th>
+<th>Formula</th>
+<th>Best Threshold (100)</th>
+<th>Worst Threshold (0)</th>
+<th>Special Rules</th>
+</tr></thead><tbody>
+<tr>
+<td><strong>Leverage</strong></td>
+<td><code>total_debt / total_equity</code></td>
+<td><code>&lt;= 0.25x</code></td>
+<td><code>&gt;= 2.00x</code></td>
+<td>If <code>total_equity &lt;= 0</code>, score = <code>0.0</code></td>
+</tr>
+<tr>
+<td><strong>Liquidity</strong></td>
+<td><code>current_assets / current_liabilities</code></td>
+<td><code>&gt;= 2.00x</code></td>
+<td><code>&lt;= 0.60x</code></td>
+<td>If <code>current_liabilities &lt;= 0</code> and <code>current_assets &gt; 0</code>, score = <code>100.0</code></td>
+</tr>
+<tr>
+<td><strong>Profitability</strong></td>
+<td>Average of Net Margin score and ROE score</td>
+<td>Net Margin <code>&gt;= 20%</code>, ROE <code>&gt;= 25%</code></td>
+<td>Net Margin <code>&lt;= 0%</code>, ROE <code>&lt;= 0%</code></td>
+<td>If <code>revenue &lt;= 0</code>, pillar is missing; if <code>total_equity &lt;= 0</code>, ROE sub-score = <code>0.0</code></td>
+</tr>
+<tr>
+<td><strong>Trend</strong></td>
+<td>3-year Net Profit CAGR (<code>FY_t</code> vs <code>FY_{t-3}</code>)</td>
+<td><code>&gt;= +15%</code></td>
+<td><code>&lt;= -15%</code></td>
+<td>Any loss year (<code>net_profit &lt;= 0</code>) in the 4-year window caps the pillar at <code>40.0</code>; latest-year loss -&gt; <code>0.0</code></td>
+</tr>
+</tbody></table></div>
+<p>All monetary inputs are stored in <strong>PKR thousands (<code>'000</code>)</strong>. Ratios cancel out units, so keeping all items in PKR <code>'000</code> is self-consistent.</p>
+<hr>
+<h2>4. Worked Example (First-Year Student Walkthrough)</h2>
+<p>Suppose a cement company has the following audited annual figures (PKR <code>'000</code>):</p>
+<ul>
+<li><strong>Latest FY2025</strong>: Revenue = <code>100,000,000</code>, Net Profit = <code>15,000,000</code>, Total Equity = <code>80,000,000</code>, Total Debt = <code>30,000,000</code>, Current Assets = <code>45,000,000</code>, Current Liabilities = <code>25,000,000</code>.</li>
+<li><strong>Net Profit History</strong>: FY2022 = <code>10,000,000</code>, FY2023 = <code>11,500,000</code>, FY2024 = <code>13,000,000</code>, FY2025 = <code>15,000,000</code>.</li>
+</ul>
+<p>Step-by-step:</p>
+<ol>
+<li><strong>Leverage</strong>:</li>
+</ol>
+<pre class="formula-block"><code>\text{Debt / Equity} = \frac{30,000,000}{80,000,000} = 0.375</code></pre>
+<pre class="formula-block"><code>\text{Score} = \frac{2.00 - 0.375}{2.00 - 0.25} \times 100 = \frac{1.625}{1.75} \times 100 = 92.86</code></pre>
+<ol>
+<li><strong>Liquidity</strong>:</li>
+</ol>
+<pre class="formula-block"><code>\text{Current Ratio} = \frac{45,000,000}{25,000,000} = 1.80</code></pre>
+<pre class="formula-block"><code>\text{Score} = \frac{1.80 - 0.60}{2.00 - 0.60} \times 100 = \frac{1.20}{1.40} \times 100 = 85.71</code></pre>
+<ol>
+<li><strong>Profitability</strong>:</li>
+</ol>
+<ul>
+<li>Net Margin = $15,000,000 / 100,000,000 = 15.0\%$ -&gt; $(0.15 - 0.0) / (0.20 - 0.0) \times 100 = 75.00$</li>
+<li>ROE = $15,000,000 / 80,000,000 = 18.75\%$ -&gt; $(0.1875 - 0.0) / (0.25 - 0.0) \times 100 = 75.00$</li>
+<li>Pillar Score = $(75.00 + 75.00) / 2 = 75.00$</li>
+</ul>
+<ol>
+<li><strong>Trend</strong>:</li>
+</ol>
+<pre class="formula-block"><code>\text{3Y CAGR} = \left(\frac{15,000,000}{10,000,000}\right)^{1/3} - 1 = 14.47\%</code></pre>
+<pre class="formula-block"><code>\text{Score} = \frac{0.1447 - (-0.15)}{0.15 - (-0.15)} \times 100 = 98.24</code></pre>
+<p>No loss year occurred in FY2022–FY2025, so no cap applies.</p>
+<ol>
+<li><strong>Total Score &amp; Band</strong>:</li>
+</ol>
+<pre class="formula-block"><code>\text{Total} = \frac{92.86 + 85.71 + 75.00 + 98.24}{4} = 87.95 \rightarrow \mathbf{Healthy}</code></pre>
+<hr>
+<h2>5. Missing Data &amp; Edge Cases</h2>
+<p>Nabz <strong>never</strong> guesses or fills in missing financial figures:</p>
+<ul>
+<li><strong>Minimum 3 Pillars</strong>: If at least 3 of the 4 pillars are computable, the total score is the average of the available pillars. If fewer than 3 pillars are computable, the company receives <code>Insufficient Data</code>.</li>
+<li><strong>Negative or Zero Equity</strong>: Signals severe balance-sheet stress. Leverage scores <code>0.0</code>, and the ROE component of Profitability scores <code>0.0</code> (avoiding meaningless positive ratios from dividing a loss by negative equity).</li>
+<li><strong>Zero Revenue</strong>: Net margin is mathematically undefined, so the Profitability pillar is marked missing.</li>
+<li><strong>Loss Years in Trend</strong>:</li>
+<li>If the latest fiscal year has <code>net_profit &lt;= 0</code>, Trend scores <code>0.0</code>.</li>
+<li>If the base year (<code>t-3</code>) has <code>net_profit &lt;= 0</code> and the latest year is profitable, CAGR is undefined and the turnaround is capped at <code>40.0</code>.</li>
+<li>If an intermediate year (<code>t-2</code> or <code>t-1</code>) has a loss, the calculated CAGR score is capped at <code>40.0</code>.</li>
+</ul>
+<hr>
+<h2>6. Descriptive Bands (Not a Credit Rating)</h2>
+<div class="table-wrap"><table><thead><tr>
+<th>Total Score</th>
+<th>Band</th>
+<th>Meaning</th>
+</tr></thead><tbody>
+<tr>
+<td><code>75.0 – 100.0</code></td>
+<td><strong>Healthy</strong></td>
+<td>Strong ratios across the computed pillars relative to fixed v1.0 thresholds</td>
+</tr>
+<tr>
+<td><code>50.0 – 74.99</code></td>
+<td><strong>Mixed</strong></td>
+<td>Moderate financial ratios or uneven performance across pillars</td>
+</tr>
+<tr>
+<td><code>0.0 – 49.99</code></td>
+<td><strong>Stretched</strong></td>
+<td>Weak ratios on leverage, liquidity, profitability, or earnings trend</td>
+</tr>
+<tr>
+<td><code>&lt; 3 pillars</code></td>
+<td><strong>Insufficient Data</strong></td>
+<td>Required annual report fields have not yet been verified and loaded</td>
+</tr>
+<tr>
+<td>Financial sector</td>
+<td><strong>Not Scored (Financial Sector)</strong></td>
+<td>Excluded from v1.0 corporate ratio framework</td>
+</tr>
+</tbody></table></div>
+<hr>
+<p><em>Educational information only. Not investment advice. Not a credit rating.</em></p>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p><strong>nabz</strong> — Open educational PSX market intelligence for Pakistani students and early-career analysts.</p>
+      <p>Educational information only. Not investment advice. Not a credit rating.</p>
+    </div>
+  </footer>
+</body>
+</html>

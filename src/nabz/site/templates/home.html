@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card" style="margin-bottom: 24px;">
+  <p class="accent" style="font-weight: 600; font-size: 0.875rem;">PAKISTAN MARKET INTELLIGENCE</p>
+  <h1>Plain-language PSX market intelligence, built for students and early-career analysts.</h1>
+  <p class="muted" style="max-width: 68ch;">
+    Nabz pairs a concise daily WhatsApp PSX market brief with transparent 0–100 financial-health
+    snapshots across the KSE-30 universe. Every number traces directly to a stored database row.
+  </p>
+  <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+    <a class="btn btn-primary" href="{{ root_prefix }}screener/index.html">Explore KSE-30 Screener</a>
+    <a class="btn btn-secondary" href="{{ root_prefix }}methodology/index.html">Read Methodology v1.0</a>
+  </div>
+</section>
+
+<section style="margin-bottom: 24px;">
+  <h2>How Nabz Works</h2>
+  <div class="grid grid-3">
+    <article class="card">
+      <h3>1. Polite PSX Data Engine</h3>
+      <p class="muted">Daily end-of-day prices, KSE-100 index moves, and annual financial highlights tracked with strict quality checks.</p>
+    </article>
+    <article class="card">
+      <h3>2. Transparent 4-Pillar Score</h3>
+      <p class="muted">Leverage, Liquidity, Profitability, and 3-Year Earnings Trend combined with equal 25% weights—or marked Insufficient Data when inputs are missing.</p>
+    </article>
+    <article class="card">
+      <h3>3. Daily WhatsApp Brief</h3>
+      <p class="muted">Under-150-word market recap with KSE-100 close, top KSE-30 movers, sector rotation, and a student-friendly Term of the Day.</p>
+    </article>
+  </div>
+</section>
+
+{% if featured_company %}
+<section class="card" style="margin-bottom: 24px;">
+  <h2>Featured KSE-30 Company Snapshot: {{ featured_company.symbol }} ({{ featured_company.name }})</h2>
+  <p class="muted">Sector: {{ featured_company.sector }} | As of <span class="mono">{{ featured_company.as_of }}</span></p>
+  <p>
+    <span class="badge {{ featured_company.badge_class }}">{{ featured_company.badge_icon }} {{ featured_company.band }}</span>
+    {% if featured_company.total_score is not none %}
+    <strong class="mono" style="margin-left: 12px;">{{ "%.2f"|format(featured_company.total_score) }} / 100</strong>
+    {% endif %}
+  </p>
+  <a class="btn btn-secondary" href="{{ root_prefix }}companies/{{ featured_company.symbol }}/index.html">Open {{ featured_company.symbol }} Snapshot</a>
+</section>
+{% endif %}
+
+<section style="margin-bottom: 24px;">
+  <h2>Plans (Illustrative Placeholders)</h2>
+  <p class="muted">{{ pricing.mvp_notice }}</p>
+  <div class="grid grid-3">
+    {% for tier in pricing.tiers %}
+    <article class="card {% if tier.highlighted %}card-highlight{% endif %}">
+      <h3>{{ tier.name }}</h3>
+      <p class="mono"><strong>{{ tier.price_label }}</strong></p>
+      <p class="muted">{{ tier.tagline }}</p>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section id="waitlist" class="card">
+  <h2>Join the Early-Access Waitlist</h2>
+  <p class="muted">Get notified when WhatsApp Channel broadcasts and student study packs open.</p>
+  {% if waitlist_form_action %}
+  <form action="{{ waitlist_form_action }}" method="post" class="controls">
+    <label class="skip-link" for="waitlist-email">Email address</label>
+    <input id="waitlist-email" type="email" name="email" placeholder="you@university.edu.pk" required>
+    <button class="btn btn-primary" type="submit">Join Waitlist</button>
+  </form>
+  {% else %}
+  <p class="muted"><strong>Waitlist form endpoint not configured yet.</strong> Set <code>WAITLIST_FORM_ACTION</code> in <code>.env</code> before deployment.</p>
+  {% endif %}
+</section>
+{% endblock %}

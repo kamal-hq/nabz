@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Daily Market Brief Archive</h1>
+<p class="muted">WhatsApp-ready daily market summaries and 1080x1080 data cards generated strictly from PSX EOD database rows.</p>
+{% if briefs %}
+<div class="grid">
+  {% for b in briefs %}
+  <article class="card">
+    <h2>{{ b.date }}</h2>
+    <div class="grid grid-2">
+      <div>
+        <pre class="brief-pre">{{ b.text }}</pre>
+      </div>
+      <div>
+        {% if b.image_rel %}
+        <img class="brief-img" src="{{ root_prefix }}{{ b.image_rel }}" alt="Nabz daily market brief data card for {{ b.date }}">
+        {% endif %}
+      </div>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+{% else %}
+<p class="muted">No daily briefs have been generated yet.</p>
+{% endif %}
+{% endblock %}
