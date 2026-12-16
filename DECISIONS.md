@@ -30,3 +30,7 @@ Every key decision, data-source discovery, fallback, and assumption made during 
 - **Portable relative paths**: Generated HTML pages use relative `root_prefix` links (`./`, `../`, `../../`) so the static bundle works cleanly on GitHub Pages project subpaths and local previews without hard-coded domain roots.
 - **Zero-dependency Markdown & charts**: Implemented a pure-Python Markdown renderer (`markdown_render.py`) for `METHODOLOGY.md` and inline SVG sparklines (`charts.py`) instead of adding client-side JS chart libraries.
 - **Placeholder pricing, keywords, and disabled integrations**: `config/pricing.yaml` and `data/seed/keywords.csv` are marked `PLACEHOLDER`; `WAITLIST_FORM_ACTION` and `ANALYTICS_ID` stay disabled unless configured in `.env`.
+
+## Phase 6 — Go-to-Market KPI Model
+- **Placeholder assumptions**: All parameters in `config/assumptions.yaml` (addressable audience, channel growth, CAC, conversion rates, churn, prices, fixed costs) are explicitly marked `PLACEHOLDER` pending user market research.
+- **Markov cohort LTV formula**: Blended LTV per acquired free subscriber is modeled as `(p_student * price_student / churn_student) + (p_student * p_pro * price_pro / churn_pro)`, where `p_student = conv_f2s / (conv_f2s + churn_free)` and `p_pro = conv_s2p / (conv_s2p + churn_student)`, preserving monotonic behavior across conversion and CAC sensitivities.
