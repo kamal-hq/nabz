@@ -1,4 +1,4 @@
-"""Phase 5 tests: static website generation, SEO metadata, UTM CSV, and public-copy lint."""
+"""Phase 5 tests: static website generation, synced Figma tokens, SEO, UTMs, and copy lint."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 from nabz.brief.template import DISCLAIMER
-from nabz.ingest.loader import load_prices
+from nabz.ingest.loader import load_index, load_prices
 from nabz.lint import lint_text_content, run_public_copy_lint
 from nabz.site.builder import build_site
 
@@ -18,6 +18,13 @@ from nabz.site.builder import build_site
 def test_build_site_generates_pages_seo_and_passes_lint(
     tmp_db: Path, tmp_path: Path
 ) -> None:
+    load_index(
+        [
+            {"index_name": "KSE100", "date": "2026-12-14", "close": 170000.0},
+            {"index_name": "KSE100", "date": "2026-12-15", "close": 170163.52},
+        ],
+        db_path=tmp_db,
+    )
     load_prices(
         [
             {"symbol": "LUCK", "date": "2026-12-14", "close": 418.0, "volume": 100000},
@@ -30,7 +37,7 @@ def test_build_site_generates_pages_seo_and_passes_lint(
     briefs_dir = tmp_path / "briefs"
     briefs_dir.mkdir(parents=True, exist_ok=True)
     (briefs_dir / "2026-12-15.txt").write_text(
-        f"Nabz PSX Brief - 2026-12-15\nKSE-100: 170,000.00 (+0.10%)\n{DISCLAIMER}\n",
+        f"Nabz PSX Brief - 2026-12-15\nKSE-100: 170,163.52 (+0.10%)\n{DISCLAIMER}\n",
         encoding="utf-8",
     )
 
@@ -41,6 +48,7 @@ def test_build_site_generates_pages_seo_and_passes_lint(
         exports_dir=exports_dir,
     )
     assert stats["company_pages"] == 3
+    assert stats["social_svgs"] == 7
     assert (site_dir / "index.html").exists()
     assert (site_dir / "pricing" / "index.html").exists()
     assert (site_dir / "methodology" / "index.html").exists()
@@ -48,11 +56,25 @@ def test_build_site_generates_pages_seo_and_passes_lint(
     assert (site_dir / "screener" / "index.html").exists()
     assert (site_dir / "assets" / "style.css").exists()
     assert (site_dir / "assets" / "screener.js").exists()
+    assert (site_dir / "assets" / "site.js").exists()
+    assert (site_dir / "assets" / "favicon.png").exists()
+    assert (site_dir / "assets" / "nabz-market.webp").exists()
     assert (site_dir / "robots.txt").exists()
 
-    # Check screener JSON
+    # Check social SVG exports
+    social_dir = exports_dir / "social"
+    assert (social_dir / "nabz-whatsapp-avatar.svg").exists()
+    assert (social_dir / "nabz-linkedin-banner.svg").exists()
+    assert (social_dir / "nabz-instagram-slide-5.svg").exists()
+
+    # Check screener JSON & home page real KSE-100 pulse (no fictional Figma companies)
     screener = json.loads((site_dir / "data" / "screener.json").read_text(encoding="utf-8"))
     assert len(screener["companies"]) == 3
+    home_html = (site_dir / "index.html").read_text(encoding="utf-8")
+    assert "170,163.52" in home_html
+    assert "Mehran Textiles" not in home_html
+    assert "Zareen Foods" not in home_html
+    assert "78,445.96" not in home_html
 
     # Check sitemap XML
     ET.parse(site_dir / "sitemap.xml")
@@ -77,10 +99,12 @@ def test_build_site_generates_pages_seo_and_passes_lint(
         assert soup.find("main") is not None
         assert DISCLAIMER in soup.get_text(" ")
 
-    # Check CSS uses variables from design_tokens.json
+    # Check CSS uses synced Figma design tokens
     css_text = (site_dir / "assets" / "style.css").read_text(encoding="utf-8")
-    assert "--color-paper: #F6F3EC;" in css_text
-    assert "--color-pulse: #E4572E;" in css_text
+    assert "--color-paper: #F9FCFB;" in css_text
+    assert "--color-pulse: #CB382F;" in css_text
+    assert "--color-teal: #00664E;" in css_text
+    assert "--color-marigold: #FFDB45;" in css_text
 
     # Public-copy lint must pass cleanly
     violations = run_public_copy_lint(site_dir=site_dir, briefs_dir=briefs_dir)

@@ -1,92 +1,133 @@
 {% extends "base.html" %}
 {% block content %}
-<p class="muted"><a href="{{ root_prefix }}companies/index.html">Companies</a> / {{ snap.symbol }}</p>
-<section class="card" style="margin-bottom: 24px;">
-  <h1>{{ snap.symbol }} — {{ snap.company_name }}</h1>
-  <p class="muted">
-    Sector: <a href="{{ root_prefix }}sectors/{{ sector_slug }}/index.html">{{ snap.sector }}</a>
-    | As of <span class="mono">{{ snap.as_of }}</span>
-    | Methodology v{{ snap.methodology_version }}
+<div class="wrap page-shell">
+  <p class="mono muted" style="margin:0 0 12px;font-size:0.8125rem;">
+    <a href="{{ root_prefix }}companies/index.html" class="text-teal">Companies</a> / {{ snap.symbol }}
   </p>
-  <p style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
-    <span class="badge {{ badge_class }}">{{ badge_icon }} {{ snap.band }}</span>
-    <span class="mono" style="font-size: 1.5rem; font-weight: 700;">
-      {% if snap.total_score is not none %}{{ "%.2f"|format(snap.total_score) }} / 100{% else %}Score: N/A{% endif %}
-    </span>
-    {% if latest_close is not none %}
-    <span class="mono muted">Latest Close: PKR {{ "{:,.2f}".format(latest_close) }} ({{ latest_price_date }})</span>
-    {% endif %}
+  <span class="eyebrow">Company snapshot / {{ snap.sector }}</span>
+  <h1 class="page-title">{{ snap.company_name }}</h1>
+  <p class="page-desc">
+    Ticker <span class="mono">{{ snap.symbol }}</span> · As of <span class="mono">{{ snap.as_of }}</span>
+    · Methodology v{{ snap.methodology_version }} · Sector:
+    <a href="{{ root_prefix }}sectors/{{ sector_slug }}/index.html" class="text-teal">{{ snap.sector }}</a>
   </p>
-  {% for note in snap.notes %}
-  <p class="muted">{{ note }}</p>
-  {% endfor %}
-</section>
 
-<section style="margin-bottom: 24px;">
-  <h2>Four Pillars (25% Each)</h2>
-  <div class="grid grid-2">
-    {% for key in ['leverage', 'liquidity', 'profitability', 'trend'] %}
-    {% set p = snap.pillars[key] %}
-    <article class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
-        <h3 style="margin: 0;">{{ p.name }}</h3>
-        <span class="mono"><strong>{% if p.score is not none %}{{ "%.2f"|format(p.score) }} / 100{% else %}Missing{% endif %}</strong></span>
-      </div>
-      <div class="meter-track" style="margin-bottom: 10px;">
-        <div class="meter-fill" style="width: {{ p.score if p.score is not none else 0 }}%;"></div>
-      </div>
-      <p class="muted" style="font-size: 0.875rem;">Formula: <code>{{ p.formula }}</code></p>
-      {% for note in p.notes %}
-      <p class="muted" style="font-size: 0.8rem; margin-bottom: 0;">{{ note }}</p>
-      {% endfor %}
-    </article>
-    {% endfor %}
-  </div>
-</section>
-
-<section class="card" style="margin-bottom: 24px;">
-  <h2>Recent Closing Price History</h2>
-  {{ price_chart_svg | safe }}
-</section>
-
-<section class="card">
-  <h2>Annual Financial Inputs (PKR '000)</h2>
-  <p class="muted">All figures come directly from stored database rows. Missing values are shown as Missing.</p>
-  {% if fin_rows %}
-  <div class="table-wrap">
-    <table>
-      <thead>
-        <tr>
-          <th>FY</th>
-          <th>Revenue</th>
-          <th>Net Profit</th>
-          <th>Total Equity</th>
-          <th>Total Debt</th>
-          <th>Current Assets</th>
-          <th>Current Liabilities</th>
-          <th>Source</th>
-          <th>Verified</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for r in fin_rows %}
-        <tr>
-          <td class="mono">{{ r.fiscal_year }}</td>
-          <td class="mono">{{ "{:,.0f}".format(r.revenue) if r.revenue is not none else "Missing" }}</td>
-          <td class="mono">{{ "{:,.0f}".format(r.net_profit) if r.net_profit is not none else "Missing" }}</td>
-          <td class="mono">{{ "{:,.0f}".format(r.total_equity) if r.total_equity is not none else "Missing" }}</td>
-          <td class="mono">{{ "{:,.0f}".format(r.total_debt) if r.total_debt is not none else "Missing" }}</td>
-          <td class="mono">{{ "{:,.0f}".format(r.current_assets) if r.current_assets is not none else "Missing" }}</td>
-          <td class="mono">{{ "{:,.0f}".format(r.current_liabilities) if r.current_liabilities is not none else "Missing" }}</td>
-          <td>{{ r.source or "Missing" }}</td>
-          <td>{{ "Yes" if r.verified else "Unverified" }}</td>
-        </tr>
+  <div class="page-body">
+    <div class="grid grid-2" style="margin-bottom:20px;">
+      <article class="panel">
+        <div class="snap-head">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:500;">Financial health snapshot</span>
+          <span class="tag">PSX DB</span>
+        </div>
+        <div class="snap-company">
+          <div class="snap-avatar">{{ snap.symbol[0] }}</div>
+          <div>
+            <h2 class="font-serif" style="margin:0;font-size:1.45rem;line-height:1.15;">{{ snap.company_name }}</h2>
+            <p class="mono muted" style="margin:2px 0 0;font-size:0.8125rem;">
+              {{ snap.symbol }}
+              {% if latest_close is not none %} · PKR {{ "{:,.2f}".format(latest_close) }} ({{ latest_price_date }}){% endif %}
+            </p>
+          </div>
+        </div>
+        <div class="snap-score-box">
+          <div>
+            <p class="mono muted" style="margin:0;font-size:0.75rem;">Financial health score</p>
+            <div style="display:flex;align-items:baseline;gap:4px;">
+              <span class="snap-score-num">{% if snap.total_score is not none %}{{ "%.2f"|format(snap.total_score) }}{% else %}N/A{% endif %}</span>
+              <span class="mono muted" style="font-size:0.8125rem;">/ 100</span>
+            </div>
+          </div>
+          <span class="badge {{ badge_class }}">{{ badge_icon }} {{ snap.band }}</span>
+        </div>
+        <div class="meter-list">
+          {% for key in ['leverage', 'liquidity', 'profitability', 'trend'] %}
+          {% set p = snap.pillars[key] %}
+          <div class="meter-row">
+            <span class="meter-name">{{ p.name }}</span>
+            <div class="meter-track" role="meter" aria-label="{{ p.name }}" aria-valuenow="{{ p.score if p.score is not none else 0 }}" aria-valuemin="0" aria-valuemax="100">
+              <div class="meter-fill" style="width:{{ p.score if p.score is not none else 0 }}%;"></div>
+            </div>
+            <span class="meter-val">{% if p.score is not none %}{{ "%.1f"|format(p.score) }}{% else %}Missing{% endif %}</span>
+          </div>
+          {% endfor %}
+        </div>
+        {% for note in snap.notes %}
+        <p class="muted" style="margin:12px 0 0;font-size:0.8125rem;">{{ note }}</p>
         {% endfor %}
-      </tbody>
-    </table>
+      </article>
+
+      <article class="panel">
+        <div class="snap-head">
+          <h2 class="font-serif" style="margin:0;font-size:1.5rem;">Closing price history</h2>
+          <span class="tag">Last 120 sessions</span>
+        </div>
+        <p class="muted" style="margin:6px 0 0;font-size:0.875rem;">End-of-day PSX closing prices stored in SQLite (PKR).</p>
+        {{ price_chart_svg | safe }}
+      </article>
+    </div>
+
+    <div class="grid grid-4" style="margin-bottom:20px;">
+      {% for key in ['leverage', 'liquidity', 'profitability', 'trend'] %}
+      {% set p = snap.pillars[key] %}
+      <article class="panel">
+        <span class="mono text-teal" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;">25% weight</span>
+        <h3 class="font-serif" style="margin:6px 0 6px;font-size:1.35rem;">{{ p.name }}</h3>
+        <p class="mono" style="margin:0 0 8px;font-size:1.35rem;font-weight:600;">
+          {% if p.score is not none %}{{ "%.2f"|format(p.score) }}<span class="muted" style="font-size:0.8125rem;font-weight:400;"> / 100</span>{% else %}<span class="muted" style="font-size:1rem;">Missing</span>{% endif %}
+        </p>
+        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>{{ p.formula }}</code></p>
+        {% for note in p.notes %}
+        <p class="muted" style="margin:8px 0 0;font-size:0.75rem;">{{ note }}</p>
+        {% endfor %}
+      </article>
+      {% endfor %}
+    </div>
+
+    <section class="panel">
+      <div class="snap-head" style="flex-wrap:wrap;">
+        <h2 class="font-serif" style="margin:0;font-size:1.5rem;">Annual Financial Inputs (PKR '000)</h2>
+        <span class="tag">Audited / PSX Highlights</span>
+      </div>
+      <p class="muted" style="margin:6px 0 14px;font-size:0.875rem;">Every figure comes directly from SQLite. Unpopulated balance-sheet fields are labeled Missing.</p>
+      {% if fin_rows %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>FY</th>
+              <th>Revenue</th>
+              <th>Net Profit</th>
+              <th>Total Equity</th>
+              <th>Total Debt</th>
+              <th>Current Assets</th>
+              <th>Current Liabilities</th>
+              <th>Source</th>
+              <th>Verified</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in fin_rows %}
+            <tr>
+              <td class="mono">{{ r.fiscal_year }}</td>
+              <td class="mono">{{ "{:,.0f}".format(r.revenue) if r.revenue is not none else "Missing" }}</td>
+              <td class="mono">{{ "{:,.0f}".format(r.net_profit) if r.net_profit is not none else "Missing" }}</td>
+              <td class="mono">{{ "{:,.0f}".format(r.total_equity) if r.total_equity is not none else "Missing" }}</td>
+              <td class="mono">{{ "{:,.0f}".format(r.total_debt) if r.total_debt is not none else "Missing" }}</td>
+              <td class="mono">{{ "{:,.0f}".format(r.current_assets) if r.current_assets is not none else "Missing" }}</td>
+              <td class="mono">{{ "{:,.0f}".format(r.current_liabilities) if r.current_liabilities is not none else "Missing" }}</td>
+              <td>{{ r.source or "Missing" }}</td>
+              <td>{{ "Yes" if r.verified else "Unverified" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <p class="muted" style="margin:0;">No annual financial rows stored for {{ snap.symbol }}.</p>
+      {% endif %}
+    </section>
+
+    <a class="btn btn-secondary" href="{{ root_prefix }}methodology/index.html" style="margin-top:20px;">How the score works →</a>
   </div>
-  {% else %}
-  <p class="muted">No annual financial rows stored for {{ snap.symbol }}.</p>
-  {% endif %}
-</section>
+</div>
 {% endblock %}

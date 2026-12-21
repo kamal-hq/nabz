@@ -1,29 +1,36 @@
 {
-  "status": "PLACEHOLDER_PRE_FIGMA_SYNC",
+  "status": "SYNCED_FROM_FIGMA",
   "colors": {
-    "ink": "#101820",
-    "paper": "#F6F3EC",
+    "ink": "#11251E",
+    "paper": "#F9FCFB",
     "surface": "#FFFFFF",
-    "pulse": "#E4572E",
-    "pulse_text": "#B83B18",
-    "teal": "#0F6B63",
-    "up": "#1A9E6B",
-    "up_text": "#0E6B47",
-    "down": "#D64545",
-    "down_text": "#A62626",
-    "muted": "#555D6B",
-    "line": "#E3DED3"
+    "pulse": "#CB382F",
+    "pulse_text": "#A82729",
+    "teal": "#00664E",
+    "up": "#159B68",
+    "down": "#CB382F",
+    "up_text": "#08704D",
+    "down_text": "#A82729",
+    "muted": "#455952",
+    "line": "#D1E0DB",
+    "mist": "#E5F8EF",
+    "blush": "#FFF0EE",
+    "sand": "#EEF5F4",
+    "marigold": "#FFDB45",
+    "positive_light": "#AEFFD5",
+    "negative_light": "#FFD2CD"
   },
   "typography": {
-    "font_display": "'Fraunces', Georgia, 'Times New Roman', serif",
+    "font_display": "'Barlow Condensed', 'Arial Narrow', sans-serif",
+    "font_serif": "'Fraunces', Georgia, 'Times New Roman', serif",
     "font_sans": "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif",
     "font_mono": "'IBM Plex Mono', Consolas, 'Courier New', monospace",
     "scale": {
-      "display": "2.5rem",
-      "h1": "2rem",
-      "h2": "1.5rem",
-      "h3": "1.2rem",
-      "h4": "1rem",
+      "display": "clamp(3.25rem, 6.5vw, 5.25rem)",
+      "h1": "clamp(2.5rem, 5vw, 4rem)",
+      "h2": "clamp(2rem, 3.5vw, 3.25rem)",
+      "h3": "1.5rem",
+      "h4": "1.25rem",
       "body": "1rem",
       "small": "0.875rem",
       "caption": "0.75rem"
@@ -39,10 +46,12 @@
     "2xl": "48px"
   },
   "radii": {
-    "sm": "8px",
-    "md": "12px"
+    "sm": "4px",
+    "md": "8px",
+    "lg": "12px",
+    "pill": "9999px"
   },
   "borders": {
-    "default": "1px solid #E3DED3"
+    "default": "1px solid #D1E0DB"
   }
 }

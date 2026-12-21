@@ -1,4 +1,4 @@
-"""Static website generator driven by design_tokens.json and SQLite."""
+"""Static website generator driven by synced Figma design_tokens.json and SQLite."""
 
 from __future__ import annotations
 
@@ -28,9 +28,11 @@ from nabz.paths import (
 from nabz.scoring.engine import get_latest_as_of, load_scoring_config, score_company
 from nabz.site.charts import render_price_sparkline_svg
 from nabz.site.markdown_render import render_markdown
+from nabz.site.social import export_social_svgs
 from nabz.site.utm import generate_utm_links
 
 TEMPLATES_DIR = Path(__file__).resolve().parent / "templates"
+STATIC_DIR = Path(__file__).resolve().parent / "static"
 
 
 def _slugify(text: str) -> str:
@@ -44,7 +46,7 @@ def _badge_meta(band: str) -> tuple[str, str]:
     if band == "Mixed":
         return "badge-mixed", "◐"
     if band == "Stretched":
-        return "badge-stretched", "⚠"
+        return "badge-stretched", "!"
     if band == "Insufficient Data":
         return "badge-muted", "○"
     return "badge-muted", "—"
@@ -82,7 +84,7 @@ def build_site(
     methodology_path: Path | None = None,
     keywords_csv: Path | None = None,
 ) -> dict[str, int]:
-    """Generate the complete static website, JSON screener, sitemap, and UTM links."""
+    """Generate the complete static website, JSON screener, sitemap, social SVGs, and UTMs."""
     tokens = json.loads((config_dir / "design_tokens.json").read_text(encoding="utf-8"))
     pricing = yaml.safe_load((config_dir / "pricing.yaml").read_text(encoding="utf-8"))
     scoring_cfg = load_scoring_config(config_dir / "scoring.yaml")
@@ -104,10 +106,15 @@ def build_site(
     (site_dir / "assets").mkdir(parents=True, exist_ok=True)
     (site_dir / "data").mkdir(parents=True, exist_ok=True)
 
-    # 1. Token-driven stylesheet & vanilla JS screener
+    # 1. Token-driven stylesheet, vanilla JS, and copied Figma static assets
     css_text = env.get_template("style.css.j2").render(**tokens)
     (site_dir / "assets" / "style.css").write_text(css_text, encoding="utf-8")
     shutil.copy2(TEMPLATES_DIR / "screener.js", site_dir / "assets" / "screener.js")
+    shutil.copy2(TEMPLATES_DIR / "site.js", site_dir / "assets" / "site.js")
+    for asset_name in ("favicon.png", "nabz-market.webp"):
+        src_asset = STATIC_DIR / asset_name
+        if src_asset.exists():
+            shutil.copy2(src_asset, site_dir / "assets" / asset_name)
 
     # 2. Load DB data
     as_of = get_latest_as_of(db_path)
@@ -130,6 +137,33 @@ def build_site(
                 "SELECT symbol, date, close FROM fact_price_daily ORDER BY symbol, date"
             ).fetchall()
         ]
+        idx_rows = [
+            dict(r)
+            for r in conn.execute(
+                """
+                SELECT date, close FROM fact_index_daily
+                WHERE index_name = 'KSE100'
+                ORDER BY date DESC LIMIT 2
+                """
+            ).fetchall()
+        ]
+
+    kse_close: float | None = None
+    kse_pct: float | None = None
+    pulse_date = as_of
+    if idx_rows:
+        kse_close = float(idx_rows[0]["close"])
+        pulse_date = str(idx_rows[0]["date"])
+        if len(idx_rows) >= 2 and float(idx_rows[1]["close"]) > 0:
+            prev_c = float(idx_rows[1]["close"])
+            kse_pct = round(((kse_close - prev_c) / prev_c) * 100.0, 2)
+
+    market_pulse = {
+        "as_of": pulse_date,
+        "kse100_close": kse_close,
+        "kse100_pct_change": kse_pct,
+        "universe_count": len(companies),
+    }
 
     fins_by_sym: dict[str, list[dict[str, Any]]] = {}
     for fr in all_fins:
@@ -155,6 +189,7 @@ def build_site(
 
     # 3. Render company detail pages
     comp_tmpl = env.get_template("company_detail.html")
+    colors = tokens["colors"]
     for comp in companies:
         sym = str(comp["symbol"])
         sector = str(comp["sector"])
@@ -172,7 +207,12 @@ def build_site(
         pts = prices_by_sym.get(sym, [])[-120:]
         latest_date, latest_close = (pts[-1] if pts else (None, None))
         chart_svg = render_price_sparkline_svg(
-            sym, pts, stroke_color=tokens["colors"]["teal"]
+            sym,
+            pts,
+            stroke_color=colors["teal"],
+            fill_color=colors["mist"],
+            line_color=colors["line"],
+            muted_color=colors["muted"],
         )
 
         card_summary = {
@@ -187,6 +227,10 @@ def build_site(
             "total_score": snap.total_score,
             "trend_score": snap.pillars["trend"].score,
             "latest_close": latest_close,
+            "pillars": [
+                {"name": snap.pillars[k].name, "score": snap.pillars[k].score}
+                for k in ("leverage", "liquidity", "profitability", "trend")
+            ],
         }
         company_cards.append(card_summary)
         screener_rows.append(
@@ -211,6 +255,7 @@ def build_site(
         html_out = comp_tmpl.render(
             **base_ctx,
             root_prefix="../../",
+            nav_active="companies",
             page_title=f"{sym} ({snap.company_name}) Snapshot — Nabz",
             meta_description=(
                 f"Educational financial-health snapshot for {sym} ({snap.company_name}) "
@@ -239,6 +284,7 @@ def build_site(
         env.get_template("screener.html").render(
             **base_ctx,
             root_prefix="../",
+            nav_active="screener",
             page_title="KSE-30 Screener — Nabz",
             meta_description="Filter and sort KSE-30 financial-health snapshots client-side.",
             meta_keywords=keywords.get("screener", ""),
@@ -252,6 +298,7 @@ def build_site(
         env.get_template("companies.html").render(
             **base_ctx,
             root_prefix="../",
+            nav_active="companies",
             page_title="KSE-30 Companies — Nabz",
             meta_description="Directory of KSE-30 listed companies tracked by Nabz.",
             meta_keywords=keywords.get("companies", ""),
@@ -277,6 +324,7 @@ def build_site(
         env.get_template("sectors.html").render(
             **base_ctx,
             root_prefix="../",
+            nav_active="sectors",
             page_title="PSX Sectors (KSE-30) — Nabz",
             meta_description="PSX sectors represented across the KSE-30 universe.",
             meta_keywords=keywords.get("sectors", ""),
@@ -292,6 +340,7 @@ def build_site(
             sec_detail_tmpl.render(
                 **base_ctx,
                 root_prefix="../../",
+                nav_active="sectors",
                 page_title=f"{sec['name']} Sector — Nabz",
                 meta_description=f"KSE-30 constituents in the {sec['name']} sector on PSX.",
                 meta_keywords=keywords.get("sectors", ""),
@@ -323,6 +372,7 @@ def build_site(
         env.get_template("briefs.html").render(
             **base_ctx,
             root_prefix="../",
+            nav_active="briefs",
             page_title="Daily PSX Market Brief Archive — Nabz",
             meta_description="Archive of WhatsApp-ready PSX daily market briefs and data cards.",
             meta_keywords=keywords.get("briefs", ""),
@@ -337,6 +387,7 @@ def build_site(
         env.get_template("methodology.html").render(
             **base_ctx,
             root_prefix="../",
+            nav_active="methodology",
             page_title="Methodology v1.0 — Nabz",
             meta_description="Plain-language guide to the Nabz 4-pillar financial-health score.",
             meta_keywords=keywords.get("methodology", ""),
@@ -350,6 +401,7 @@ def build_site(
         env.get_template("pricing.html").render(
             **base_ctx,
             root_prefix="../",
+            nav_active="pricing",
             page_title="Pricing Plans — Nabz",
             meta_description="Illustrative Free, Student, and Pro plans for Nabz.",
             meta_keywords=keywords.get("pricing", ""),
@@ -362,6 +414,7 @@ def build_site(
         env.get_template("about.html").render(
             **base_ctx,
             root_prefix="../",
+            nav_active="about",
             page_title="About & Disclaimer — Nabz",
             meta_description="About Nabz, methodology commitments, limitations, and disclaimer.",
             meta_keywords=keywords.get("about", ""),
@@ -377,6 +430,7 @@ def build_site(
         env.get_template("home.html").render(
             **base_ctx,
             root_prefix="",
+            nav_active="home",
             page_title="Nabz — Pakistan PSX Market Intelligence",
             meta_description=(
                 "Plain-language PSX market intelligence, daily WhatsApp briefs, and transparent "
@@ -384,6 +438,7 @@ def build_site(
             ),
             meta_keywords=keywords.get("home", ""),
             featured_company=featured,
+            market_pulse=market_pulse,
         ),
     )
     sitemap_urls.insert(0, f"{base_url}/")
@@ -402,12 +457,14 @@ def build_site(
         encoding="utf-8",
     )
 
-    # 9. UTM links CSV
+    # 9. UTM links CSV & Figma-synced social SVG exports
     generate_utm_links(base_url=base_url, out_csv=exports_dir / "utm_links.csv")
+    social_files = export_social_svgs(tokens, exports_dir / "social")
 
     return {
         "html_pages": len(sitemap_urls),
         "company_pages": len(company_cards),
         "sector_pages": len(sectors_list),
         "briefs_archived": len(brief_items),
+        "social_svgs": len(social_files),
     }

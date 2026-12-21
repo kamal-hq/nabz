@@ -1,14 +1,26 @@
 {% extends "base.html" %}
 {% block content %}
-<p class="muted"><a href="{{ root_prefix }}sectors/index.html">Sectors</a> / {{ sector.name }}</p>
-<h1>{{ sector.name }}</h1>
-<div class="grid grid-3">
-  {% for c in sector.companies %}
-  <article class="card">
-    <h3><a href="{{ root_prefix }}companies/{{ c.symbol }}/index.html">{{ c.symbol }}</a></h3>
-    <p>{{ c.name }}</p>
-    <p><span class="badge {{ c.badge_class }}">{{ c.badge_icon }} {{ c.band }}</span></p>
-  </article>
-  {% endfor %}
+<div class="wrap page-shell">
+  <p class="mono muted" style="margin:0 0 12px;font-size:0.8125rem;">
+    <a href="{{ root_prefix }}sectors/index.html" class="text-teal">Sectors</a> / {{ sector.name }}
+  </p>
+  <span class="eyebrow">Sector view</span>
+  <h1 class="page-title">{{ sector.name }}</h1>
+  <p class="page-desc">KSE-30 constituents classified under {{ sector.name }}.</p>
+  <div class="page-body">
+    <div class="grid grid-3">
+      {% for c in sector.companies %}
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="{{ root_prefix }}companies/{{ c.symbol }}/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">{{ c.symbol }}</a>
+          <span class="badge {{ c.badge_class }}">{{ c.badge_icon }} {{ c.band }}</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 0;font-size:1.3rem;">
+          <a href="{{ root_prefix }}companies/{{ c.symbol }}/index.html" style="text-decoration:none;">{{ c.name }}</a>
+        </h2>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
 </div>
 {% endblock %}

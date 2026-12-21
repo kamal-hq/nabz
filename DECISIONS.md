@@ -34,3 +34,9 @@ Every key decision, data-source discovery, fallback, and assumption made during 
 ## Phase 6 — Go-to-Market KPI Model
 - **Placeholder assumptions**: All parameters in `config/assumptions.yaml` (addressable audience, channel growth, CAC, conversion rates, churn, prices, fixed costs) are explicitly marked `PLACEHOLDER` pending user market research.
 - **Markov cohort LTV formula**: Blended LTV per acquired free subscriber is modeled as `(p_student * price_student / churn_student) + (p_student * p_pro * price_pro / churn_pro)`, where `p_student = conv_f2s / (conv_f2s + churn_free)` and `p_pro = conv_s2p / (conv_s2p + churn_student)`, preserving monotonic behavior across conversion and CAC sensitivities.
+
+## Figma Design Sync
+- **Source folder**: Kept `code figma/` untouched on disk and added it to `.gitignore` (matching `Nabz.docx`). Copied only static media assets (`favicon.png`, `nabz-market.webp`) into `src/nabz/site/static/`.
+- **Design tokens (`SYNCED_FROM_FIGMA`)**: Replaced placeholder palette in `config/design_tokens.json` with Figma Make's exact color tokens (`Ink #11251E`, `Paper #F9FCFB`, `Surface #FFFFFF`, `Pulse #CB382F`, `Pulse Text #A82729`, `Teal #00664E`, `Up #159B68`, `Up Text #08704D`, `Down #CB382F`, `Down Text #A82729`, `Muted #455952`, `Line #D1E0DB`, `Mist #E5F8EF`, `Blush #FFF0EE`, `Sand #EEF5F4`, `Marigold #FFDB45`) and typography (`Barlow Condensed`, `Fraunces`, `Inter`, `IBM Plex Mono`).
+- **Strict data grounding**: Rejected Figma Make's fictional prototype companies (`Mehran Textiles`, `Zareen Foods`, `Sahil Ceramics`) and sample index value (`78,445.96`); every rendered number and ticker comes strictly from `data/nabz.db`.
+- **Social SVG templates**: Exported WhatsApp avatar (`1080×1080`), LinkedIn banner (`1584×396`), and 5-slide Instagram explainer carousel (`1080×1350`) from `config/design_tokens.json` into `output/exports/social/`.

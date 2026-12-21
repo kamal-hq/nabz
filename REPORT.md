@@ -39,7 +39,7 @@ Nabz is a reproducible Python 3.12 + SQLite + static-site portfolio MVP covering
 - **Unprovided OHLC fields**: PSX's EOD timeseries returns `[unix_ts, close, volume, open]`; `high` and `low` are stored as `NULL` rather than estimated.
 - **Financial-sector scope**: Excluded 7 Commercial Banks (`BAFL`, `BOP`, `HBL`, `MCB`, `MEBL`, `NBP`, `UBL`) and 1 Investment Holding firm (`ENGROH`, sector `INV. BANKS / INV. COS. / SECURITIES COS.`).
 - **Scoring edge cases**: `total_equity <= 0` sets Leverage = `0.0` and ROE sub-score = `0.0`; `revenue <= 0` marks Profitability missing; Trend turnaround from a `<= 0` base year applies the `40.0` loss-year cap; `< 3` computable pillars yields `Insufficient Data`.
-- **Placeholder visual & commercial configs**: `config/design_tokens.json` (`PLACEHOLDER_PRE_FIGMA_SYNC`, with AA-adjusted text tokens `muted #555D6B`, `pulse_text #B83B18`, `up_text #0E6B47`, `down_text #A62626`), `config/pricing.yaml` (`PLACEHOLDER`), `data/seed/keywords.csv` (`PLACEHOLDER`), and `config/assumptions.yaml` (`PLACEHOLDER`).
+- **Placeholder visual & commercial configs**: `config/design_tokens.json` (synced from Figma Make as `SYNCED_FROM_FIGMA`; previously placeholder), `config/pricing.yaml` (`PLACEHOLDER`), `data/seed/keywords.csv` (`PLACEHOLDER`), and `config/assumptions.yaml` (`PLACEHOLDER`).
 - **Disabled runtime integrations**: `WAITLIST_FORM_ACTION` and `ANALYTICS_ID` remain disabled unless configured in `.env`.
 
 ---
@@ -61,7 +61,7 @@ Nabz is a reproducible Python 3.12 + SQLite + static-site portfolio MVP covering
 3. **Pricing tiers**: Replace `PLACEHOLDER` PKR prices and tier copy in `config/pricing.yaml` after competitor benchmarking.
 4. **GTM KPI assumptions**: Replace all `PLACEHOLDER` values in `config/assumptions.yaml` (audience, channel CAC, monthly free growth, conversion rates, churn, fixed costs), then rerun `python -m nabz model` and build the Power BI dashboard on `output/exports/*.csv`.
 5. **Glossary review**: Review all 30 entries in `data/seed/glossary.csv` and update `status` from `needs_human_review`.
-6. **Figma token sync & deployment env**: Update `config/design_tokens.json` with final Figma variables, optionally set `WAITLIST_FORM_ACTION` / `NABZ_BASE_URL` in `.env`, and re-run `python -m nabz build-site`.
+6. **Deployment env**: Figma design tokens are now synced (`config/design_tokens.json`, `status: SYNCED_FROM_FIGMA`) and social SVG templates are exported under `output/exports/social/`. Optionally set `WAITLIST_FORM_ACTION` / `NABZ_BASE_URL` in `.env`, then re-run `python -m nabz build-site`.
 
 ---
 

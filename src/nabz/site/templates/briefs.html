@@ -1,26 +1,37 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Daily Market Brief Archive</h1>
-<p class="muted">WhatsApp-ready daily market summaries and 1080x1080 data cards generated strictly from PSX EOD database rows.</p>
-{% if briefs %}
-<div class="grid">
-  {% for b in briefs %}
-  <article class="card">
-    <h2>{{ b.date }}</h2>
-    <div class="grid grid-2">
-      <div>
-        <pre class="brief-pre">{{ b.text }}</pre>
-      </div>
-      <div>
-        {% if b.image_rel %}
-        <img class="brief-img" src="{{ root_prefix }}{{ b.image_rel }}" alt="Nabz daily market brief data card for {{ b.date }}">
-        {% endif %}
-      </div>
+<div class="wrap page-shell">
+  <span class="eyebrow">The daily brief</span>
+  <h1 class="page-title">Brief archive.</h1>
+  <p class="page-desc">WhatsApp-ready market summaries and 1080×1080 data cards generated strictly from PSX EOD database rows.</p>
+  <div class="page-body">
+    {% if briefs %}
+    <label style="display:block;max-width:360px;font-size:0.875rem;font-weight:500;margin-bottom:20px;">
+      Search briefs
+      <input id="brief-search" type="text" class="field field-block" placeholder="Try date, ticker, or term...">
+    </label>
+    <div class="grid" style="gap:20px;">
+      {% for b in briefs %}
+      <article class="panel" data-brief-card data-brief-text="{{ b.date }} {{ b.text }}">
+        <div class="snap-head" style="margin-bottom:14px;">
+          <h2 class="font-serif" style="margin:0;font-size:1.75rem;">{{ b.date }}</h2>
+          <span class="tag">PSX EOD DB</span>
+        </div>
+        <div class="grid grid-2">
+          <pre class="brief-pre">{{ b.text }}</pre>
+          <div>
+            {% if b.image_rel %}
+            <img class="brief-img" src="{{ root_prefix }}{{ b.image_rel }}" alt="Nabz daily market brief data card for {{ b.date }}">
+            {% endif %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+      <p id="brief-empty" class="panel muted" hidden>No archived briefs matched your search.</p>
     </div>
-  </article>
-  {% endfor %}
+    {% else %}
+    <p class="muted">No daily briefs have been generated yet.</p>
+    {% endif %}
+  </div>
 </div>
-{% else %}
-<p class="muted">No daily briefs have been generated yet.</p>
-{% endif %}
 {% endblock %}

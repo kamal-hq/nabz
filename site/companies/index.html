@@ -9,6 +9,7 @@
   <meta property="og:title" content="KSE-30 Companies — Nabz">
   <meta property="og:description" content="Directory of KSE-30 listed companies tracked by Nabz.">
   <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="stylesheet" href="../assets/style.css">
   
   <!-- Analytics placeholder disabled; set ANALYTICS_ID env var to configure later -->
@@ -16,347 +17,579 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="disclaimer-strip">
-    <div class="container">Educational information only. Not investment advice. Not a credit rating.</div>
+  <div class="disclaimer-top">
+    <div class="wrap">Educational information only. Not investment advice. Not a credit rating.</div>
   </div>
   <header class="site-header">
-    <div class="container nav-bar">
-      <a class="brand-link" href="../index.html">
-        <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true">
-          <polyline fill="none" stroke="#E4572E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-            points="1,11 7,11 10,4 14,17 18,8 21,11 27,11" />
+    <div class="wrap header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Nabz home">
+        <span class="brand-wordmark">nabz</span>
+        <svg class="brand-pulse" width="76" height="12" viewBox="0 0 78 13" fill="none" aria-hidden="true">
+          <path d="M1 8h39l4-3 4 6 5-10 4 7h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>nabz</span>
       </a>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="../screener/index.html">Screener</a></li>
-          <li><a href="../companies/index.html">Companies</a></li>
-          <li><a href="../sectors/index.html">Sectors</a></li>
-          <li><a href="../briefs/index.html">Daily Briefs</a></li>
-          <li><a href="../methodology/index.html">Methodology</a></li>
-          <li><a href="../pricing/index.html">Pricing</a></li>
-          <li><a href="../about/index.html">About</a></li>
-        </ul>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="../briefs/index.html">Brief Archive</a>
+        <a href="../companies/index.html" aria-current="page">Companies</a>
+        <a href="../screener/index.html">Screener</a>
+        <a href="../sectors/index.html">Sectors</a>
+        <a href="../methodology/index.html">Methodology</a>
+        <a href="../pricing/index.html">Pricing</a>
       </nav>
+      <div class="header-actions">
+        <button class="btn btn-primary" type="button" data-open-waitlist data-waitlist-tier="Free">
+          Join the waitlist
+        </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="wrap">
+        <a href="../briefs/index.html">Brief Archive</a>
+        <a href="../companies/index.html">Companies</a>
+        <a href="../screener/index.html">Screener</a>
+        <a href="../sectors/index.html">Sectors</a>
+        <a href="../methodology/index.html">Methodology</a>
+        <a href="../pricing/index.html">Pricing</a>
+        <a href="../about/index.html">About</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content">
     
-<h1>KSE-30 Companies</h1>
-<p class="muted">Select any KSE-30 constituent to inspect its financial-health snapshot, inputs, and price history.</p>
-<div class="grid grid-3">
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/ATRL/index.html">ATRL</a></h2>
-    <p style="margin-bottom: 8px;">Attock Refinery Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">REFINERY</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+<div class="wrap page-shell">
+  <span class="eyebrow">KSE-30 Universe</span>
+  <h1 class="page-title">Companies.</h1>
+  <p class="page-desc">Select any KSE-30 constituent to inspect its financial-health snapshot, raw annual inputs, and PSX price history.</p>
+  <div class="page-body">
+    <div class="grid grid-3">
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/BAFL/index.html">BAFL</a></h2>
-    <p style="margin-bottom: 8px;">Bank Alfalah Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">COMMERCIAL BANKS</p>
-    <p>
-      <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/ATRL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">ATRL</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/ATRL/index.html" style="text-decoration:none;">Attock Refinery Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">REFINERY</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 851.28
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/BOP/index.html">BOP</a></h2>
-    <p style="margin-bottom: 8px;">The Bank of Punjab</p>
-    <p class="muted" style="font-size: 0.875rem;">COMMERCIAL BANKS</p>
-    <p>
-      <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/BAFL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">BAFL</a>
+          <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/BAFL/index.html" style="text-decoration:none;">Bank Alfalah Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">COMMERCIAL BANKS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 58.45
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/DGKC/index.html">DGKC</a></h2>
-    <p style="margin-bottom: 8px;">D.G. Khan Cement Company Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">CEMENT</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/BOP/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">BOP</a>
+          <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/BOP/index.html" style="text-decoration:none;">The Bank of Punjab</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">COMMERCIAL BANKS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 29.04
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/EFERT/index.html">EFERT</a></h2>
-    <p style="margin-bottom: 8px;">Engro Fertilizers Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">FERTILIZER</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/DGKC/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">DGKC</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/DGKC/index.html" style="text-decoration:none;">D.G. Khan Cement Company Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">CEMENT</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 200.39
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/ENGROH/index.html">ENGROH</a></h2>
-    <p style="margin-bottom: 8px;">Engro Holdings Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">INV. BANKS / INV. COS. / SECURITIES COS.</p>
-    <p>
-      <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/EFERT/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">EFERT</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/EFERT/index.html" style="text-decoration:none;">Engro Fertilizers Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">FERTILIZER</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 222.96
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/FATIMA/index.html">FATIMA</a></h2>
-    <p style="margin-bottom: 8px;">Fatima Fertilizer Company Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">FERTILIZER</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/ENGROH/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">ENGROH</a>
+          <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/ENGROH/index.html" style="text-decoration:none;">Engro Holdings Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">INV. BANKS / INV. COS. / SECURITIES COS.</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 304.58
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/FCCL/index.html">FCCL</a></h2>
-    <p style="margin-bottom: 8px;">Fauji Cement Company Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">CEMENT</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/FATIMA/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">FATIMA</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/FATIMA/index.html" style="text-decoration:none;">Fatima Fertilizer Company Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">FERTILIZER</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 149.03
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/FFC/index.html">FFC</a></h2>
-    <p style="margin-bottom: 8px;">Fauji Fertilizer Company Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">FERTILIZER</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/FCCL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">FCCL</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/FCCL/index.html" style="text-decoration:none;">Fauji Cement Company Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">CEMENT</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 59.05
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/HBL/index.html">HBL</a></h2>
-    <p style="margin-bottom: 8px;">Habib Bank Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">COMMERCIAL BANKS</p>
-    <p>
-      <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/FFC/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">FFC</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/FFC/index.html" style="text-decoration:none;">Fauji Fertilizer Company Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">FERTILIZER</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 578.39
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/HUBC/index.html">HUBC</a></h2>
-    <p style="margin-bottom: 8px;">The Hub Power Company Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">POWER GENERATION &amp; DISTRIBUTION</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/HBL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">HBL</a>
+          <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/HBL/index.html" style="text-decoration:none;">Habib Bank Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">COMMERCIAL BANKS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 287.17
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/KEL/index.html">KEL</a></h2>
-    <p style="margin-bottom: 8px;">K-Electric Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">POWER GENERATION &amp; DISTRIBUTION</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/HUBC/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">HUBC</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/HUBC/index.html" style="text-decoration:none;">The Hub Power Company Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">POWER GENERATION &amp; DISTRIBUTION</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 209.96
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/LUCK/index.html">LUCK</a></h2>
-    <p style="margin-bottom: 8px;">Lucky Cement Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">CEMENT</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/KEL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">KEL</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/KEL/index.html" style="text-decoration:none;">K-Electric Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">POWER GENERATION &amp; DISTRIBUTION</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 5.65
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/MARI/index.html">MARI</a></h2>
-    <p style="margin-bottom: 8px;">Mari Energies Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/LUCK/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">LUCK</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/LUCK/index.html" style="text-decoration:none;">Lucky Cement Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">CEMENT</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 419.30
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/MCB/index.html">MCB</a></h2>
-    <p style="margin-bottom: 8px;">MCB Bank Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">COMMERCIAL BANKS</p>
-    <p>
-      <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/MARI/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">MARI</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/MARI/index.html" style="text-decoration:none;">Mari Energies Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 698.73
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/MEBL/index.html">MEBL</a></h2>
-    <p style="margin-bottom: 8px;">Meezan Bank Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">COMMERCIAL BANKS</p>
-    <p>
-      <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/MCB/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">MCB</a>
+          <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/MCB/index.html" style="text-decoration:none;">MCB Bank Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">COMMERCIAL BANKS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 386.47
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/MLCF/index.html">MLCF</a></h2>
-    <p style="margin-bottom: 8px;">Maple Leaf Cement Factory Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">CEMENT</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/MEBL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">MEBL</a>
+          <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/MEBL/index.html" style="text-decoration:none;">Meezan Bank Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">COMMERCIAL BANKS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 540.88
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/NBP/index.html">NBP</a></h2>
-    <p style="margin-bottom: 8px;">National Bank of Pakistan</p>
-    <p class="muted" style="font-size: 0.875rem;">COMMERCIAL BANKS</p>
-    <p>
-      <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/MLCF/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">MLCF</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/MLCF/index.html" style="text-decoration:none;">Maple Leaf Cement Factory Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">CEMENT</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 103.06
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/NRL/index.html">NRL</a></h2>
-    <p style="margin-bottom: 8px;">National Refinery Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">REFINERY</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/NBP/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">NBP</a>
+          <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/NBP/index.html" style="text-decoration:none;">National Bank of Pakistan</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">COMMERCIAL BANKS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 178.10
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/OGDC/index.html">OGDC</a></h2>
-    <p style="margin-bottom: 8px;">Oil &amp; Gas Development Company Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/NRL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">NRL</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/NRL/index.html" style="text-decoration:none;">National Refinery Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">REFINERY</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 427.99
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/PAEL/index.html">PAEL</a></h2>
-    <p style="margin-bottom: 8px;">Pak Elektron Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">CABLE &amp; ELECTRICAL GOODS</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/OGDC/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">OGDC</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/OGDC/index.html" style="text-decoration:none;">Oil &amp; Gas Development Company Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 283.85
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/POL/index.html">POL</a></h2>
-    <p style="margin-bottom: 8px;">Pakistan Oilfields Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/PAEL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">PAEL</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/PAEL/index.html" style="text-decoration:none;">Pak Elektron Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">CABLE &amp; ELECTRICAL GOODS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 29.70
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/PPL/index.html">PPL</a></h2>
-    <p style="margin-bottom: 8px;">Pakistan Petroleum Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/POL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">POL</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/POL/index.html" style="text-decoration:none;">Pakistan Oilfields Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 669.00
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/PSO/index.html">PSO</a></h2>
-    <p style="margin-bottom: 8px;">Pakistan State Oil Company Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">OIL &amp; GAS MARKETING COMPANIES</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/PPL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">PPL</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/PPL/index.html" style="text-decoration:none;">Pakistan Petroleum Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 204.92
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/PTC/index.html">PTC</a></h2>
-    <p style="margin-bottom: 8px;">Pakistan Telecommunication Company Ltd</p>
-    <p class="muted" style="font-size: 0.875rem;">TECHNOLOGY &amp; COMMUNICATION</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/PSO/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">PSO</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/PSO/index.html" style="text-decoration:none;">Pakistan State Oil Company Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">OIL &amp; GAS MARKETING COMPANIES</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 353.08
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/SAZEW/index.html">SAZEW</a></h2>
-    <p style="margin-bottom: 8px;">Sazgar Engineering Works Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">AUTOMOBILE ASSEMBLER</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/PTC/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">PTC</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/PTC/index.html" style="text-decoration:none;">Pakistan Telecommunication Company Ltd</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">TECHNOLOGY &amp; COMMUNICATION</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 43.77
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/SEARL/index.html">SEARL</a></h2>
-    <p style="margin-bottom: 8px;">The Searle Company Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">PHARMACEUTICALS</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/SAZEW/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">SAZEW</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/SAZEW/index.html" style="text-decoration:none;">Sazgar Engineering Works Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">AUTOMOBILE ASSEMBLER</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 1,259.48
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/SNGP/index.html">SNGP</a></h2>
-    <p style="margin-bottom: 8px;">Sui Northern Gas Pipelines Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">OIL &amp; GAS MARKETING COMPANIES</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/SEARL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">SEARL</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/SEARL/index.html" style="text-decoration:none;">The Searle Company Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">PHARMACEUTICALS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 76.43
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/SYS/index.html">SYS</a></h2>
-    <p style="margin-bottom: 8px;">Systems Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">TECHNOLOGY &amp; COMMUNICATION</p>
-    <p>
-      <span class="badge badge-muted">○ Insufficient Data</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/SNGP/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">SNGP</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/SNGP/index.html" style="text-decoration:none;">Sui Northern Gas Pipelines Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">OIL &amp; GAS MARKETING COMPANIES</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 85.15
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="../companies/UBL/index.html">UBL</a></h2>
-    <p style="margin-bottom: 8px;">United Bank Limited</p>
-    <p class="muted" style="font-size: 0.875rem;">COMMERCIAL BANKS</p>
-    <p>
-      <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/SYS/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">SYS</a>
+          <span class="badge badge-muted">○ Insufficient Data</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/SYS/index.html" style="text-decoration:none;">Systems Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">TECHNOLOGY &amp; COMMUNICATION</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 119.08
+          
+        </p>
+      </article>
       
-    </p>
-  </article>
-  
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/UBL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">UBL</a>
+          <span class="badge badge-muted">— Not Scored (Financial Sector)</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/UBL/index.html" style="text-decoration:none;">United Bank Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">COMMERCIAL BANKS</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 291.33
+          
+        </p>
+      </article>
+      
+    </div>
+  </div>
 </div>
 
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p><strong>nabz</strong> — Open educational PSX market intelligence for Pakistani students and early-career analysts.</p>
-      <p>Educational information only. Not investment advice. Not a credit rating.</p>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand-logo brand-logo--mono" href="../index.html" aria-label="Nabz home">
+          <span class="brand-wordmark">nabz</span>
+          <svg class="brand-pulse" width="76" height="12" viewBox="0 0 78 13" fill="none" aria-hidden="true">
+            <path d="M1 8h39l4-3 4 6 5-10 4 7h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../methodology/index.html">Methodology</a>
+          <a href="../about/index.html">About</a>
+          <a href="../briefs/index.html">Daily Briefs</a>
+          <a href="../screener/index.html">Screener</a>
+        </nav>
+      </div>
+      <div class="disclaimer-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>
+        </svg>
+        <span>Educational information only. Not investment advice. Not a credit rating.</span>
+      </div>
     </div>
   </footer>
+
+  <dialog id="waitlist-dialog" class="waitlist-dialog" aria-labelledby="waitlist-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <span class="eyebrow">Early access</span>
+      <button type="button" class="mobile-menu-btn" style="display:grid;" aria-label="Close waitlist" data-close-waitlist>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6"/>
+        </svg>
+      </button>
+    </div>
+    <h2 id="waitlist-title" class="font-serif" style="margin:10px 0 8px;font-size:2rem;line-height:1.1;">Join the waitlist.</h2>
+    <div id="waitlist-done" hidden role="status">
+      <p id="waitlist-done-text" class="muted" style="font-size:0.9375rem;"></p>
+      <button type="button" class="btn btn-primary" data-close-waitlist>Back to Nabz</button>
+    </div>
+    <form id="waitlist-form" action="" method="post" style="display:grid;gap:14px;margin-top:10px;">
+      <p class="muted" style="margin:0;font-size:0.875rem;">
+        
+        Preview the signup flow. Set <code>WAITLIST_FORM_ACTION</code> in <code>.env</code> to enable live form submissions.
+        
+      </p>
+      <label style="font-size:0.875rem;font-weight:500;">Email address
+        <input type="email" name="email" required placeholder="you@university.edu.pk" class="field field-block">
+      </label>
+      <label style="font-size:0.875rem;font-weight:500;">Plan
+        <select id="waitlist-tier-select" name="tier" class="field field-block">
+          
+          <option value="Free">Free</option>
+          
+          <option value="Student">Student</option>
+          
+          <option value="Pro">Pro</option>
+          
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary">
+        Preview signup
+      </button>
+    </form>
+  </dialog>
+
+  <script src="../assets/site.js" defer></script>
 </body>
 </html>

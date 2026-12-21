@@ -1,57 +1,73 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>KSE-30 Screener</h1>
-<p class="muted">Filter and sort KSE-30 constituents client-side from exported snapshot data.</p>
+<div class="wrap page-shell">
+  <span class="eyebrow">Research tools</span>
+  <h1 class="page-title">Company screener.</h1>
+  <p class="page-desc">Filter and sort all KSE-30 constituents client-side from exported snapshot data. Toggle the preview picker to inspect the illustrative locked Student state.</p>
 
-<section class="card" style="margin-bottom: 24px;">
-  <div class="controls">
-    <label class="skip-link" for="screener-search">Search symbol or name</label>
-    <input id="screener-search" type="text" placeholder="Search symbol or company...">
-    <label class="skip-link" for="screener-sector">Filter by sector</label>
-    <select id="screener-sector">
-      <option value="">All Sectors</option>
-    </select>
-    <label class="skip-link" for="screener-band">Filter by band</label>
-    <select id="screener-band">
-      <option value="">All Bands</option>
-    </select>
-    <label class="skip-link" for="screener-sort">Sort by</label>
-    <select id="screener-sort">
-      <option value="symbol:asc">Symbol (A-Z)</option>
-      <option value="total_score:desc">Total Score (High-Low)</option>
-      <option value="trend_score:desc">Trend Score (High-Low)</option>
-      <option value="latest_close:desc">Latest Close (High-Low)</option>
-    </select>
+  <div class="page-body">
+    <label style="display:flex;flex-direction:column;gap:6px;max-width:260px;font-size:0.875rem;font-weight:500;margin-bottom:20px;">
+      Preview mode
+      <select id="screener-preview-mode" class="field">
+        <option value="mvp_open">Open MVP View (All 30 KSE-30)</option>
+        <option value="locked_student">Illustrative Locked Student State</option>
+      </select>
+    </label>
+
+    <section id="screener-locked-panel" class="panel" hidden style="text-align:center;padding:40px 20px;margin-bottom:20px;">
+      <div style="width:48px;height:48px;border-radius:var(--radius-md);background:var(--color-blush);color:var(--color-pulse-text);display:grid;place-items:center;margin:0 auto 12px;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
+      </div>
+      <span class="tag">Pro feature illustration</span>
+      <h2 class="font-serif" style="margin:12px 0 8px;font-size:1.85rem;">Saved custom screener presets are illustrative for Pro.</h2>
+      <p class="muted" style="max-width:480px;margin:0 auto 16px;font-size:0.9375rem;">In this MVP, every KSE-30 constituent remains open in the live filter table. Switch Preview mode back to Open MVP View to explore all rows.</p>
+      <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;">
+        <button type="button" class="btn btn-primary" data-open-waitlist data-waitlist-tier="Pro">Join Pro waitlist</button>
+        <a class="btn btn-secondary" href="{{ root_prefix }}pricing/index.html">Compare plans</a>
+      </div>
+    </section>
+
+    <section id="screener-table-panel" class="panel">
+      <div class="controls">
+        <label class="sr-only" for="screener-search">Search symbol or name</label>
+        <input id="screener-search" class="field" type="text" placeholder="Search symbol or company...">
+        <label class="sr-only" for="screener-sector">Filter by sector</label>
+        <select id="screener-sector" class="field">
+          <option value="">All Sectors</option>
+        </select>
+        <label class="sr-only" for="screener-band">Filter by band</label>
+        <select id="screener-band" class="field">
+          <option value="">All Bands</option>
+        </select>
+        <label class="sr-only" for="screener-sort">Sort by</label>
+        <select id="screener-sort" class="field">
+          <option value="symbol:asc">Symbol (A-Z)</option>
+          <option value="total_score:desc">Total Score (High-Low)</option>
+          <option value="trend_score:desc">Trend Score (High-Low)</option>
+          <option value="latest_close:desc">Latest Close (High-Low)</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table id="screener-table">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Company</th>
+              <th>Sector</th>
+              <th>Latest Close (PKR)</th>
+              <th>Trend</th>
+              <th>Total Score</th>
+              <th>Band</th>
+            </tr>
+          </thead>
+          <tbody id="screener-tbody">
+            <tr><td colspan="7" class="muted">Loading screener data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
   </div>
-
-  <div class="table-wrap">
-    <table id="screener-table">
-      <thead>
-        <tr>
-          <th>Symbol</th>
-          <th>Company</th>
-          <th>Sector</th>
-          <th>Latest Close (PKR)</th>
-          <th>Trend</th>
-          <th>Total Score</th>
-          <th>Band</th>
-        </tr>
-      </thead>
-      <tbody id="screener-tbody">
-        <tr><td colspan="7" class="muted">Loading screener data...</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="card">
-  <h2>Saved Screens (Student Plan Placeholder)</h2>
-  <p class="muted">
-    Locked in illustration mode: custom saved screener presets and CSV exports are planned for the
-    Student tier (PKR 299/month placeholder). All public filtering above remains open to everyone in the MVP.
-  </p>
-  <a class="btn btn-secondary" href="{{ root_prefix }}pricing/index.html">Compare Illustrative Plans</a>
-</section>
-
+</div>
 <script src="{{ root_prefix }}assets/screener.js" defer></script>
 {% endblock %}

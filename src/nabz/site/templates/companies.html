@@ -1,20 +1,28 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>KSE-30 Companies</h1>
-<p class="muted">Select any KSE-30 constituent to inspect its financial-health snapshot, inputs, and price history.</p>
-<div class="grid grid-3">
-  {% for c in companies %}
-  <article class="card">
-    <h2 style="margin-bottom: 4px;"><a href="{{ root_prefix }}companies/{{ c.symbol }}/index.html">{{ c.symbol }}</a></h2>
-    <p style="margin-bottom: 8px;">{{ c.name }}</p>
-    <p class="muted" style="font-size: 0.875rem;">{{ c.sector }}</p>
-    <p>
-      <span class="badge {{ c.badge_class }}">{{ c.badge_icon }} {{ c.band }}</span>
-      {% if c.total_score is not none %}
-      <span class="mono" style="margin-left: 8px;">{{ "%.2f"|format(c.total_score) }}</span>
-      {% endif %}
-    </p>
-  </article>
-  {% endfor %}
+<div class="wrap page-shell">
+  <span class="eyebrow">KSE-30 Universe</span>
+  <h1 class="page-title">Companies.</h1>
+  <p class="page-desc">Select any KSE-30 constituent to inspect its financial-health snapshot, raw annual inputs, and PSX price history.</p>
+  <div class="page-body">
+    <div class="grid grid-3">
+      {% for c in companies %}
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="{{ root_prefix }}companies/{{ c.symbol }}/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">{{ c.symbol }}</a>
+          <span class="badge {{ c.badge_class }}">{{ c.badge_icon }} {{ c.band }}</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="{{ root_prefix }}companies/{{ c.symbol }}/index.html" style="text-decoration:none;">{{ c.name }}</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">{{ c.sector }}</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          {% if c.latest_close is not none %}PKR {{ "{:,.2f}".format(c.latest_close) }}{% else %}Close N/A{% endif %}
+          {% if c.total_score is not none %} · Score {{ "%.2f"|format(c.total_score) }}{% endif %}
+        </p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
 </div>
 {% endblock %}

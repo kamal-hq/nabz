@@ -1,13 +1,20 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>KSE-30 Sectors</h1>
-<p class="muted">Browse KSE-30 constituents grouped by official PSX sector classification.</p>
-<div class="grid grid-3">
-  {% for s in sectors %}
-  <article class="card">
-    <h3><a href="{{ root_prefix }}sectors/{{ s.slug }}/index.html">{{ s.name }}</a></h3>
-    <p class="mono muted">{{ s.count }} constituent{{ "s" if s.count != 1 else "" }}</p>
-  </article>
-  {% endfor %}
+<div class="wrap page-shell">
+  <span class="eyebrow">PSX Classifications</span>
+  <h1 class="page-title">Sectors.</h1>
+  <p class="page-desc">Browse KSE-30 constituents grouped by official PSX sector name.</p>
+  <div class="page-body">
+    <div class="grid grid-3">
+      {% for s in sectors %}
+      <article class="panel">
+        <h2 class="font-serif" style="margin:0 0 6px;font-size:1.35rem;line-height:1.2;">
+          <a href="{{ root_prefix }}sectors/{{ s.slug }}/index.html" style="text-decoration:none;">{{ s.name }}</a>
+        </h2>
+        <p class="mono muted" style="margin:0;font-size:0.875rem;">{{ s.count }} constituent{{ "s" if s.count != 1 else "" }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
 </div>
 {% endblock %}

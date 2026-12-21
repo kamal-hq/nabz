@@ -1,6 +1,13 @@
 {% extends "base.html" %}
 {% block content %}
-<article class="card">
-  {{ methodology_html | safe }}
-</article>
+<div class="wrap page-shell">
+  <span class="eyebrow">Methodology v1.0</span>
+  <h1 class="page-title">Show the working.</h1>
+  <p class="page-desc">Every threshold lives in <code>config/scoring.yaml</code>. Missing data is labeled as missing, never estimated.</p>
+  <div class="page-body">
+    <article class="panel">
+      {{ methodology_html | safe }}
+    </article>
+  </div>
+</div>
 {% endblock %}

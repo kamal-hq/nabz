@@ -9,6 +9,7 @@
   <meta property="og:title" content="Nabz — Pakistan PSX Market Intelligence">
   <meta property="og:description" content="Plain-language PSX market intelligence, daily WhatsApp briefs, and transparent KSE-30 financial-health snapshots.">
   <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/style.css">
   
   <!-- Analytics placeholder disabled; set ANALYTICS_ID env var to configure later -->
@@ -16,118 +17,421 @@
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
-  <div class="disclaimer-strip">
-    <div class="container">Educational information only. Not investment advice. Not a credit rating.</div>
+  <div class="disclaimer-top">
+    <div class="wrap">Educational information only. Not investment advice. Not a credit rating.</div>
   </div>
   <header class="site-header">
-    <div class="container nav-bar">
-      <a class="brand-link" href="index.html">
-        <svg width="28" height="20" viewBox="0 0 28 20" aria-hidden="true">
-          <polyline fill="none" stroke="#E4572E" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-            points="1,11 7,11 10,4 14,17 18,8 21,11 27,11" />
+    <div class="wrap header-inner">
+      <a class="brand-logo" href="index.html" aria-label="Nabz home">
+        <span class="brand-wordmark">nabz</span>
+        <svg class="brand-pulse" width="76" height="12" viewBox="0 0 78 13" fill="none" aria-hidden="true">
+          <path d="M1 8h39l4-3 4 6 5-10 4 7h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-        <span>nabz</span>
       </a>
-      <nav aria-label="Primary navigation">
-        <ul class="nav-links">
-          <li><a href="screener/index.html">Screener</a></li>
-          <li><a href="companies/index.html">Companies</a></li>
-          <li><a href="sectors/index.html">Sectors</a></li>
-          <li><a href="briefs/index.html">Daily Briefs</a></li>
-          <li><a href="methodology/index.html">Methodology</a></li>
-          <li><a href="pricing/index.html">Pricing</a></li>
-          <li><a href="about/index.html">About</a></li>
-        </ul>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="briefs/index.html">Brief Archive</a>
+        <a href="companies/index.html">Companies</a>
+        <a href="screener/index.html">Screener</a>
+        <a href="sectors/index.html">Sectors</a>
+        <a href="methodology/index.html">Methodology</a>
+        <a href="pricing/index.html">Pricing</a>
       </nav>
+      <div class="header-actions">
+        <button class="btn btn-primary" type="button" data-open-waitlist data-waitlist-tier="Free">
+          Join the waitlist
+        </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
     </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="wrap">
+        <a href="briefs/index.html">Brief Archive</a>
+        <a href="companies/index.html">Companies</a>
+        <a href="screener/index.html">Screener</a>
+        <a href="sectors/index.html">Sectors</a>
+        <a href="methodology/index.html">Methodology</a>
+        <a href="pricing/index.html">Pricing</a>
+        <a href="about/index.html">About</a>
+      </div>
+    </nav>
   </header>
 
-  <main id="main-content" class="container">
+  <main id="main-content">
     
-<section class="card" style="margin-bottom: 24px;">
-  <p class="accent" style="font-weight: 600; font-size: 0.875rem;">PAKISTAN MARKET INTELLIGENCE</p>
-  <h1>Plain-language PSX market intelligence, built for students and early-career analysts.</h1>
-  <p class="muted" style="max-width: 68ch;">
-    Nabz pairs a concise daily WhatsApp PSX market brief with transparent 0–100 financial-health
-    snapshots across the KSE-30 universe. Every number traces directly to a stored database row.
-  </p>
-  <div style="display: flex; flex-wrap: wrap; gap: 12px;">
-    <a class="btn btn-primary" href="screener/index.html">Explore KSE-30 Screener</a>
-    <a class="btn btn-secondary" href="methodology/index.html">Read Methodology v1.0</a>
+<section>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Pakistan market intelligence</span>
+      <h1 class="hero-h1">Read the<br><span class="text-teal">market<span class="text-pulse">.</span></span></h1>
+      <p class="hero-copy">
+        <strong>Pakistan’s markets, in plain language.</strong> Follow the daily WhatsApp brief and
+        inspect transparent KSE-30 financial-health snapshots, one number at a time.
+      </p>
+      <div class="hero-cta-row">
+        <button type="button" class="btn btn-primary" data-open-waitlist data-waitlist-tier="Free">
+          Join the waitlist
+        </button>
+        <a class="btn btn-secondary" href="screener/index.html">
+          Explore KSE-30 Screener
+        </a>
+      </div>
+      <p class="hero-note">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-teal)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+        Every figure traces to SQLite. Missing data is shown as missing.
+      </p>
+    </div>
+    <figure class="hero-figure">
+      <img src="assets/nabz-market.webp" width="1024" height="1280" alt="Miniature market candlesticks, blocks, and percentage tokens arranged on a light backdrop">
+      <figcaption>
+        <span class="text-teal">Fig. 01 / The market in miniature</span>
+        <span>Market illustration</span>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
-<section style="margin-bottom: 24px;">
-  <h2>How Nabz Works</h2>
-  <div class="grid grid-3">
-    <article class="card">
-      <h3>1. Polite PSX Data Engine</h3>
-      <p class="muted">Daily end-of-day prices, KSE-100 index moves, and annual financial highlights tracked with strict quality checks.</p>
-    </article>
-    <article class="card">
-      <h3>2. Transparent 4-Pillar Score</h3>
-      <p class="muted">Leverage, Liquidity, Profitability, and 3-Year Earnings Trend combined with equal 25% weights—or marked Insufficient Data when inputs are missing.</p>
-    </article>
-    <article class="card">
-      <h3>3. Daily WhatsApp Brief</h3>
-      <p class="muted">Under-150-word market recap with KSE-100 close, top KSE-30 movers, sector rotation, and a student-friendly Term of the Day.</p>
+<section class="ticker-bar" aria-label="Market pulse summary">
+  <div class="wrap ticker-inner">
+    <span class="ticker-label">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12h5l3-6 4 13 3-7h7"/></svg>
+      Market pulse
+    </span>
+    <div class="ticker-item">
+      <strong>KSE-100</strong>
+      
+      <span>170,163.52</span>
+      
+      <span class="ticker-down">
+        -0.02%
+      </span>
+      
+      
+    </div>
+    <div class="ticker-item">
+      <strong>KSE-30</strong>
+      <span>30 tracked</span>
+    </div>
+    <div class="ticker-item">
+      <strong>AS OF</strong>
+      <span>2026-12-15</span>
+    </div>
+    <span class="ticker-badge">PSX EOD DB</span>
+  </div>
+</section>
+
+<section class="band-section">
+  <div class="wrap">
+    <span class="eyebrow">How it works</span>
+    <h2 class="section-title">From headlines to understanding.</h2>
+    <div class="grid grid-3" style="margin-top:28px;gap:28px;">
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-icon step-icon--marigold">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.8-.9L4 20.5l1.3-4.4a8.5 8.5 0 1 1 15.7-4.6Z"/></svg>
+          </span>
+          <span class="mono muted" style="font-size:0.875rem;">01</span>
+        </div>
+        <a class="step-link" href="briefs/index.html">Get the daily brief</a>
+        <p class="muted" style="font-size:0.875rem;margin:0;">Under-150-word market moves, sector rotation, and one glossary term explained for WhatsApp.</p>
+      </article>
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-icon step-icon--mist">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M7 16v-4m5 4V8m5 8V4"/></svg>
+          </span>
+          <span class="mono muted" style="font-size:0.875rem;">02</span>
+        </div>
+        <a class="step-link" href="methodology/index.html">Read the health score</a>
+        <p class="muted" style="font-size:0.875rem;margin:0;">Inspect four equal-weight pillars you can trace directly to annual reports—or see Missing honestly labeled.</p>
+      </article>
+      <article class="step-card">
+        <div class="step-top">
+          <span class="step-icon step-icon--blush">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10m-7 6h4"/></svg>
+          </span>
+          <span class="mono muted" style="font-size:0.875rem;">03</span>
+        </div>
+        <a class="step-link" href="screener/index.html">Screen and compare</a>
+        <p class="muted" style="font-size:0.875rem;margin:0;">Filter and sort all KSE-30 constituents client-side by sector, trend score, close, and descriptive band.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+<section class="band-section band-mist">
+  <div class="wrap grid grid-2-lg">
+    <div>
+      <span class="eyebrow">Inside a snapshot</span>
+      <h2 class="section-title">Look beyond the score.</h2>
+      <p class="page-desc">Start with the headline status, then inspect Leverage, Liquidity, Profitability, and 3-Year Earnings Trend with raw annual inputs and source attribution.</p>
+    </div>
+    <article class="panel">
+      <div class="snap-head">
+        <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:500;">Financial health snapshot</span>
+        <span class="tag">PSX DB</span>
+      </div>
+      <div class="snap-company">
+        <div class="snap-avatar">L</div>
+        <div>
+          <h3 class="font-serif" style="margin:0;font-size:1.4rem;line-height:1.15;">Lucky Cement Limited</h3>
+          <p class="mono muted" style="margin:2px 0 0;font-size:0.8125rem;">LUCK · CEMENT</p>
+        </div>
+      </div>
+      <div class="snap-score-box">
+        <div>
+          <p class="mono muted" style="margin:0;font-size:0.75rem;">Financial health score</p>
+          <div style="display:flex;align-items:baseline;gap:4px;">
+            <span class="snap-score-num">N/A</span>
+            <span class="mono muted" style="font-size:0.8125rem;">/ 100</span>
+          </div>
+        </div>
+        <span class="badge badge-muted">○ Insufficient Data</span>
+      </div>
+      <div class="meter-list">
+        
+        <div class="meter-row">
+          <span class="meter-name">Leverage</span>
+          <div class="meter-track" role="meter" aria-label="Leverage" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="meter-fill" style="width:0%;"></div>
+          </div>
+          <span class="meter-val">Missing</span>
+        </div>
+        
+        <div class="meter-row">
+          <span class="meter-name">Liquidity</span>
+          <div class="meter-track" role="meter" aria-label="Liquidity" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="meter-fill" style="width:0%;"></div>
+          </div>
+          <span class="meter-val">Missing</span>
+        </div>
+        
+        <div class="meter-row">
+          <span class="meter-name">Profitability</span>
+          <div class="meter-track" role="meter" aria-label="Profitability" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+            <div class="meter-fill" style="width:0%;"></div>
+          </div>
+          <span class="meter-val">Missing</span>
+        </div>
+        
+        <div class="meter-row">
+          <span class="meter-name">Trend</span>
+          <div class="meter-track" role="meter" aria-label="Trend" aria-valuenow="100.0" aria-valuemin="0" aria-valuemax="100">
+            <div class="meter-fill" style="width:100.0%;"></div>
+          </div>
+          <span class="meter-val">100</span>
+        </div>
+        
+      </div>
+      <a href="companies/LUCK/index.html" style="margin-top:16px;padding-top:12px;border-top:var(--border-default);display:flex;justify-content:space-between;align-items:center;min-height:44px;font-size:0.875rem;font-weight:600;color:var(--color-teal);text-decoration:none;">
+        Open LUCK snapshot
+        <span aria-hidden="true">→</span>
+      </a>
     </article>
   </div>
 </section>
 
 
-<section class="card" style="margin-bottom: 24px;">
-  <h2>Featured KSE-30 Company Snapshot: LUCK (Lucky Cement Limited)</h2>
-  <p class="muted">Sector: CEMENT | As of <span class="mono">2026-12-15</span></p>
-  <p>
-    <span class="badge badge-muted">○ Insufficient Data</span>
-    
-  </p>
-  <a class="btn btn-secondary" href="companies/LUCK/index.html">Open LUCK Snapshot</a>
-</section>
-
-
-<section style="margin-bottom: 24px;">
-  <h2>Plans (Illustrative Placeholders)</h2>
-  <p class="muted">All MVP features and snapshots are publicly accessible at no charge. Tier pricing and saved features below are PLACEHOLDER values pending market research.</p>
-  <div class="grid grid-3">
-    
-    <article class="card ">
-      <h3>Free</h3>
-      <p class="mono"><strong>PKR 0 / month (PLACEHOLDER)</strong></p>
-      <p class="muted">Daily market brief and public KSE-30 company snapshots.</p>
-    </article>
-    
-    <article class="card card-highlight">
-      <h3>Student</h3>
-      <p class="mono"><strong>PKR 299 / month (PLACEHOLDER)</strong></p>
-      <p class="muted">Built for business and finance students tracking PSX coursework.</p>
-    </article>
-    
-    <article class="card ">
-      <h3>Pro</h3>
-      <p class="mono"><strong>PKR 1,499 / month (PLACEHOLDER)</strong></p>
-      <p class="muted">Designed for early-career analysts needing faster workflow exports.</p>
-    </article>
-    
+<section class="band-section">
+  <div class="wrap">
+    <span class="eyebrow">Membership</span>
+    <h2 class="section-title">A plan for how you learn.</h2>
+    <p class="page-desc">All MVP features and snapshots are publicly accessible at no charge. Tier pricing and saved features below are PLACEHOLDER values pending market research.</p>
+    <div class="grid grid-3" style="margin-top:28px;">
+      
+      <article class="panel tier-card">
+        <div class="snap-head">
+          <h3 class="font-serif" style="margin:0;font-size:1.75rem;">Free</h3>
+          
+        </div>
+        <p class="muted" style="margin:8px 0 0;font-size:0.875rem;">Daily market brief and public KSE-30 company snapshots.</p>
+        <p class="tier-price">PKR 0 / month (PLACEHOLDER)</p>
+        <ul class="tier-features">
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Daily WhatsApp PSX market brief</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Public KSE-30 company snapshot pages</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Transparent v1.0 methodology documentation</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Educational glossary and sector views</span>
+          </li>
+          
+        </ul>
+        <button type="button" class="btn btn-secondary tier-cta" data-open-waitlist data-waitlist-tier="Free">
+          Browse Snapshots
+        </button>
+      </article>
+      
+      <article class="panel tier-card panel-accent">
+        <div class="snap-head">
+          <h3 class="font-serif" style="margin:0;font-size:1.75rem;">Student</h3>
+          <span class="tag">For students</span>
+        </div>
+        <p class="muted" style="margin:8px 0 0;font-size:0.875rem;">Built for business and finance students tracking PSX coursework.</p>
+        <p class="tier-price">PKR 299 / month (PLACEHOLDER)</p>
+        <ul class="tier-features">
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Everything in Free</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Saved custom screener filters (illustrative)</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Full 5-year financial inputs CSV export (illustrative)</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Campus study-pack brief archive</span>
+          </li>
+          
+        </ul>
+        <button type="button" class="btn btn-primary tier-cta" data-open-waitlist data-waitlist-tier="Student">
+          Explore Student Plan
+        </button>
+      </article>
+      
+      <article class="panel tier-card">
+        <div class="snap-head">
+          <h3 class="font-serif" style="margin:0;font-size:1.75rem;">Pro</h3>
+          
+        </div>
+        <p class="muted" style="margin:8px 0 0;font-size:0.875rem;">Designed for early-career analysts needing faster workflow exports.</p>
+        <p class="tier-price">PKR 1,499 / month (PLACEHOLDER)</p>
+        <ul class="tier-features">
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Everything in Student</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Extended multi-company comparison exports (illustrative)</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Data-quality and trading-gap audit logs (illustrative)</span>
+          </li>
+          
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>Priority feature feedback channel</span>
+          </li>
+          
+        </ul>
+        <button type="button" class="btn btn-secondary tier-cta" data-open-waitlist data-waitlist-tier="Pro">
+          Switch to Pro
+        </button>
+      </article>
+      
+    </div>
   </div>
 </section>
 
-<section id="waitlist" class="card">
-  <h2>Join the Early-Access Waitlist</h2>
-  <p class="muted">Get notified when WhatsApp Channel broadcasts and student study packs open.</p>
-  
-  <p class="muted"><strong>Waitlist form endpoint not configured yet.</strong> Set <code>WAITLIST_FORM_ACTION</code> in <code>.env</code> before deployment.</p>
-  
+<section id="waitlist" class="band-section band-mist" style="border-bottom:0;">
+  <div class="wrap" style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;">
+    <div>
+      <span class="eyebrow">Early access</span>
+      <h2 class="section-title">Make markets a daily habit.</h2>
+      <p class="page-desc">Start with the daily PSX brief, then explore individual KSE-30 snapshots whenever you need clarity.</p>
+    </div>
+    <button type="button" class="btn btn-primary" data-open-waitlist data-waitlist-tier="Free">
+      Join the waitlist →
+    </button>
+  </div>
 </section>
 
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p><strong>nabz</strong> — Open educational PSX market intelligence for Pakistani students and early-career analysts.</p>
-      <p>Educational information only. Not investment advice. Not a credit rating.</p>
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand-logo brand-logo--mono" href="index.html" aria-label="Nabz home">
+          <span class="brand-wordmark">nabz</span>
+          <svg class="brand-pulse" width="76" height="12" viewBox="0 0 78 13" fill="none" aria-hidden="true">
+            <path d="M1 8h39l4-3 4 6 5-10 4 7h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="methodology/index.html">Methodology</a>
+          <a href="about/index.html">About</a>
+          <a href="briefs/index.html">Daily Briefs</a>
+          <a href="screener/index.html">Screener</a>
+        </nav>
+      </div>
+      <div class="disclaimer-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>
+        </svg>
+        <span>Educational information only. Not investment advice. Not a credit rating.</span>
+      </div>
     </div>
   </footer>
+
+  <dialog id="waitlist-dialog" class="waitlist-dialog" aria-labelledby="waitlist-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <span class="eyebrow">Early access</span>
+      <button type="button" class="mobile-menu-btn" style="display:grid;" aria-label="Close waitlist" data-close-waitlist>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6"/>
+        </svg>
+      </button>
+    </div>
+    <h2 id="waitlist-title" class="font-serif" style="margin:10px 0 8px;font-size:2rem;line-height:1.1;">Join the waitlist.</h2>
+    <div id="waitlist-done" hidden role="status">
+      <p id="waitlist-done-text" class="muted" style="font-size:0.9375rem;"></p>
+      <button type="button" class="btn btn-primary" data-close-waitlist>Back to Nabz</button>
+    </div>
+    <form id="waitlist-form" action="" method="post" style="display:grid;gap:14px;margin-top:10px;">
+      <p class="muted" style="margin:0;font-size:0.875rem;">
+        
+        Preview the signup flow. Set <code>WAITLIST_FORM_ACTION</code> in <code>.env</code> to enable live form submissions.
+        
+      </p>
+      <label style="font-size:0.875rem;font-weight:500;">Email address
+        <input type="email" name="email" required placeholder="you@university.edu.pk" class="field field-block">
+      </label>
+      <label style="font-size:0.875rem;font-weight:500;">Plan
+        <select id="waitlist-tier-select" name="tier" class="field field-block">
+          
+          <option value="Free">Free</option>
+          
+          <option value="Student">Student</option>
+          
+          <option value="Pro">Pro</option>
+          
+        </select>
+      </label>
+      <button type="submit" class="btn btn-primary">
+        Preview signup
+      </button>
+    </form>
+  </dialog>
+
+  <script src="assets/site.js" defer></script>
 </body>
 </html>

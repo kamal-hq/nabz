@@ -1,20 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Pricing Tiers</h1>
-<p class="muted">{{ pricing.mvp_notice }}</p>
-<div class="grid grid-3">
-  {% for tier in pricing.tiers %}
-  <article class="card {% if tier.highlighted %}card-highlight{% endif %}">
-    <h2>{{ tier.name }}</h2>
-    <p class="mono"><strong>{{ tier.price_label }}</strong></p>
-    <p class="muted">{{ tier.tagline }}</p>
-    <ul>
-      {% for feat in tier.features %}
-      <li>{{ feat }}</li>
+<div class="wrap page-shell">
+  <span class="eyebrow">Pricing</span>
+  <h1 class="page-title">Choose your pace.</h1>
+  <p class="page-desc">{{ pricing.mvp_notice }}</p>
+  <div class="page-body">
+    <div class="grid grid-3">
+      {% for tier in pricing.tiers %}
+      <article class="panel tier-card{% if tier.highlighted %} panel-accent{% endif %}">
+        <div class="snap-head">
+          <h2 class="font-serif" style="margin:0;font-size:1.75rem;">{{ tier.name }}</h2>
+          {% if tier.highlighted %}<span class="tag">For students</span>{% endif %}
+        </div>
+        <p class="muted" style="margin:8px 0 0;font-size:0.875rem;">{{ tier.tagline }}</p>
+        <p class="tier-price">{{ tier.price_label }}</p>
+        <ul class="tier-features">
+          {% for feat in tier.features %}
+          <li>
+            <span class="text-teal" aria-hidden="true">✓</span>
+            <span>{{ feat }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+        <button type="button" class="btn {% if tier.highlighted %}btn-primary{% else %}btn-secondary{% endif %} tier-cta" data-open-waitlist data-waitlist-tier="{{ tier.name }}">
+          {{ tier.cta_label }}
+        </button>
+      </article>
       {% endfor %}
-    </ul>
-    <a class="btn {% if tier.highlighted %}btn-primary{% else %}btn-secondary{% endif %}" href="{{ root_prefix }}{{ tier.cta_href.lstrip('/') }}">{{ tier.cta_label }}</a>
-  </article>
-  {% endfor %}
+    </div>
+  </div>
 </div>
 {% endblock %}

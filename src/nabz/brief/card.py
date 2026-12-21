@@ -1,4 +1,4 @@
-"""Render a 1080x1080 PNG daily brief card driven by config/design_tokens.json."""
+"""Render a 1080x1080 PNG daily brief card driven by synced Figma design_tokens.json."""
 
 from __future__ import annotations
 
@@ -42,149 +42,99 @@ def render_brief_card(
     out_path: Path,
     tokens_path: Path | None = None,
 ) -> Path:
-    """Render a 1080x1080 PNG summary card for a daily brief."""
+    """Render a 1080x1080 PNG summary card matching the synced Figma brief design."""
     tokens = load_design_tokens(tokens_path)
-    colors = tokens["colors"]
+    c = tokens["colors"]
 
     w, h = 1080, 1080
-    img = Image.new("RGB", (w, h), colors["paper"])
+    img = Image.new("RGB", (w, h), c["paper"])
     draw = ImageDraw.Draw(img)
 
-    f_serif_lg = _load_font(
-        ["georgiab.ttf", "DejaVuSerif-Bold.ttf", "LiberationSerif-Bold.ttf"], 54
-    )
-    f_serif_md = _load_font(
-        ["georgiab.ttf", "DejaVuSerif-Bold.ttf", "LiberationSerif-Bold.ttf"], 32
-    )
-    f_sans_md = _load_font(["arialbd.ttf", "DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf"], 26)
-    f_sans_sm = _load_font(["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"], 22)
-    f_mono_lg = _load_font(["consolab.ttf", "DejaVuSansMono-Bold.ttf"], 48)
-    f_mono_md = _load_font(["consola.ttf", "DejaVuSansMono.ttf"], 24)
-    f_caption = _load_font(["arial.ttf", "DejaVuSans.ttf", "LiberationSans-Regular.ttf"], 19)
+    f_serif_xl = _load_font(["georgiab.ttf", "DejaVuSerif-Bold.ttf"], 72)
+    f_serif_md = _load_font(["georgiab.ttf", "DejaVuSerif-Bold.ttf"], 42)
+    f_sans_bold = _load_font(["arialbd.ttf", "DejaVuSans-Bold.ttf"], 24)
+    f_sans_sm = _load_font(["arial.ttf", "DejaVuSans.ttf"], 23)
+    f_mono_lg = _load_font(["consolab.ttf", "DejaVuSansMono-Bold.ttf"], 52)
+    f_mono_md = _load_font(["consolab.ttf", "DejaVuSansMono-Bold.ttf"], 29)
+    f_mono_sm = _load_font(["consolab.ttf", "DejaVuSansMono-Bold.ttf"], 22)
+    f_caption = _load_font(["arial.ttf", "DejaVuSans.ttf"], 18)
 
-    pad = 60
+    pad = 64
 
-    # Header: wordmark + pulse line + date
-    draw.text((pad, 48), "nabz", fill=colors["ink"], font=f_serif_lg)
-    draw.text((pad + 150, 66), "PSX DAILY BRIEF", fill=colors["muted"], font=f_sans_sm)
-    draw.text((w - pad - 180, 64), str(facts["date"]), fill=colors["ink"], font=f_mono_md)
-
-    # Pulse motif divider
-    y_div = 128
+    # Wordmark "nabz" with integrated pulse line underneath (Figma standard logo)
+    draw.text((pad, 36), "nabz", fill=c["ink"], font=f_serif_xl)
     pulse_pts = [
-        (pad, y_div),
-        (pad + 180, y_div),
-        (pad + 205, y_div - 18),
-        (pad + 225, y_div + 20),
-        (pad + 245, y_div - 10),
-        (pad + 265, y_div),
-        (w - pad, y_div),
+        (pad + 2, 122),
+        (pad + 68, 122),
+        (pad + 78, 115),
+        (pad + 86, 130),
+        (pad + 96, 108),
+        (pad + 104, 122),
+        (pad + 150, 122),
     ]
-    draw.line(pulse_pts[:6], fill=colors["pulse"], width=4)
-    draw.line(pulse_pts[5:], fill=colors["line"], width=2)
+    draw.line(pulse_pts, fill=c["pulse"], width=4)
 
-    # KSE-100 summary card
+    # Marigold kicker strip: DAILY BRIEF / YYYY-MM-DD
+    kicker_text = f"DAILY BRIEF  /  {facts['date']}"
+    draw.rounded_rectangle((pad, 158, pad + 470, 210), radius=4, fill=c["marigold"])
+    draw.text((pad + 18, 172), kicker_text, fill=c["ink"], font=f_mono_sm)
+
+    # KSE-100 headline block
     kse = facts["kse100"]
     kse_up = float(kse["pct_change"]) >= 0
-    kse_color = colors["up_text"] if kse_up else colors["down_text"]
-    arrow = "^" if kse_up else "v"
+    kse_move_color = c["up_text"] if kse_up else c["down_text"]
+    draw.text((pad, 240), "KSE-100", fill=c["ink"], font=f_serif_xl)
+    draw.text((pad, 336), f"{kse['close']:,.2f}", fill=c["teal"], font=f_mono_lg)
+    draw.text((pad + 390, 336), f"{kse['pct_change']:+.2f}%", fill=kse_move_color, font=f_mono_lg)
 
-    draw.rounded_rectangle(
-        (pad, 160, w - pad, 310),
-        radius=12,
-        fill=colors["surface"],
-        outline=colors["line"],
-        width=2,
-    )
-    draw.text((pad + 28, 182), "KSE-100 INDEX CLOSE", fill=colors["muted"], font=f_sans_sm)
-    draw.text((pad + 28, 222), f"{kse['close']:,.2f}", fill=colors["ink"], font=f_mono_lg)
-    draw.text(
-        (w - pad - 240, 228),
-        f"{arrow} {kse['pct_change']:+.2f}%",
-        fill=kse_color,
-        font=f_mono_lg,
-    )
+    # Top hairline divider
+    draw.line((pad, 422, w - pad, 422), fill=c["line"], width=3)
 
     # Two columns: Top Gainers & Top Losers
-    col_w = (w - pad * 2 - 24) // 2
-    y_cols = 336
-    col_h = 300
-
-    for idx, (title, items, accent) in enumerate(
+    col_x = [pad, 558]
+    for idx, (heading, items, accent) in enumerate(
         [
-            ("TOP GAINERS (KSE-30)", facts.get("top_gainers", []), colors["up_text"]),
-            ("TOP LOSERS (KSE-30)", facts.get("top_losers", []), colors["down_text"]),
+            ("TOP GAINERS (KSE-30)", facts.get("top_gainers", []), c["up_text"]),
+            ("TOP LOSERS (KSE-30)", facts.get("top_losers", []), c["down_text"]),
         ]
     ):
-        x0 = pad + idx * (col_w + 24)
-        draw.rounded_rectangle(
-            (x0, y_cols, x0 + col_w, y_cols + col_h),
-            radius=12,
-            fill=colors["surface"],
-            outline=colors["line"],
-            width=2,
-        )
-        draw.text((x0 + 24, y_cols + 22), title, fill=colors["muted"], font=f_sans_sm)
+        x0 = col_x[idx]
+        draw.text((x0, 448), heading, fill=c["muted"], font=f_sans_bold)
         for row_i, item in enumerate(items[:3]):
-            ry = y_cols + 72 + row_i * 72
-            draw.text((x0 + 24, ry), str(item["symbol"]), fill=colors["ink"], font=f_sans_md)
+            ry = 492 + row_i * 58
+            line_txt = f"{item['symbol']:<7} {item['pct_change']:+.2f}%"
+            draw.text((x0, ry), line_txt, fill=accent, font=f_mono_md)
             draw.text(
-                (x0 + 24, ry + 30),
+                (x0 + 265, ry + 5),
                 f"Vol {format_volume(item['volume'])}",
-                fill=colors["muted"],
+                fill=c["muted"],
                 font=f_caption,
             )
-            draw.text(
-                (x0 + col_w - 140, ry + 6),
-                f"{item['pct_change']:+.2f}%",
-                fill=accent,
-                font=f_mono_md,
-            )
 
-    # Sectors & Volume strip
-    y_sec = 660
-    draw.rounded_rectangle(
-        (pad, y_sec, w - pad, y_sec + 110),
-        radius=12,
-        fill=colors["surface"],
-        outline=colors["line"],
-        width=2,
-    )
+    # Sector summary row
     best = facts.get("best_sector")
     worst = facts.get("worst_sector")
     if best and worst:
-        draw.text(
-            (pad + 24, y_sec + 20),
-            f"Best Sector: {best['sector'].title()} ({best['avg_pct_change']:+.2f}%)",
-            fill=colors["up_text"],
-            font=f_sans_sm,
+        sec_txt = (
+            f"Best: {best['sector'].title()} ({best['avg_pct_change']:+.2f}%)   "
+            f"|   Worst: {worst['sector'].title()} ({worst['avg_pct_change']:+.2f}%)"
         )
-        draw.text(
-            (pad + 24, y_sec + 58),
-            f"Worst Sector: {worst['sector'].title()} ({worst['avg_pct_change']:+.2f}%)",
-            fill=colors["down_text"],
-            font=f_sans_sm,
-        )
+        draw.text((pad, 678), sec_txt, fill=c["ink"], font=f_caption)
 
-    # Term of the day
-    y_term = 794
+    # Bottom hairline divider
+    draw.line((pad, 718, w - pad, 718), fill=c["line"], width=3)
+
+    # Term of the Day section
     term = facts["term_of_the_day"]
-    draw.rounded_rectangle(
-        (pad, y_term, w - pad, y_term + 188),
-        radius=12,
-        fill=colors["surface"],
-        outline=colors["line"],
-        width=2,
-    )
-    draw.text((pad + 24, y_term + 18), "TERM OF THE DAY", fill=colors["pulse_text"], font=f_sans_sm)
-    draw.text((pad + 24, y_term + 48), str(term["term"]), fill=colors["ink"], font=f_serif_md)
-    wrapped = textwrap.fill(str(term["definition"]), width=76)
-    draw.multiline_text(
-        (pad + 24, y_term + 94), wrapped, fill=colors["muted"], font=f_sans_sm, spacing=6
-    )
+    draw.text((pad, 748), "TERM OF THE DAY", fill=c["pulse_text"], font=f_mono_sm)
+    draw.text((pad, 788), str(term["term"]), fill=c["ink"], font=f_serif_md)
+    wrapped = textwrap.fill(str(term["definition"]), width=72)
+    draw.multiline_text((pad, 854), wrapped, fill=c["muted"], font=f_sans_sm, spacing=8)
 
-    # Footer disclaimer
-    draw.text((pad, 1015), DISCLAIMER, fill=colors["muted"], font=f_caption)
+    # Subtle bottom teal band + disclaimer strip
+    draw.rectangle((0, 998, w, h), fill=c["sand"])
+    draw.line((0, 998, w, 998), fill=c["line"], width=2)
+    draw.text((pad, 1028), DISCLAIMER, fill=c["muted"], font=f_caption)
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, format="PNG")
