@@ -266,7 +266,7 @@
               <td><strong>Content marketing &amp; videos</strong></td>
               <td>Creatives</td>
               <td>
-                <span class="status-chip status-chip--warn">Storyboards Ready</span>
+                <span class="status-chip">Live MP4 (GravityCut)</span>
               </td>
               <td><a href="#videos" class="text-teal" style="font-size:0.8125rem;font-weight:600;">View →</a></td>
             </tr>
@@ -959,21 +959,19 @@
     <section id="videos" class="dm-section">
       <div class="dm-section-head">
         <h2 class="section-title" style="margin:0;">Promotional Video Cards</h2>
-        <span class="tag">Ready for MP4 drop-in</span>
+        <span class="tag">Rendered via GravityCut · H.264 MP4</span>
       </div>
       <p class="muted" style="font-size:0.875rem;margin-top:0;">
-        Drop final MP4 renders into <code>src/nabz/site/static/videos/</code> with the matching filename and rebuild to activate inline video playback automatically.
+        Three promotional videos rendered locally with GravityCut using synced Figma design tokens, real SQLite PSX figures, and copyright-safe 48 kHz synthesized audio.
       </p>
       <div class="grid grid-3">
         
         <article class="panel video-card">
           <div class="video-frame">
             
-            <img src="../assets/promo/promo-whatsapp-mobile.png" alt="Video storyboard poster for Meet Nabz — Read the Market in 60 Seconds" loading="lazy">
-            <div class="video-badge-row">
-              <span class="video-pill">0:35 · Storyboard</span>
-              <span class="video-pill video-pill--dark">16:9 / 9:16 Launch Reel</span>
-            </div>
+            <video controls preload="metadata" poster="../assets/promo/promo-whatsapp-mobile.png">
+              <source src="../assets/videos/nabz-launch-teaser.mp4" type="video/mp4">
+            </video>
             
           </div>
           <div class="creative-body">
@@ -1002,11 +1000,9 @@
         <article class="panel video-card">
           <div class="video-frame">
             
-            <img src="../assets/promo/promo-desktop-workspace.png" alt="Video storyboard poster for Four Pillars Explained: How a Snapshot Works" loading="lazy">
-            <div class="video-badge-row">
-              <span class="video-pill">0:45 · Storyboard</span>
-              <span class="video-pill video-pill--dark">9:16 Explainer Short</span>
-            </div>
+            <video controls preload="metadata" poster="../assets/promo/promo-desktop-workspace.png">
+              <source src="../assets/videos/nabz-methodology-explainer.mp4" type="video/mp4">
+            </video>
             
           </div>
           <div class="creative-body">
@@ -1037,11 +1033,9 @@
         <article class="panel video-card">
           <div class="video-frame">
             
-            <img src="../assets/promo/promo-campus-poster.png" alt="Video storyboard poster for Campus Launch: Scan, Read, Learn" loading="lazy">
-            <div class="video-badge-row">
-              <span class="video-pill">0:20 · Storyboard</span>
-              <span class="video-pill video-pill--dark">9:16 Campus Story Ad</span>
-            </div>
+            <video controls preload="metadata" poster="../assets/promo/promo-campus-poster.png">
+              <source src="../assets/videos/nabz-campus-qr.mp4" type="video/mp4">
+            </video>
             
           </div>
           <div class="creative-body">

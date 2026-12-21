@@ -71,6 +71,13 @@ def test_build_site_generates_pages_seo_and_passes_lint(
     assert "Promotional Video Cards" in dm_html
     assert "Target Keyword Map" in dm_html
     assert "UTM-Tracked Campaign Links" in dm_html
+    assert "<video controls" in dm_html
+    for vid in (
+        "nabz-launch-teaser.mp4",
+        "nabz-methodology-explainer.mp4",
+        "nabz-campus-qr.mp4",
+    ):
+        assert (site_dir / "assets" / "videos" / vid).exists()
 
     # Check social SVG exports
     social_dir = exports_dir / "social"

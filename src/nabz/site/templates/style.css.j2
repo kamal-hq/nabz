@@ -819,15 +819,17 @@ dialog.waitlist-dialog::backdrop { background: rgba(17, 37, 30, 0.58); }
 .video-card { padding: 0; overflow: hidden; display: flex; flex-direction: column; }
 .video-frame {
   position: relative;
-  background: var(--color-ink);
+  background: var(--color-paper);
   border-bottom: var(--border-default);
 }
 .video-frame img, .video-frame video {
   width: 100%;
   aspect-ratio: 16 / 9;
-  object-fit: cover;
+  object-fit: contain;
+  background: var(--color-paper);
   display: block;
 }
+.video-frame img { object-fit: cover; }
 .video-badge-row {
   position: absolute;
   top: 10px;
