@@ -1,0 +1,12 @@
+pyproject.toml
+src/
+tests/
+config/
+data/
+docs/
+output/
+.github/
+.pre-commit-config.yaml
+.env*
+*.md
+Nabz.docx

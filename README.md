@@ -50,7 +50,7 @@ ruff check .
 
 ## Deploy to Vercel (Static)
 
-The repository includes [vercel.json](vercel.json) configured with `"outputDirectory": "site"`, `"cleanUrls": true`, and `"trailingSlash": true`.
+The repository includes [vercel.json](vercel.json) (`"framework": null`, `"outputDirectory": "site"`, `"cleanUrls": true`, `"trailingSlash": true`) and [.vercelignore](.vercelignore) (excludes `pyproject.toml` and Python sources so Vercel serves `site/` directly without invoking the Python serverless runtime).
 
 1. Push this repository to GitHub (the pre-built `site/` folder is committed).
 2. Import the GitHub repository in Vercel — no build command or Node framework is required.
