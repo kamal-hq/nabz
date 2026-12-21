@@ -50,6 +50,8 @@ ruff check .
 
 ## Deploy to Vercel (Static)
 
+- **Live URL**: https://mfknbs-nabz.vercel.app
+
 The repository includes [vercel.json](vercel.json) (`"framework": null`, `"outputDirectory": "site"`, `"cleanUrls": true`, `"trailingSlash": true`) and [.vercelignore](.vercelignore) (excludes `pyproject.toml` and Python sources so Vercel serves `site/` directly without invoking the Python serverless runtime).
 
 1. Push this repository to GitHub (the pre-built `site/` folder is committed).

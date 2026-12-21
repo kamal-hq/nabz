@@ -66,6 +66,7 @@ body {
 }
 
 a { color: inherit; }
+img { max-width: 100%; height: auto; }
 button:not(:disabled), select { cursor: pointer; }
 
 :where(a, button, input, select, textarea, summary, [role='button']):focus-visible {
@@ -433,7 +434,9 @@ button:not(:disabled), select { cursor: pointer; }
 .hero-figure img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1.18;
+  max-height: 460px;
   object-fit: cover;
   object-position: center 48%;
 }

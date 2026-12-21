@@ -99,7 +99,7 @@ def build_site(
     meth_md = (methodology_path or (PROJECT_ROOT / "METHODOLOGY.md")).read_text(encoding="utf-8")
     methodology_html = render_markdown(meth_md)
 
-    base_url = (os.getenv("NABZ_BASE_URL") or "https://example.github.io/nabz").rstrip("/")
+    base_url = (os.getenv("NABZ_BASE_URL") or "https://mfknbs-nabz.vercel.app").rstrip("/")
     waitlist_action = os.getenv("WAITLIST_FORM_ACTION", "").strip()
     analytics_id = os.getenv("ANALYTICS_ID", "").strip()
 

@@ -30,7 +30,7 @@ def generate_utm_links(
     out_csv: Path | None = None,
 ) -> Path:
     """Write tracked UTM links for all channels and landing pages."""
-    root = (base_url or os.getenv("NABZ_BASE_URL") or "https://example.github.io/nabz").rstrip("/")
+    root = (base_url or os.getenv("NABZ_BASE_URL") or "https://mfknbs-nabz.vercel.app").rstrip("/")
     path = out_csv or (EXPORTS_DIR / "utm_links.csv")
     path.parent.mkdir(parents=True, exist_ok=True)
 
