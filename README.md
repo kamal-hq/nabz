@@ -48,6 +48,16 @@ ruff check .
 
 ---
 
+## Deploy to Vercel (Static)
+
+The repository includes [vercel.json](vercel.json) configured with `"outputDirectory": "site"`, `"cleanUrls": true`, and `"trailingSlash": true`.
+
+1. Push this repository to GitHub (the pre-built `site/` folder is committed).
+2. Import the GitHub repository in Vercel — no build command or Node framework is required.
+3. Every route (`/`, `/briefs/`, `/companies/LUCK/`, `/screener/`, `/methodology/`, `/pricing/`, `/dm-plan/`) deploys over HTTPS automatically.
+
+---
+
 ## Documentation & Methodology
 
 - **Scoring rules & worked example**: [METHODOLOGY.md](METHODOLOGY.md)

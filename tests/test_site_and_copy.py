@@ -59,7 +59,18 @@ def test_build_site_generates_pages_seo_and_passes_lint(
     assert (site_dir / "assets" / "site.js").exists()
     assert (site_dir / "assets" / "favicon.png").exists()
     assert (site_dir / "assets" / "nabz-market.webp").exists()
+    assert (site_dir / "dm-plan" / "index.html").exists()
+    assert (site_dir / "assets" / "social" / "nabz-whatsapp-avatar.svg").exists()
+    assert (site_dir / "assets" / "social" / "nabz-linkedin-banner.svg").exists()
+    assert (site_dir / "assets" / "social" / "nabz-instagram-slide-5.svg").exists()
     assert (site_dir / "robots.txt").exists()
+
+    dm_html = (site_dir / "dm-plan" / "index.html").read_text(encoding="utf-8")
+    assert "18-Item Requirement Map" in dm_html
+    assert "SEO Product Description" in dm_html
+    assert "Promotional Video Cards" in dm_html
+    assert "Target Keyword Map" in dm_html
+    assert "UTM-Tracked Campaign Links" in dm_html
 
     # Check social SVG exports
     social_dir = exports_dir / "social"

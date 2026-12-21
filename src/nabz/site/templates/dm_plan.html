@@ -1,0 +1,509 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap page-shell">
+  <span class="eyebrow">{{ dm_plan.meta.eyebrow }}</span>
+  <h1 class="page-title">{{ dm_plan.meta.title }}</h1>
+  <p class="page-desc">{{ dm_plan.meta.description }}</p>
+
+  <nav class="toc-pills" aria-label="DM Plan sections">
+    <a class="toc-pill" href="#checklist">01 Checklist (18)</a>
+    <a class="toc-pill" href="#foundation">02 Foundation</a>
+    <a class="toc-pill" href="#market">03 Market & Pricing</a>
+    <a class="toc-pill" href="#seo">04 SEO & Keywords</a>
+    <a class="toc-pill" href="#channels">05 Channels</a>
+    <a class="toc-pill" href="#launch">06 Launch & UTMs</a>
+    <a class="toc-pill" href="#creatives">07 Photos & Creatives</a>
+    <a class="toc-pill" href="#videos">08 Promo Videos</a>
+    <a class="toc-pill" href="#kpis">09 KPI & Budget</a>
+  </nav>
+
+  <div class="page-body">
+    <!-- 1. 18-Item Requirement Checklist -->
+    <section id="checklist" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">18-Item Requirement Map</h2>
+        <span class="tag">Reorganized from handwritten notes</span>
+      </div>
+      <div class="panel table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Requirement</th>
+              <th>Section</th>
+              <th>Status</th>
+              <th>Jump</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in dm_plan.checklist %}
+            <tr>
+              <td class="mono">{{ "%02d"|format(row.id) }}</td>
+              <td><strong>{{ row.requirement }}</strong></td>
+              <td>{{ row.group }}</td>
+              <td>
+                <span class="status-chip{% if 'Placeholder' in row.status or 'Ready' in row.status %} status-chip--warn{% endif %}">{{ row.status }}</span>
+              </td>
+              <td><a href="{{ row.anchor }}" class="text-teal" style="font-size:0.8125rem;font-weight:600;">View →</a></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Foundation -->
+    <section id="foundation" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Foundation & Positioning</h2>
+        <span class="tag">Industry · Product · Brand · SEO Copy</span>
+      </div>
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        <article class="panel">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Industry & Real Product</span>
+          <h3 class="font-serif" style="margin:8px 0;">{{ dm_plan.foundation.product_name }}</h3>
+          <p class="muted" style="font-size:0.875rem;margin-bottom:8px;"><strong>Industry:</strong> {{ dm_plan.foundation.industry }}</p>
+          <p style="font-size:0.9375rem;margin-bottom:0;">{{ dm_plan.foundation.product_summary }}</p>
+        </article>
+        <article class="panel">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Brand Name & Positioning</span>
+          <h3 class="font-serif" style="margin:8px 0;">{{ dm_plan.foundation.brand_name }}</h3>
+          <p class="muted" style="font-size:0.875rem;margin-bottom:8px;">{{ dm_plan.foundation.brand_rationale }}</p>
+          <p style="font-size:0.9375rem;margin-bottom:0;"><strong>Positioning:</strong> {{ dm_plan.foundation.positioning }}</p>
+        </article>
+      </div>
+
+      <article class="panel" style="margin-bottom:16px;">
+        <div class="snap-head" style="margin-bottom:8px;">
+          <h3 class="font-serif" style="margin:0;">SEO Product Description</h3>
+          <span class="tag">On-page copy</span>
+        </div>
+        <p class="mono muted" style="font-size:0.8rem;margin:0 0 8px;"><strong>Meta description ({{ dm_plan.foundation.seo_meta_description|length }} chars):</strong> {{ dm_plan.foundation.seo_meta_description }}</p>
+        <p style="margin:0;font-size:0.9375rem;line-height:1.65;">{{ dm_plan.foundation.seo_long_description }}</p>
+      </article>
+
+      <article class="panel table-wrap">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">Competitor & Pricing Benchmark Framework</h3>
+          <span class="tag">Fill live prices in Component 3</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Pricing Model</th>
+              <th>Free Offer</th>
+              <th>Gap Nabz Fills</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for comp in dm_plan.foundation.competitors %}
+            <tr>
+              <td><strong>{{ comp.slot }}</strong></td>
+              <td>{{ comp.pricing_model }}</td>
+              <td>{{ comp.free_offer }}</td>
+              <td>{{ comp.nabz_gap }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- 3. Market, Segment & Pricing Strategy -->
+    <section id="market" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Market & Pricing Strategy</h2>
+        <span class="tag">Segment · Launch Location · Why</span>
+      </div>
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        <article class="panel">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Target Segment</span>
+          <h3 class="font-serif" style="margin:8px 0;">{{ dm_plan.market.target_segment.headline }}</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.9rem;display:grid;gap:6px;">
+            {% for t in dm_plan.market.target_segment.traits %}
+            <li>{{ t }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+        <article class="panel">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Location of Launching</span>
+          <h3 class="font-serif" style="margin:8px 0;">Online-First via Vercel (Pakistan)</h3>
+          <p style="font-size:0.9rem;margin-bottom:8px;"><strong>Primary:</strong> {{ dm_plan.market.launch_location.primary }}</p>
+          <p class="muted" style="font-size:0.875rem;margin-bottom:0;"><strong>Campus anchors:</strong> {{ dm_plan.market.launch_location.anchors }}</p>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">Pricing Strategy: {{ dm_plan.market.pricing_rationale.model }}</h3>
+          <a href="{{ root_prefix }}pricing/index.html" class="text-teal" style="font-size:0.875rem;font-weight:600;">View Pricing Page →</a>
+        </div>
+        <div class="grid grid-2">
+          {% for pt in dm_plan.market.pricing_rationale.points %}
+          <div style="border-top:var(--border-default);padding-top:12px;">
+            <strong style="display:block;margin-bottom:4px;">{{ pt.title }}</strong>
+            <p class="muted" style="margin:0;font-size:0.875rem;">{{ pt.detail }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. SEO & Keywords -->
+    <section id="seo" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">SEO Architecture & Keywords</h2>
+        <span class="tag">{{ html_pages_count }} static pages indexed</span>
+      </div>
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        {% for p in dm_plan.discoverability.pillars %}
+        <article class="panel">
+          <h3 class="font-serif" style="margin:0 0 6px;font-size:1.3rem;">{{ p.title }}</h3>
+          <p class="muted" style="margin:0;font-size:0.875rem;">{{ p.detail }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      <article class="panel table-wrap">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">Target Keyword Map (<code>data/seed/keywords.csv</code>)</h3>
+          <span class="tag">Replace with Keyword Planner volumes</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Page Key</th>
+              <th>Primary Keyword</th>
+              <th>Secondary Keywords</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for kw in keyword_rows %}
+            <tr>
+              <td class="mono">{{ kw.page_key }}</td>
+              <td><strong>{{ kw.target_keyword }}</strong></td>
+              <td class="muted">{{ kw.secondary_keywords.replace(";", ", ") }}</td>
+              <td><span class="status-chip status-chip--warn">{{ kw.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- 5. Channels -->
+    <section id="channels" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Digital Channels & Mobile Strategy</h2>
+        <span class="tag">Social · WhatsApp · Mobile · Content</span>
+      </div>
+      <article class="panel table-wrap" style="margin-bottom:16px;">
+        <h3 class="font-serif" style="margin:0 0 12px;">Social Media Platform Matrix</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Strategic Role</th>
+              <th>Cadence</th>
+              <th>Creative Format</th>
+              <th>Primary KPI</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for pl in dm_plan.channels.platforms %}
+            <tr>
+              <td><strong>{{ pl.platform }}</strong></td>
+              <td>{{ pl.role }}</td>
+              <td class="mono" style="font-size:0.8rem;">{{ pl.cadence }}</td>
+              <td>{{ pl.format }}</td>
+              <td class="muted">{{ pl.primary_kpi }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        <article class="panel">
+          <h3 class="font-serif" style="margin:0 0 8px;">WhatsApp Channel Strategy</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            {% for item in dm_plan.channels.whatsapp_strategy %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="font-serif" style="margin:0 0 8px;">Mobile Marketing Strategy</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            {% for item in dm_plan.channels.mobile_strategy %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+      </div>
+      <article class="panel">
+        <h3 class="font-serif" style="margin:0 0 12px;">4-Week Launch Content Calendar</h3>
+        <div class="grid grid-2">
+          {% for wk in dm_plan.channels.content_calendar %}
+          <div style="border-top:var(--border-default);padding-top:10px;">
+            <strong class="mono text-teal" style="font-size:0.8rem;text-transform:uppercase;">{{ wk.week }}</strong>
+            <p class="muted" style="margin:4px 0 0;font-size:0.875rem;">{{ wk.themes }}</p>
+          </div>
+          {% endfor %}
+        </div>
+      </article>
+    </section>
+
+    <!-- 6. Launch & UTMs -->
+    <section id="launch" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Launch Plan & UTM Tracking</h2>
+        <span class="tag">Vercel · Hybrid · Promotion</span>
+      </div>
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        <article class="panel">
+          <h3 class="font-serif" style="margin:0 0 8px;">{{ dm_plan.launch.vehicle_title }}</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            {% for pt in dm_plan.launch.vehicle_points %}
+            <li>{{ pt }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+        <article class="panel">
+          <h3 class="font-serif" style="margin:0 0 8px;">{{ dm_plan.launch.online_vs_offline.proposal }}</h3>
+          <p style="font-size:0.875rem;margin-bottom:8px;"><strong>Online:</strong> {{ dm_plan.launch.online_vs_offline.online_role }}</p>
+          <p style="font-size:0.875rem;margin-bottom:12px;"><strong>Offline:</strong> {{ dm_plan.launch.online_vs_offline.offline_role }}</p>
+          <strong style="font-size:0.8125rem;text-transform:uppercase;" class="mono text-teal">Initial Promotion Sprint</strong>
+          <ul style="margin:6px 0 0;padding-left:18px;font-size:0.875rem;display:grid;gap:4px;">
+            {% for item in dm_plan.launch.initial_promotion %}
+            <li>{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </article>
+      </div>
+      <article class="panel table-wrap">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">UTM-Tracked Campaign Links (Sample)</h3>
+          <span class="tag">{{ utm_rows|length }} links exported</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Channel</th>
+              <th>Page</th>
+              <th>Medium</th>
+              <th>Campaign</th>
+              <th>Tracked URL</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for u in utm_rows[:12] %}
+            <tr>
+              <td class="mono"><strong>{{ u.channel }}</strong></td>
+              <td>{{ u.page }}</td>
+              <td class="muted">{{ u.utm_medium }}</td>
+              <td class="mono" style="font-size:0.78rem;">{{ u.utm_campaign }}</td>
+              <td class="mono" style="font-size:0.72rem;word-break:break-all;">{{ u.url }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <!-- 7. Photographical Representation & Social Creatives -->
+    <section id="creatives" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Photos & Social Creatives</h2>
+        <span class="tag">Photographical Representation</span>
+      </div>
+      <div class="grid grid-2" style="margin-bottom:20px;">
+        {% for ph in dm_plan.photos %}
+        <article class="panel creative-card">
+          <img class="creative-media" src="{{ root_prefix }}{{ ph.file }}" alt="{{ ph.alt }}" loading="lazy">
+          <div class="creative-body">
+            <div class="snap-head">
+              <h3 class="font-serif" style="margin:0;font-size:1.25rem;">{{ ph.title }}</h3>
+              <span class="tag">{{ ph.category }}</span>
+            </div>
+            <p class="muted" style="margin:0;font-size:0.875rem;">{{ ph.caption }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+
+      <h3 class="font-serif" style="margin:24px 0 12px;font-size:1.6rem;">Brand & Social Media Assets (Token-Synced)</h3>
+      <div class="grid grid-3" style="margin-bottom:16px;">
+        {% if social_assets.avatar %}
+        <article class="panel creative-card">
+          <img class="creative-media creative-media--square" src="{{ root_prefix }}{{ social_assets.avatar }}" alt="Nabz WhatsApp Channel square avatar">
+          <div class="creative-body">
+            <div class="snap-head">
+              <strong class="font-serif">WhatsApp Avatar</strong>
+              <span class="tag">1080×1080</span>
+            </div>
+            <a class="btn btn-secondary" href="{{ root_prefix }}{{ social_assets.avatar }}" download>Download SVG</a>
+          </div>
+        </article>
+        {% endif %}
+        {% if latest_brief_png %}
+        <article class="panel creative-card">
+          <img class="creative-media creative-media--square" src="{{ root_prefix }}{{ latest_brief_png }}" alt="Latest Nabz PSX daily brief data card">
+          <div class="creative-body">
+            <div class="snap-head">
+              <strong class="font-serif">Live Daily Brief Card</strong>
+              <span class="tag">1080×1080 PNG</span>
+            </div>
+            <a class="btn btn-secondary" href="{{ root_prefix }}{{ latest_brief_png }}" download>Download PNG</a>
+          </div>
+        </article>
+        {% endif %}
+        {% if social_assets.banner %}
+        <article class="panel creative-card">
+          <img class="creative-media creative-media--banner" src="{{ root_prefix }}{{ social_assets.banner }}" alt="Nabz LinkedIn company banner">
+          <div class="creative-body">
+            <div class="snap-head">
+              <strong class="font-serif">LinkedIn Banner</strong>
+              <span class="tag">1584×396</span>
+            </div>
+            <a class="btn btn-secondary" href="{{ root_prefix }}{{ social_assets.banner }}" download>Download SVG</a>
+          </div>
+        </article>
+        {% endif %}
+      </div>
+
+      {% if social_assets.slides %}
+      <h3 class="font-serif" style="margin:24px 0 12px;font-size:1.45rem;">Instagram Explainer Carousel (5 Slides · 1080×1350)</h3>
+      <div class="grid grid-3">
+        {% for slide in social_assets.slides %}
+        <article class="panel creative-card">
+          <img class="creative-media creative-media--portrait" src="{{ root_prefix }}{{ slide.path }}" alt="Instagram explainer carousel slide {{ slide.index }}" loading="lazy">
+          <div class="creative-body">
+            <div class="snap-head">
+              <span class="mono" style="font-size:0.8125rem;font-weight:600;">Slide 0{{ slide.index }}</span>
+              <a href="{{ root_prefix }}{{ slide.path }}" download class="text-teal" style="font-size:0.8125rem;font-weight:600;">SVG ↓</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </section>
+
+    <!-- 8. Promotional Video Cards -->
+    <section id="videos" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Promotional Video Cards</h2>
+        <span class="tag">Ready for MP4 drop-in</span>
+      </div>
+      <p class="muted" style="font-size:0.875rem;margin-top:0;">
+        Drop final MP4 renders into <code>src/nabz/site/static/videos/</code> with the matching filename and rebuild to activate inline video playback automatically.
+      </p>
+      <div class="grid grid-3">
+        {% for v in video_cards %}
+        <article class="panel video-card">
+          <div class="video-frame">
+            {% if v.video_rel %}
+            <video controls preload="metadata" poster="{{ root_prefix }}{{ v.poster_image }}">
+              <source src="{{ root_prefix }}{{ v.video_rel }}" type="video/mp4">
+            </video>
+            {% else %}
+            <img src="{{ root_prefix }}{{ v.poster_image }}" alt="Video storyboard poster for {{ v.title }}" loading="lazy">
+            <div class="video-badge-row">
+              <span class="video-pill">{{ v.duration }} · Storyboard</span>
+              <span class="video-pill video-pill--dark">{{ v.format }}</span>
+            </div>
+            {% endif %}
+          </div>
+          <div class="creative-body">
+            <span class="mono text-teal" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.06em;">{{ v.channel }}</span>
+            <h3 class="font-serif" style="margin:0;font-size:1.3rem;line-height:1.2;">{{ v.title }}</h3>
+            <p style="margin:0;font-size:0.875rem;"><strong>Hook:</strong> {{ v.hook }}</p>
+            <p class="muted" style="margin:0;font-size:0.8125rem;"><strong>CTA:</strong> {{ v.cta }}</p>
+            <details class="script-details">
+              <summary>View storyboard &amp; voiceover script</summary>
+              <ul>
+                {% for beat in v.storyboard %}
+                <li>{{ beat }}</li>
+                {% endfor %}
+              </ul>
+              <p class="script-quote">{{ v.script }}</p>
+            </details>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <!-- 9. Analytics Layer: KPI & Budget Model -->
+    <section id="kpis" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Analytics Layer — 12-Month KPI Model</h2>
+        <span class="tag">PLACEHOLDER assumptions</span>
+      </div>
+      <div class="panel table-wrap" style="margin-bottom:16px;">
+        <h3 class="font-serif" style="margin:0 0 12px;">Scenario Summary (<code>output/exports/dim_scenario.csv</code>)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Scenario</th>
+              <th>Break-Even (Mo.)</th>
+              <th>Cumul. BE (Mo.)</th>
+              <th>Month 12 Subs</th>
+              <th>Month 12 Rev (PKR)</th>
+              <th>LTV / CAC</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for s in scenario_rows %}
+            <tr>
+              <td class="mono"><strong>{{ s.scenario }}</strong></td>
+              <td class="mono">{{ s.break_even_month or "N/A" }}</td>
+              <td class="mono">{{ s.cumulative_break_even_month or "N/A" }}</td>
+              <td class="mono">{{ s.m12_total_subs }}</td>
+              <td class="mono">{{ s.m12_total_revenue_pkr }}</td>
+              <td class="mono">{{ s.m12_ltv_cac_ratio }}×</td>
+              <td><span class="status-chip status-chip--warn">{{ s.status }}</span></td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% if sensitivity_rows %}
+      <div class="panel table-wrap">
+        <h3 class="font-serif" style="margin:0 0 12px;">Base-Case Sensitivity (Conversion &amp; CAC ±25%)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>Conv. Δ</th>
+              <th>CAC Δ</th>
+              <th>M12 Revenue (PKR)</th>
+              <th>M12 Contribution (PKR)</th>
+              <th>Blended CAC</th>
+              <th>Blended LTV</th>
+              <th>LTV / CAC</th>
+              <th>BE Month</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for sr in sensitivity_rows %}
+            <tr>
+              <td class="mono">{{ sr.conversion_delta_pct }}%</td>
+              <td class="mono">{{ sr.cac_delta_pct }}%</td>
+              <td class="mono">{{ sr.m12_total_revenue_pkr }}</td>
+              <td class="mono">{{ sr.m12_contribution_pkr }}</td>
+              <td class="mono">{{ sr.blended_cac_pkr }}</td>
+              <td class="mono">{{ sr.blended_ltv_pkr }}</td>
+              <td class="mono">{{ sr.ltv_cac_ratio }}×</td>
+              <td class="mono">{{ sr.break_even_month or "N/A" }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+    </section>
+  </div>
+</div>
+{% endblock %}

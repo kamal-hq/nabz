@@ -70,6 +70,13 @@ def _load_keywords(keywords_csv: Path | None = None) -> dict[str, str]:
     return out
 
 
+def _load_csv_rows(path: Path) -> list[dict[str, str]]:
+    if not path.exists():
+        return []
+    with path.open("r", encoding="utf-8", newline="") as f:
+        return [dict(r) for r in csv.DictReader(f)]
+
+
 def _write_html(path: Path, html_text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(html_text, encoding="utf-8")
@@ -115,6 +122,23 @@ def build_site(
         src_asset = STATIC_DIR / asset_name
         if src_asset.exists():
             shutil.copy2(src_asset, site_dir / "assets" / asset_name)
+
+    # Copy editorial promo photography and optional MP4 video renders
+    promo_src = STATIC_DIR / "promo"
+    if promo_src.exists():
+        promo_dst = site_dir / "assets" / "promo"
+        promo_dst.mkdir(parents=True, exist_ok=True)
+        for item in sorted(promo_src.iterdir()):
+            if item.is_file():
+                shutil.copy2(item, promo_dst / item.name)
+
+    videos_src = STATIC_DIR / "videos"
+    if videos_src.exists():
+        videos_dst = site_dir / "assets" / "videos"
+        videos_dst.mkdir(parents=True, exist_ok=True)
+        for item in sorted(videos_src.iterdir()):
+            if item.is_file():
+                shutil.copy2(item, videos_dst / item.name)
 
     # 2. Load DB data
     as_of = get_latest_as_of(db_path)
@@ -443,7 +467,70 @@ def build_site(
     )
     sitemap_urls.insert(0, f"{base_url}/")
 
-    # 8. sitemap.xml & robots.txt
+    # 8. UTM links CSV & Figma-synced social SVG exports (copied into site/assets/social/)
+    utm_csv_path = generate_utm_links(base_url=base_url, out_csv=exports_dir / "utm_links.csv")
+    social_files = export_social_svgs(tokens, exports_dir / "social")
+    social_dst = site_dir / "assets" / "social"
+    social_dst.mkdir(parents=True, exist_ok=True)
+    for sf in social_files:
+        shutil.copy2(sf, social_dst / sf.name)
+
+    social_assets: dict[str, Any] = {
+        "avatar": "assets/social/nabz-whatsapp-avatar.svg",
+        "banner": "assets/social/nabz-linkedin-banner.svg",
+        "slides": [
+            {"index": i, "path": f"assets/social/nabz-instagram-slide-{i}.svg"}
+            for i in range(1, 6)
+        ],
+    }
+
+    # 9. Digital Marketing & Class Project Showcase (/dm-plan/)
+    dm_plan_path = config_dir / "dm_plan.yaml"
+    if dm_plan_path.exists():
+        dm_plan = yaml.safe_load(dm_plan_path.read_text(encoding="utf-8"))
+        kw_path = keywords_csv or (SEED_DATA_DIR / "keywords.csv")
+        keyword_rows = _load_csv_rows(kw_path)
+        utm_rows = _load_csv_rows(utm_csv_path)
+        scenario_rows = _load_csv_rows(exports_dir / "dim_scenario.csv")
+        sensitivity_rows = _load_csv_rows(exports_dir / "sensitivity.csv")
+        latest_brief_png = (
+            brief_items[0]["image_rel"]
+            if brief_items and brief_items[0].get("image_rel")
+            else None
+        )
+        video_cards: list[dict[str, Any]] = []
+        for v in dm_plan.get("videos", []):
+            vf = str(v.get("video_file") or "")
+            video_rel = (
+                f"assets/videos/{vf}"
+                if vf and (videos_src / vf).exists()
+                else None
+            )
+            video_cards.append({**v, "video_rel": video_rel})
+
+        sitemap_urls.append(f"{base_url}/dm-plan/")
+        _write_html(
+            site_dir / "dm-plan" / "index.html",
+            env.get_template("dm_plan.html").render(
+                **base_ctx,
+                root_prefix="../",
+                nav_active="dm_plan",
+                page_title="Digital Marketing Plan & Creatives — Nabz",
+                meta_description=dm_plan["foundation"]["seo_meta_description"],
+                meta_keywords=keywords.get("dm_plan", ""),
+                dm_plan=dm_plan,
+                keyword_rows=keyword_rows,
+                utm_rows=utm_rows,
+                scenario_rows=scenario_rows,
+                sensitivity_rows=sensitivity_rows,
+                social_assets=social_assets,
+                latest_brief_png=latest_brief_png,
+                video_cards=video_cards,
+                html_pages_count=len(sitemap_urls),
+            ),
+        )
+
+    # 10. sitemap.xml & robots.txt
     url_nodes = "\n".join(f"  <url><loc>{xml_escape(u)}</loc></url>" for u in sitemap_urls)
     sitemap_xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -456,10 +543,6 @@ def build_site(
         f"User-agent: *\nAllow: /\nSitemap: {base_url}/sitemap.xml\n",
         encoding="utf-8",
     )
-
-    # 9. UTM links CSV & Figma-synced social SVG exports
-    generate_utm_links(base_url=base_url, out_csv=exports_dir / "utm_links.csv")
-    social_files = export_social_svgs(tokens, exports_dir / "social")
 
     return {
         "html_pages": len(sitemap_urls),
