@@ -59,18 +59,32 @@
 
   if (form) {
     form.addEventListener("submit", function (ev) {
-      // If no live WAITLIST_FORM_ACTION is configured, run safe preview confirmation
+      // If no live WAITLIST_FORM_ACTION is configured, save locally and confirm cleanly
       var action = form.getAttribute("action") || "";
       if (!action) {
         ev.preventDefault();
         var selected = tierSelect ? tierSelect.value : "Free";
+        var emailInput = form.querySelector('input[name="email"]');
+        var emailVal = emailInput ? emailInput.value.trim() : "";
+        try {
+          window.localStorage.setItem(
+            "nabz_waitlist_entry",
+            JSON.stringify({
+              email: emailVal,
+              plan: selected,
+              savedAt: new Date().toISOString()
+            })
+          );
+        } catch (_err) {
+          // Ignore storage restrictions in private browsing
+        }
         form.hidden = true;
         if (doneBox) doneBox.hidden = false;
         if (doneText) {
           doneText.textContent =
-            "Preview complete for the " +
+            "Thanks — your interest in the " +
             selected +
-            " plan. Set WAITLIST_FORM_ACTION in .env to enable live submissions.";
+            " tier is saved locally. All MVP snapshots and daily briefs are free to explore right now.";
         }
       }
     });

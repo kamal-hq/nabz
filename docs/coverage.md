@@ -8,7 +8,7 @@ Generated automatically from `data/nabz.db`. Missing data is shown as missing, n
 - **KSE-100 index rows**: 1244 (2021-12-16 to 2026-12-22)
 - **Target fiscal years checked**: 2026, 2025, 2024, 2023, 2022
 - **Negative prices/volumes in DB**: 0 (rejected during load: 0)
-- **Duplicate keys rejected during load**: 38231
+- **Duplicate keys rejected during load**: 0
 - **Daily moves > 40% flagged**: 2 (reported only; raw prices are never altered)
 
 ## Per-Symbol Coverage

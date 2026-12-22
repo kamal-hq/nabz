@@ -13,7 +13,7 @@ Fill missing fields in `data/seed/financials_seed.csv` (all monetary values in *
 | ATRL | REFINERY | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | ATRL | REFINERY | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | ATRL | REFINERY | 2022 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| DGKC | CEMENT | 2026 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| DGKC | CEMENT | 2026 | total_debt |
 | DGKC | CEMENT | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | DGKC | CEMENT | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | DGKC | CEMENT | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
@@ -23,11 +23,11 @@ Fill missing fields in `data/seed/financials_seed.csv` (all monetary values in *
 | EFERT | FERTILIZER | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | EFERT | FERTILIZER | 2022 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | FATIMA | FERTILIZER | 2026 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| FATIMA | FERTILIZER | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| FATIMA | FERTILIZER | 2025 | total_debt |
 | FATIMA | FERTILIZER | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | FATIMA | FERTILIZER | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | FATIMA | FERTILIZER | 2022 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| FCCL | CEMENT | 2026 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| FCCL | CEMENT | 2026 | total_debt |
 | FCCL | CEMENT | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | FCCL | CEMENT | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | FCCL | CEMENT | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
@@ -43,7 +43,7 @@ Fill missing fields in `data/seed/financials_seed.csv` (all monetary values in *
 | HUBC | POWER GENERATION & DISTRIBUTION | 2022 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | KEL | POWER GENERATION & DISTRIBUTION | 2026 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | KEL | POWER GENERATION & DISTRIBUTION | 2025 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| KEL | POWER GENERATION & DISTRIBUTION | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| KEL | POWER GENERATION & DISTRIBUTION | 2024 | total_debt |
 | KEL | POWER GENERATION & DISTRIBUTION | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | KEL | POWER GENERATION & DISTRIBUTION | 2022 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | LUCK | CEMENT | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
@@ -55,12 +55,12 @@ Fill missing fields in `data/seed/financials_seed.csv` (all monetary values in *
 | MARI | OIL & GAS EXPLORATION COMPANIES | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | MARI | OIL & GAS EXPLORATION COMPANIES | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | MARI | OIL & GAS EXPLORATION COMPANIES | 2022 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| MLCF | CEMENT | 2026 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| MLCF | CEMENT | 2026 | total_assets, total_liabilities, total_debt |
 | MLCF | CEMENT | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | MLCF | CEMENT | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | MLCF | CEMENT | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | MLCF | CEMENT | 2022 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| NRL | REFINERY | 2026 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| NRL | REFINERY | 2026 | total_debt |
 | NRL | REFINERY | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | NRL | REFINERY | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | NRL | REFINERY | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
@@ -70,11 +70,11 @@ Fill missing fields in `data/seed/financials_seed.csv` (all monetary values in *
 | OGDC | OIL & GAS EXPLORATION COMPANIES | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | OGDC | OIL & GAS EXPLORATION COMPANIES | 2022 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | PAEL | CABLE & ELECTRICAL GOODS | 2026 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| PAEL | CABLE & ELECTRICAL GOODS | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| PAEL | CABLE & ELECTRICAL GOODS | 2025 | total_debt |
 | PAEL | CABLE & ELECTRICAL GOODS | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | PAEL | CABLE & ELECTRICAL GOODS | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | PAEL | CABLE & ELECTRICAL GOODS | 2022 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| POL | OIL & GAS EXPLORATION COMPANIES | 2026 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| POL | OIL & GAS EXPLORATION COMPANIES | 2026 | total_debt |
 | POL | OIL & GAS EXPLORATION COMPANIES | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | POL | OIL & GAS EXPLORATION COMPANIES | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | POL | OIL & GAS EXPLORATION COMPANIES | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
@@ -90,16 +90,16 @@ Fill missing fields in `data/seed/financials_seed.csv` (all monetary values in *
 | PSO | OIL & GAS MARKETING COMPANIES | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | PSO | OIL & GAS MARKETING COMPANIES | 2022 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | PTC | TECHNOLOGY & COMMUNICATION | 2026 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| PTC | TECHNOLOGY & COMMUNICATION | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| PTC | TECHNOLOGY & COMMUNICATION | 2025 | total_debt |
 | PTC | TECHNOLOGY & COMMUNICATION | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | PTC | TECHNOLOGY & COMMUNICATION | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | PTC | TECHNOLOGY & COMMUNICATION | 2022 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| SAZEW | AUTOMOBILE ASSEMBLER | 2026 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| SAZEW | AUTOMOBILE ASSEMBLER | 2026 | total_debt |
 | SAZEW | AUTOMOBILE ASSEMBLER | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | SAZEW | AUTOMOBILE ASSEMBLER | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | SAZEW | AUTOMOBILE ASSEMBLER | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | SAZEW | AUTOMOBILE ASSEMBLER | 2022 | revenue, net_profit, total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
-| SEARL | PHARMACEUTICALS | 2026 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| SEARL | PHARMACEUTICALS | 2026 | total_debt |
 | SEARL | PHARMACEUTICALS | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | SEARL | PHARMACEUTICALS | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | SEARL | PHARMACEUTICALS | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
