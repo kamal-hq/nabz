@@ -1,0 +1,135 @@
+name: Daily PSX EOD Update
+
+on:
+  schedule:
+    # Mon-Fri at 12:30 UTC (5:30 PM PKT, after PSX close and EOD settlement)
+    - cron: "30 12 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-psx-update
+  cancel-in-progress: false
+
+jobs:
+  update-market-data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Ensure DejaVu fonts for PNG brief cards
+        run: |
+          test -f /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf || (sudo apt-get update && sudo apt-get install -y fonts-dejavu-core)
+
+      - name: Install package
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Initialize DB and ingest PSX EOD data
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nabz init
+          python -m nabz ingest --no-cache
+
+      - name: Verify ingested data completeness
+        env:
+          PYTHONPATH: src
+        run: |
+          python - <<'PY'
+          import sqlite3
+          import sys
+          from nabz.paths import DB_PATH
+
+          conn = sqlite3.connect(DB_PATH)
+          try:
+              symbols = conn.execute(
+                  "SELECT COUNT(DISTINCT symbol) FROM fact_price_daily"
+              ).fetchone()[0]
+              price_rows = conn.execute(
+                  "SELECT COUNT(*) FROM fact_price_daily"
+              ).fetchone()[0]
+              kse_rows = conn.execute(
+                  "SELECT COUNT(*) FROM fact_index_daily WHERE index_name = 'KSE100'"
+              ).fetchone()[0]
+              max_date = conn.execute(
+                  "SELECT MAX(date) FROM fact_price_daily"
+              ).fetchone()[0]
+          finally:
+              conn.close()
+
+          print(
+              f"Ingest check: symbols={symbols}, price_rows={price_rows}, "
+              f"kse100_rows={kse_rows}, max_date={max_date}"
+          )
+          errors = []
+          if symbols < 25:
+              errors.append(f"Expected >= 25 distinct symbols, got {symbols}")
+          if price_rows < 10000:
+              errors.append(f"Expected >= 10000 fact_price_daily rows, got {price_rows}")
+          if kse_rows < 500:
+              errors.append(f"Expected >= 500 KSE100 index rows, got {kse_rows}")
+          if not max_date:
+              errors.append("MAX(date) in fact_price_daily is NULL")
+          if errors:
+              for err in errors:
+                  print(f"SAFETY GUARD FAILED: {err}", file=sys.stderr)
+              sys.exit(1)
+          PY
+
+      - name: Score universe and generate missing recent briefs
+        env:
+          PYTHONPATH: src
+        run: |
+          python -m nabz score
+          python - <<'PY'
+          from nabz.brief.facts import get_available_trading_dates
+          from nabz.brief.pipeline import generate_brief_for_date
+          from nabz.paths import BRIEFS_DIR
+
+          dates = get_available_trading_dates(limit=5)
+          generated = 0
+          for d in dates:
+              if (BRIEFS_DIR / f"{d}.txt").exists():
+                  print(f"Brief already exists for {d}; skipping.")
+                  continue
+              res = generate_brief_for_date(target_date=d, llm="none")
+              print(f"Generated brief for {res['date']}: {res['txt_path']}")
+              generated += 1
+          print(f"Brief catch-up complete. Generated {generated} new brief(s).")
+          PY
+
+      - name: Build static site and lint public copy
+        env:
+          PYTHONPATH: src
+          NABZ_BASE_URL: ${{ vars.NABZ_BASE_URL || 'https://mfknbs-nabz.vercel.app' }}
+          WAITLIST_FORM_ACTION: ${{ vars.WAITLIST_FORM_ACTION }}
+          ANALYTICS_ID: ${{ vars.ANALYTICS_ID }}
+        run: |
+          python -m nabz build-site
+          python -m nabz lint-copy
+
+      - name: Commit and push updated market data
+        env:
+          PYTHONPATH: src
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/ output/briefs/ data/seed/financials_seed.csv docs/coverage.md docs/manual_financials_todo.md
+          if git diff --cached --quiet; then
+            echo "No new PSX market data changes to commit."
+            exit 0
+          fi
+          LATEST_DATE=$(python -c "import sqlite3; from nabz.paths import DB_PATH; c = sqlite3.connect(DB_PATH); print(c.execute('SELECT MAX(date) FROM fact_price_daily').fetchone()[0] or 'unknown'); c.close()")
+          git commit -m "chore(data): daily PSX EOD refresh (${LATEST_DATE})"
+          git push origin HEAD:main
