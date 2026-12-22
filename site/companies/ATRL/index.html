@@ -12,6 +12,7 @@
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=2">
   <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png?v=2">
   <link rel="apple-touch-icon" href="../../assets/favicon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="Nabz Daily PSX Briefs" href="../../feed.xml">
   <link rel="stylesheet" href="../../assets/style.css">
   
   <!-- Analytics placeholder disabled; set ANALYTICS_ID env var to configure later -->
@@ -99,21 +100,21 @@
           <div>
             <p class="mono muted" style="margin:0;font-size:0.75rem;">Financial health score</p>
             <div style="display:flex;align-items:baseline;gap:4px;">
-              <span class="snap-score-num">N/A</span>
+              <span class="snap-score-num">54.04</span>
               <span class="mono muted" style="font-size:0.8125rem;">/ 100</span>
             </div>
           </div>
-          <span class="badge badge-muted">○ Insufficient Data</span>
+          <span class="badge badge-mixed">◐ Mixed</span>
         </div>
         <div class="meter-list">
           
           
           <div class="meter-row">
             <span class="meter-name">Leverage</span>
-            <div class="meter-track" role="meter" aria-label="Leverage" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="meter-fill" style="width:0%;"></div>
+            <div class="meter-track" role="meter" aria-label="Leverage" aria-valuenow="100.0" aria-valuemin="0" aria-valuemax="100">
+              <div class="meter-fill" style="width:100.0%;"></div>
             </div>
-            <span class="meter-val">Missing</span>
+            <span class="meter-val">100.0</span>
           </div>
           
           
@@ -128,10 +129,10 @@
           
           <div class="meter-row">
             <span class="meter-name">Profitability</span>
-            <div class="meter-track" role="meter" aria-label="Profitability" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="meter-fill" style="width:0%;"></div>
+            <div class="meter-track" role="meter" aria-label="Profitability" aria-valuenow="41.75" aria-valuemin="0" aria-valuemax="100">
+              <div class="meter-fill" style="width:41.75%;"></div>
             </div>
-            <span class="meter-val">Missing</span>
+            <span class="meter-val">41.8</span>
           </div>
           
           
@@ -144,8 +145,6 @@
           </div>
           
         </div>
-        
-        <p class="muted" style="margin:12px 0 0;font-size:0.8125rem;">Only 1 of 4 pillars computable (minimum 3 required).</p>
         
       </article>
 
@@ -166,11 +165,9 @@
         <span class="mono text-teal" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;">25% weight</span>
         <h3 class="font-serif" style="margin:6px 0 6px;font-size:1.35rem;">Leverage</h3>
         <p class="mono" style="margin:0 0 8px;font-size:1.35rem;font-weight:600;">
-          <span class="muted" style="font-size:1rem;">Missing</span>
+          100.00<span class="muted" style="font-size:0.8125rem;font-weight:400;"> / 100</span>
         </p>
-        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>total_debt / total_equity</code></p>
-        
-        <p class="muted" style="margin:8px 0 0;font-size:0.75rem;">Missing total_debt or total_equity.</p>
+        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>total_debt / total_equity = 0.00 / 172,804,028.00 = 0.0000x</code></p>
         
       </article>
       
@@ -192,11 +189,9 @@
         <span class="mono text-teal" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;">25% weight</span>
         <h3 class="font-serif" style="margin:6px 0 6px;font-size:1.35rem;">Profitability</h3>
         <p class="mono" style="margin:0 0 8px;font-size:1.35rem;font-weight:600;">
-          <span class="muted" style="font-size:1rem;">Missing</span>
+          41.75<span class="muted" style="font-size:0.8125rem;font-weight:400;"> / 100</span>
         </p>
-        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>0.5 * score(net_margin) + 0.5 * score(ROE)</code></p>
-        
-        <p class="muted" style="margin:8px 0 0;font-size:0.75rem;">Missing revenue, net_profit, or total_equity.</p>
+        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>avg(net_margin=6.47% -&gt; 32.35, ROE=12.79% -&gt; 51.16) = 41.75</code></p>
         
       </article>
       
@@ -241,12 +236,12 @@
               <td class="mono">2026</td>
               <td class="mono">341,588,520</td>
               <td class="mono">22,103,325</td>
+              <td class="mono">172,804,028</td>
+              <td class="mono">0</td>
+              <td class="mono">191,833,900</td>
               <td class="mono">Missing</td>
-              <td class="mono">Missing</td>
-              <td class="mono">Missing</td>
-              <td class="mono">Missing</td>
-              <td>https://dps.psx.com.pk/company/ATRL (PKR &#39;000)</td>
-              <td>Unverified</td>
+              <td>Attock Refinery Annual Report FY2026 (PKR &#39;000)</td>
+              <td>Yes</td>
             </tr>
             
             <tr>
@@ -340,7 +335,7 @@
     <form id="waitlist-form" action="https://formspree.io/f/mpprozyr" method="post" style="display:grid;gap:14px;margin-top:10px;">
       <p class="muted" style="margin:0;font-size:0.875rem;">
         
-        Subscribe for updates when WhatsApp Channel broadcasts and study packs open.
+        Join the waitlist for upcoming study packs and future WhatsApp Channel alerts. Live daily briefs are already published on the site after market close.
         
       </p>
       <label style="font-size:0.875rem;font-weight:500;">Email address

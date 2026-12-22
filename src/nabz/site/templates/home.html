@@ -6,8 +6,7 @@
       <span class="eyebrow">Pakistan market intelligence</span>
       <h1 class="hero-h1">Read the<br><span class="text-teal">market<span class="text-pulse">.</span></span></h1>
       <p class="hero-copy">
-        <strong>Pakistan’s markets, in plain language.</strong> Follow the daily WhatsApp brief and
-        inspect transparent KSE-30 financial-health snapshots, one number at a time.
+        <strong>Pakistan’s markets, in plain language.</strong> Read the daily post-close PSX brief right on the site and inspect transparent KSE-30 financial-health snapshots, one number at a time. (WhatsApp Channel coming soon.)
       </p>
       <div class="hero-cta-row">
         <button type="button" class="btn btn-primary" data-open-waitlist data-waitlist-tier="Free">
@@ -63,6 +62,35 @@
   </div>
 </section>
 
+{% if latest_brief %}
+<section class="band-section" style="padding-top:44px;padding-bottom:44px;">
+  <div class="wrap">
+    <article class="panel" data-brief-card data-brief-text="{{ latest_brief.date }} {{ latest_brief.text }}">
+      <div class="snap-head" style="margin-bottom:16px;flex-wrap:wrap;gap:12px;">
+        <div>
+          <span class="eyebrow" style="margin-bottom:4px;">Latest daily brief</span>
+          <h2 class="font-serif" style="margin:0;font-size:1.85rem;line-height:1.1;">{{ latest_brief.date }}</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="tag">PSX EOD DB</span>
+          <button type="button" class="btn btn-secondary" data-copy-brief style="padding:6px 12px;font-size:0.8rem;">Copy for WhatsApp</button>
+          <a class="btn btn-secondary" href="{{ root_prefix }}feed.xml" style="padding:6px 12px;font-size:0.8rem;">RSS Feed</a>
+          <a class="btn btn-primary" href="{{ root_prefix }}briefs/index.html" style="padding:6px 14px;font-size:0.8rem;">All {{ briefs_count }} briefs →</a>
+        </div>
+      </div>
+      <div class="grid grid-2">
+        <pre class="brief-pre">{{ latest_brief.text }}</pre>
+        <div>
+          {% if latest_brief.image_rel %}
+          <img class="brief-img" src="{{ root_prefix }}{{ latest_brief.image_rel }}" alt="Nabz daily market brief data card for {{ latest_brief.date }}">
+          {% endif %}
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+{% endif %}
+
 <section class="band-section">
   <div class="wrap">
     <span class="eyebrow">How it works</span>
@@ -76,7 +104,7 @@
           <span class="mono muted" style="font-size:0.875rem;">01</span>
         </div>
         <a class="step-link" href="{{ root_prefix }}briefs/index.html">Get the daily brief</a>
-        <p class="muted" style="font-size:0.875rem;margin:0;">Under-150-word market moves, sector rotation, and one glossary term explained for WhatsApp.</p>
+        <p class="muted" style="font-size:0.875rem;margin:0;">Under-150-word market moves, sector rotation, and one glossary term published after market close (RSS live; WhatsApp Channel coming soon).</p>
       </article>
       <article class="step-card">
         <div class="step-top">

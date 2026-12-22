@@ -120,6 +120,7 @@ jobs:
           python -m nabz lint-copy
 
       - name: Commit and push updated market data
+        id: commit_data
         env:
           PYTHONPATH: src
         run: |
@@ -128,8 +129,61 @@ jobs:
           git add site/ output/briefs/ data/seed/financials_seed.csv docs/coverage.md docs/manual_financials_todo.md
           if git diff --cached --quiet; then
             echo "No new PSX market data changes to commit."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           LATEST_DATE=$(python -c "import sqlite3; from nabz.paths import DB_PATH; c = sqlite3.connect(DB_PATH); print(c.execute('SELECT MAX(date) FROM fact_price_daily').fetchone()[0] or 'unknown'); c.close()")
           git commit -m "chore(data): daily PSX EOD refresh (${LATEST_DATE})"
           git push origin HEAD:main
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+          echo "latest_date=${LATEST_DATE}" >> "$GITHUB_OUTPUT"
+
+      - name: Send optional daily email digest to owner
+        if: steps.commit_data.outputs.changed == 'true'
+        env:
+          DIGEST_EMAIL: ${{ secrets.DIGEST_EMAIL }}
+          SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
+          LATEST_DATE: ${{ steps.commit_data.outputs.latest_date }}
+          NABZ_BASE_URL: ${{ vars.NABZ_BASE_URL || 'https://mfknbs-nabz.vercel.app' }}
+        run: |
+          python - <<'PY'
+          import os
+          import smtplib
+          from email.message import EmailMessage
+          from pathlib import Path
+
+          recipient = os.getenv("DIGEST_EMAIL", "").strip()
+          app_password = os.getenv("SMTP_APP_PASSWORD", "").strip()
+          latest_date = os.getenv("LATEST_DATE", "").strip()
+          base_url = os.getenv("NABZ_BASE_URL", "https://mfknbs-nabz.vercel.app").rstrip("/")
+
+          if not recipient or not app_password:
+              print("Email digest secrets not configured; skipping personal email.")
+              raise SystemExit(0)
+
+          txt_path = Path(f"output/briefs/{latest_date}.txt")
+          png_path = Path(f"output/briefs/{latest_date}.png")
+          if not txt_path.exists():
+              print(f"No brief text found for {latest_date}; skipping personal email.")
+              raise SystemExit(0)
+
+          msg = EmailMessage()
+          msg["Subject"] = f"Nabz Daily PSX Brief — {latest_date}"
+          msg["From"] = recipient
+          msg["To"] = recipient
+          body = txt_path.read_text(encoding="utf-8").strip()
+          msg.set_content(f"{body}\n\nView live: {base_url}/briefs/\n")
+
+          if png_path.exists():
+              msg.add_attachment(
+                  png_path.read_bytes(),
+                  maintype="image",
+                  subtype="png",
+                  filename=f"nabz-brief-{latest_date}.png",
+              )
+
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as smtp:
+              smtp.login(recipient, app_password)
+              smtp.send_message(msg)
+          print(f"Sent daily brief email digest for {latest_date}.")
+          PY

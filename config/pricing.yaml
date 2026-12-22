@@ -12,7 +12,7 @@ tiers:
     cta_href: "/screener/"
     highlighted: false
     features:
-      - "Daily WhatsApp PSX market brief"
+      - "Daily post-close PSX brief on site & RSS (WhatsApp Channel coming soon)"
       - "Public KSE-30 company snapshot pages"
       - "Transparent v1.0 methodology documentation"
       - "Educational glossary and sector views"

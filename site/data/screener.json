@@ -7,10 +7,10 @@
       "sector": "REFINERY",
       "latest_close": 837.12,
       "trend_score": 20.37,
-      "total_score": null,
-      "band": "Insufficient Data",
-      "badge_class": "badge-muted",
-      "badge_icon": "\u25cb"
+      "total_score": 54.04,
+      "band": "Mixed",
+      "badge_class": "badge-mixed",
+      "badge_icon": "\u25d0"
     },
     {
       "symbol": "BAFL",
@@ -40,7 +40,7 @@
       "sector": "CEMENT",
       "latest_close": 192.74,
       "trend_score": 40.0,
-      "total_score": 60.05,
+      "total_score": 68.28,
       "band": "Mixed",
       "badge_class": "badge-mixed",
       "badge_icon": "\u25d0"
@@ -205,7 +205,7 @@
       "sector": "REFINERY",
       "latest_close": 413.96,
       "trend_score": 40.0,
-      "total_score": 26.6,
+      "total_score": 36.42,
       "band": "Stretched",
       "badge_class": "badge-stretched",
       "badge_icon": "!"
@@ -238,7 +238,7 @@
       "sector": "OIL & GAS EXPLORATION COMPANIES",
       "latest_close": 673.07,
       "trend_score": 35.56,
-      "total_score": 78.52,
+      "total_score": 83.89,
       "band": "Healthy",
       "badge_class": "badge-healthy",
       "badge_icon": "\u2713"
@@ -282,7 +282,7 @@
       "sector": "AUTOMOBILE ASSEMBLER",
       "latest_close": 1267.57,
       "trend_score": 100.0,
-      "total_score": 89.78,
+      "total_score": 92.34,
       "band": "Healthy",
       "badge_class": "badge-healthy",
       "badge_icon": "\u2713"

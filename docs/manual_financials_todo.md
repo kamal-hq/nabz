@@ -8,7 +8,7 @@ Fill missing fields in `data/seed/financials_seed.csv` (all monetary values in *
 
 | Symbol | Sector | Fiscal Year | Missing Fields |
 | --- | --- | ---: | --- |
-| ATRL | REFINERY | 2026 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
+| ATRL | REFINERY | 2026 | total_assets, total_liabilities, current_liabilities |
 | ATRL | REFINERY | 2025 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | ATRL | REFINERY | 2024 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |
 | ATRL | REFINERY | 2023 | total_assets, total_liabilities, total_equity, current_assets, current_liabilities, total_debt |

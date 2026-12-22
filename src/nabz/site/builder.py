@@ -321,7 +321,15 @@ def build_site(
     )
     sitemap_urls.append(f"{base_url}/screener/")
 
-    # 5. Companies index & Sectors pages
+    # 5. Companies index (scored first, then Insufficient Data, then Financial Sector) & Sectors
+    def _company_sort_key(c: dict[str, Any]) -> tuple[int, float, str]:
+        if c["total_score"] is not None:
+            return (0, -float(c["total_score"]), str(c["symbol"]))
+        if c["band"] == "Insufficient Data":
+            return (1, 0.0, str(c["symbol"]))
+        return (2, 0.0, str(c["symbol"]))
+
+    ordered_companies = sorted(company_cards, key=_company_sort_key)
     _write_html(
         site_dir / "companies" / "index.html",
         env.get_template("companies.html").render(
@@ -331,7 +339,7 @@ def build_site(
             page_title="KSE-30 Companies — Nabz",
             meta_description="Directory of KSE-30 listed companies tracked by Nabz.",
             meta_keywords=keywords.get("companies", ""),
-            companies=company_cards,
+            companies=ordered_companies,
         ),
     )
     sitemap_urls.append(f"{base_url}/companies/")
@@ -454,6 +462,7 @@ def build_site(
     featured = next((c for c in company_cards if c["symbol"] == "LUCK"), None) or (
         company_cards[0] if company_cards else None
     )
+    latest_brief = brief_items[0] if brief_items else None
     _write_html(
         site_dir / "index.html",
         env.get_template("home.html").render(
@@ -462,15 +471,44 @@ def build_site(
             nav_active="home",
             page_title="Nabz — Pakistan PSX Market Intelligence",
             meta_description=(
-                "Plain-language PSX market intelligence, daily WhatsApp briefs, and transparent "
+                "Plain-language PSX market intelligence, daily post-close briefs, and transparent "
                 "KSE-30 financial-health snapshots."
             ),
             meta_keywords=keywords.get("home", ""),
             featured_company=featured,
             market_pulse=market_pulse,
+            latest_brief=latest_brief,
+            briefs_count=len(brief_items),
         ),
     )
     sitemap_urls.insert(0, f"{base_url}/")
+
+    # 7b. RSS 2.0 feed for daily PSX market briefs
+    rss_items = "\n".join(
+        (
+            "    <item>\n"
+            f"      <title>{xml_escape('Nabz Daily PSX Brief — ' + str(b['date']))}</title>\n"
+            f"      <link>{xml_escape(base_url + '/briefs/')}</link>\n"
+            f"      <guid isPermaLink=\"false\">nabz-brief-{xml_escape(str(b['date']))}</guid>\n"
+            f"      <description>{xml_escape(str(b['text']))}</description>\n"
+            "    </item>"
+        )
+        for b in brief_items[:15]
+    )
+    feed_xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<rss version="2.0">\n'
+        "  <channel>\n"
+        "    <title>Nabz — Daily PSX Market Briefs</title>\n"
+        f"    <link>{xml_escape(base_url + '/briefs/')}</link>\n"
+        "    <description>Educational post-close Pakistan Stock Exchange (PSX) summaries. "
+        "Not investment advice. Not a credit rating.</description>\n"
+        "    <language>en-pk</language>\n"
+        f"{rss_items}\n"
+        "  </channel>\n"
+        "</rss>\n"
+    )
+    (site_dir / "feed.xml").write_text(feed_xml, encoding="utf-8")
 
     # 8. UTM links CSV & Figma-synced social SVG exports (copied into site/assets/social/)
     utm_csv_path = generate_utm_links(base_url=base_url, out_csv=exports_dir / "utm_links.csv")
