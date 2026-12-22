@@ -51,10 +51,10 @@
       "sector": "FERTILIZER",
       "latest_close": 222.56,
       "trend_score": 100.0,
-      "total_score": null,
-      "band": "Insufficient Data",
-      "badge_class": "badge-muted",
-      "badge_icon": "\u25cb"
+      "total_score": 55.92,
+      "band": "Mixed",
+      "badge_class": "badge-mixed",
+      "badge_icon": "\u25d0"
     },
     {
       "symbol": "ENGROH",
@@ -95,10 +95,10 @@
       "sector": "FERTILIZER",
       "latest_close": 576.63,
       "trend_score": 100.0,
-      "total_score": null,
-      "band": "Insufficient Data",
-      "badge_class": "badge-muted",
-      "badge_icon": "\u25cb"
+      "total_score": 78.02,
+      "band": "Healthy",
+      "badge_class": "badge-healthy",
+      "badge_icon": "\u2713"
     },
     {
       "symbol": "HBL",
@@ -139,10 +139,10 @@
       "sector": "CEMENT",
       "latest_close": 405.51,
       "trend_score": 100.0,
-      "total_score": null,
-      "band": "Insufficient Data",
-      "badge_class": "badge-muted",
-      "badge_icon": "\u25cb"
+      "total_score": 98.26,
+      "band": "Healthy",
+      "badge_class": "badge-healthy",
+      "badge_icon": "\u2713"
     },
     {
       "symbol": "MARI",
@@ -150,10 +150,10 @@
       "sector": "OIL & GAS EXPLORATION COMPANIES",
       "latest_close": 674.0,
       "trend_score": 100.0,
-      "total_score": null,
-      "band": "Insufficient Data",
-      "badge_class": "badge-muted",
-      "badge_icon": "\u25cb"
+      "total_score": 100.0,
+      "band": "Healthy",
+      "badge_class": "badge-healthy",
+      "badge_icon": "\u2713"
     },
     {
       "symbol": "MCB",
@@ -216,10 +216,10 @@
       "sector": "OIL & GAS EXPLORATION COMPANIES",
       "latest_close": 276.23,
       "trend_score": 58.56,
-      "total_score": null,
-      "band": "Insufficient Data",
-      "badge_class": "badge-muted",
-      "badge_icon": "\u25cb"
+      "total_score": 85.12,
+      "band": "Healthy",
+      "badge_class": "badge-healthy",
+      "badge_icon": "\u2713"
     },
     {
       "symbol": "PAEL",
@@ -260,10 +260,10 @@
       "sector": "OIL & GAS MARKETING COMPANIES",
       "latest_close": 344.48,
       "trend_score": 100.0,
-      "total_score": null,
-      "band": "Insufficient Data",
-      "badge_class": "badge-muted",
-      "badge_icon": "\u25cb"
+      "total_score": 53.71,
+      "band": "Mixed",
+      "badge_class": "badge-mixed",
+      "badge_icon": "\u25d0"
     },
     {
       "symbol": "PTC",
@@ -315,10 +315,10 @@
       "sector": "TECHNOLOGY & COMMUNICATION",
       "latest_close": 114.92,
       "trend_score": 77.92,
-      "total_score": null,
-      "band": "Insufficient Data",
-      "badge_class": "badge-muted",
-      "badge_icon": "\u25cb"
+      "total_score": 90.81,
+      "band": "Healthy",
+      "badge_class": "badge-healthy",
+      "badge_icon": "\u2713"
     },
     {
       "symbol": "UBL",

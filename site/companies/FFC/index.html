@@ -97,39 +97,39 @@
           <div>
             <p class="mono muted" style="margin:0;font-size:0.75rem;">Financial health score</p>
             <div style="display:flex;align-items:baseline;gap:4px;">
-              <span class="snap-score-num">N/A</span>
+              <span class="snap-score-num">78.02</span>
               <span class="mono muted" style="font-size:0.8125rem;">/ 100</span>
             </div>
           </div>
-          <span class="badge badge-muted">○ Insufficient Data</span>
+          <span class="badge badge-healthy">✓ Healthy</span>
         </div>
         <div class="meter-list">
           
           
           <div class="meter-row">
             <span class="meter-name">Leverage</span>
-            <div class="meter-track" role="meter" aria-label="Leverage" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="meter-fill" style="width:0%;"></div>
+            <div class="meter-track" role="meter" aria-label="Leverage" aria-valuenow="80.61" aria-valuemin="0" aria-valuemax="100">
+              <div class="meter-fill" style="width:80.61%;"></div>
             </div>
-            <span class="meter-val">Missing</span>
+            <span class="meter-val">80.6</span>
           </div>
           
           
           <div class="meter-row">
             <span class="meter-name">Liquidity</span>
-            <div class="meter-track" role="meter" aria-label="Liquidity" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="meter-fill" style="width:0%;"></div>
+            <div class="meter-track" role="meter" aria-label="Liquidity" aria-valuenow="38.95" aria-valuemin="0" aria-valuemax="100">
+              <div class="meter-fill" style="width:38.95%;"></div>
             </div>
-            <span class="meter-val">Missing</span>
+            <span class="meter-val">39.0</span>
           </div>
           
           
           <div class="meter-row">
             <span class="meter-name">Profitability</span>
-            <div class="meter-track" role="meter" aria-label="Profitability" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
-              <div class="meter-fill" style="width:0%;"></div>
+            <div class="meter-track" role="meter" aria-label="Profitability" aria-valuenow="92.53" aria-valuemin="0" aria-valuemax="100">
+              <div class="meter-fill" style="width:92.53%;"></div>
             </div>
-            <span class="meter-val">Missing</span>
+            <span class="meter-val">92.5</span>
           </div>
           
           
@@ -142,8 +142,6 @@
           </div>
           
         </div>
-        
-        <p class="muted" style="margin:12px 0 0;font-size:0.8125rem;">Only 1 of 4 pillars computable (minimum 3 required).</p>
         
       </article>
 
@@ -164,11 +162,9 @@
         <span class="mono text-teal" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;">25% weight</span>
         <h3 class="font-serif" style="margin:6px 0 6px;font-size:1.35rem;">Leverage</h3>
         <p class="mono" style="margin:0 0 8px;font-size:1.35rem;font-weight:600;">
-          <span class="muted" style="font-size:1rem;">Missing</span>
+          80.61<span class="muted" style="font-size:0.8125rem;font-weight:400;"> / 100</span>
         </p>
-        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>total_debt / total_equity</code></p>
-        
-        <p class="muted" style="margin:8px 0 0;font-size:0.75rem;">Missing total_debt or total_equity.</p>
+        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>total_debt / total_equity = 79,894,647.00 / 135,583,525.00 = 0.5893x</code></p>
         
       </article>
       
@@ -177,11 +173,9 @@
         <span class="mono text-teal" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;">25% weight</span>
         <h3 class="font-serif" style="margin:6px 0 6px;font-size:1.35rem;">Liquidity</h3>
         <p class="mono" style="margin:0 0 8px;font-size:1.35rem;font-weight:600;">
-          <span class="muted" style="font-size:1rem;">Missing</span>
+          38.95<span class="muted" style="font-size:0.8125rem;font-weight:400;"> / 100</span>
         </p>
-        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>current_assets / current_liabilities</code></p>
-        
-        <p class="muted" style="margin:8px 0 0;font-size:0.75rem;">Missing current_assets or current_liabilities.</p>
+        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>current_assets / current_liabilities = 275,652,281.00 / 240,695,198.00 = 1.1452x</code></p>
         
       </article>
       
@@ -190,11 +184,9 @@
         <span class="mono text-teal" style="font-size:0.72rem;text-transform:uppercase;letter-spacing:0.1em;">25% weight</span>
         <h3 class="font-serif" style="margin:6px 0 6px;font-size:1.35rem;">Profitability</h3>
         <p class="mono" style="margin:0 0 8px;font-size:1.35rem;font-weight:600;">
-          <span class="muted" style="font-size:1rem;">Missing</span>
+          92.53<span class="muted" style="font-size:0.8125rem;font-weight:400;"> / 100</span>
         </p>
-        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>0.5 * score(net_margin) + 0.5 * score(ROE)</code></p>
-        
-        <p class="muted" style="margin:8px 0 0;font-size:0.75rem;">Missing revenue, net_profit, or total_equity.</p>
+        <p class="muted" style="margin:0;font-size:0.8rem;word-break:break-word;"><code>avg(net_margin=17.01% -&gt; 85.06, ROE=54.26% -&gt; 100.0) = 92.53</code></p>
         
       </article>
       
@@ -239,12 +231,12 @@
               <td class="mono">2025</td>
               <td class="mono">432,410,443</td>
               <td class="mono">73,564,267</td>
-              <td class="mono">Missing</td>
-              <td class="mono">Missing</td>
-              <td class="mono">Missing</td>
-              <td class="mono">Missing</td>
-              <td>https://dps.psx.com.pk/company/FFC (PKR &#39;000)</td>
-              <td>Unverified</td>
+              <td class="mono">135,583,525</td>
+              <td class="mono">79,894,647</td>
+              <td class="mono">275,652,281</td>
+              <td class="mono">240,695,198</td>
+              <td>Fauji Fertilizer Annual Report FY2025 (Unconsolidated; PKR &#39;000)</td>
+              <td>Yes</td>
             </tr>
             
             <tr>
