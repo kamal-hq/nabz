@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-22",
+  "prev_date": "2026-12-21",
+  "kse100": {
+    "close": 167507.72,
+    "prev_close": 167273.37,
+    "pct_change": 0.14
+  },
+  "top_gainers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 413.96,
+      "pct_change": 1.83,
+      "volume": 783286
+    },
+    {
+      "symbol": "BOP",
+      "name": "The Bank of Punjab",
+      "sector": "COMMERCIAL BANKS",
+      "close": 28.19,
+      "pct_change": 0.97,
+      "volume": 18957013
+    },
+    {
+      "symbol": "DGKC",
+      "name": "D.G. Khan Cement Company Limited",
+      "sector": "CEMENT",
+      "close": 192.74,
+      "pct_change": 0.86,
+      "volume": 325051
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "SYS",
+      "name": "Systems Limited",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 114.92,
+      "pct_change": -0.91,
+      "volume": 643882
+    },
+    {
+      "symbol": "KEL",
+      "name": "K-Electric Limited",
+      "sector": "POWER GENERATION & DISTRIBUTION",
+      "close": 5.42,
+      "pct_change": -0.55,
+      "volume": 16580097
+    },
+    {
+      "symbol": "SNGP",
+      "name": "Sui Northern Gas Pipelines Limited",
+      "sector": "OIL & GAS MARKETING COMPANIES",
+      "close": 79.98,
+      "pct_change": -0.17,
+      "volume": 1813404
+    }
+  ],
+  "best_sector": {
+    "sector": "REFINERY",
+    "avg_pct_change": 1.0,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "TECHNOLOGY & COMMUNICATION",
+    "avg_pct_change": -0.53,
+    "count": 2
+  },
+  "unusual_volume": {
+    "symbol": "KEL",
+    "volume": 16580097,
+    "avg_20d_volume": 8133944.0,
+    "ratio": 2.0
+  },
+  "term_of_the_day": {
+    "term": "Book Value Per Share",
+    "definition": "Total shareholders equity divided by total shares outstanding representing accounting net assets per share.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

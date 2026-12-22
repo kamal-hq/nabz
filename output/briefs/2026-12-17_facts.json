@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-17",
+  "prev_date": "2026-12-16",
+  "kse100": {
+    "close": 168899.44,
+    "prev_close": 169811.18,
+    "pct_change": -0.54
+  },
+  "top_gainers": [
+    {
+      "symbol": "SAZEW",
+      "name": "Sazgar Engineering Works Limited",
+      "sector": "AUTOMOBILE ASSEMBLER",
+      "close": 1271.39,
+      "pct_change": 3.39,
+      "volume": 480858
+    },
+    {
+      "symbol": "SYS",
+      "name": "Systems Limited",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 116.99,
+      "pct_change": 0.43,
+      "volume": 1262870
+    },
+    {
+      "symbol": "MEBL",
+      "name": "Meezan Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 540.29,
+      "pct_change": 0.39,
+      "volume": 517446
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "KEL",
+      "name": "K-Electric Limited",
+      "sector": "POWER GENERATION & DISTRIBUTION",
+      "close": 5.39,
+      "pct_change": -2.36,
+      "volume": 9682279
+    },
+    {
+      "symbol": "SEARL",
+      "name": "The Searle Company Limited",
+      "sector": "PHARMACEUTICALS",
+      "close": 74.31,
+      "pct_change": -1.97,
+      "volume": 1301061
+    },
+    {
+      "symbol": "PTC",
+      "name": "Pakistan Telecommunication Company Ltd",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 42.05,
+      "pct_change": -1.82,
+      "volume": 875965
+    }
+  ],
+  "best_sector": {
+    "sector": "AUTOMOBILE ASSEMBLER",
+    "avg_pct_change": 3.39,
+    "count": 1
+  },
+  "worst_sector": {
+    "sector": "PHARMACEUTICALS",
+    "avg_pct_change": -1.97,
+    "count": 1
+  },
+  "unusual_volume": {
+    "symbol": "SAZEW",
+    "volume": 480858,
+    "avg_20d_volume": 167059.0,
+    "ratio": 2.9
+  },
+  "term_of_the_day": {
+    "term": "Current Ratio",
+    "definition": "Current assets divided by current liabilities showing whether short-term resources cover bills due within twelve months.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

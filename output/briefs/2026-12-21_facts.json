@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-21",
+  "prev_date": "2026-12-18",
+  "kse100": {
+    "close": 167273.37,
+    "prev_close": 169085.76,
+    "pct_change": -1.07
+  },
+  "top_gainers": [
+    {
+      "symbol": "KEL",
+      "name": "K-Electric Limited",
+      "sector": "POWER GENERATION & DISTRIBUTION",
+      "close": 5.45,
+      "pct_change": 0.37,
+      "volume": 4508744
+    },
+    {
+      "symbol": "POL",
+      "name": "Pakistan Oilfields Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 672.45,
+      "pct_change": 0.01,
+      "volume": 57905
+    },
+    {
+      "symbol": "FFC",
+      "name": "Fauji Fertilizer Company Limited",
+      "sector": "FERTILIZER",
+      "close": 576.54,
+      "pct_change": -0.08,
+      "volume": 299561
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 406.54,
+      "pct_change": -4.5,
+      "volume": 547608
+    },
+    {
+      "symbol": "PPL",
+      "name": "Pakistan Petroleum Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 195.99,
+      "pct_change": -3.49,
+      "volume": 2571179
+    },
+    {
+      "symbol": "PAEL",
+      "name": "Pak Elektron Limited",
+      "sector": "CABLE & ELECTRICAL GOODS",
+      "close": 28.47,
+      "pct_change": -2.93,
+      "volume": 1698102
+    }
+  ],
+  "best_sector": {
+    "sector": "POWER GENERATION & DISTRIBUTION",
+    "avg_pct_change": -0.12,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "CABLE & ELECTRICAL GOODS",
+    "avg_pct_change": -2.93,
+    "count": 1
+  },
+  "unusual_volume": null,
+  "term_of_the_day": {
+    "term": "Ex-Dividend Date",
+    "definition": "Trading date on or after which a new share purchaser no longer receives the declared dividend payout.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}

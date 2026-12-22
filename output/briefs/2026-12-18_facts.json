@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-18",
+  "prev_date": "2026-12-17",
+  "kse100": {
+    "close": 169085.76,
+    "prev_close": 168899.44,
+    "pct_change": 0.11
+  },
+  "top_gainers": [
+    {
+      "symbol": "PPL",
+      "name": "Pakistan Petroleum Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 203.07,
+      "pct_change": 1.18,
+      "volume": 1245071
+    },
+    {
+      "symbol": "EFERT",
+      "name": "Engro Fertilizers Limited",
+      "sector": "FERTILIZER",
+      "close": 225.07,
+      "pct_change": 0.99,
+      "volume": 679447
+    },
+    {
+      "symbol": "OGDC",
+      "name": "Oil & Gas Development Company Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 283.01,
+      "pct_change": 0.91,
+      "volume": 1666288
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "SNGP",
+      "name": "Sui Northern Gas Pipelines Limited",
+      "sector": "OIL & GAS MARKETING COMPANIES",
+      "close": 81.04,
+      "pct_change": -1.6,
+      "volume": 790406
+    },
+    {
+      "symbol": "MARI",
+      "name": "Mari Energies Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 675.5,
+      "pct_change": -1.15,
+      "volume": 349043
+    },
+    {
+      "symbol": "BOP",
+      "name": "The Bank of Punjab",
+      "sector": "COMMERCIAL BANKS",
+      "close": 28.52,
+      "pct_change": -1.01,
+      "volume": 7495900
+    }
+  ],
+  "best_sector": {
+    "sector": "AUTOMOBILE ASSEMBLER",
+    "avg_pct_change": 0.57,
+    "count": 1
+  },
+  "worst_sector": {
+    "sector": "OIL & GAS MARKETING COMPANIES",
+    "avg_pct_change": -1.14,
+    "count": 2
+  },
+  "unusual_volume": null,
+  "term_of_the_day": {
+    "term": "KSE-30 Index",
+    "definition": "Free-float market-capitalization index tracking thirty liquid large-cap companies listed on PSX.",
+    "status": "needs_human_review"
+  },
+  "universe_covered": 30
+}
