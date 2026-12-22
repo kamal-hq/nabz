@@ -9,7 +9,9 @@
   <meta property="og:title" content="{{ page_title }}">
   <meta property="og:description" content="{{ meta_description }}">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="{{ root_prefix }}assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="{{ root_prefix }}assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="64x64" href="{{ root_prefix }}assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="{{ root_prefix }}assets/favicon.png?v=2">
   <link rel="stylesheet" href="{{ root_prefix }}assets/style.css">
   {% if analytics_id %}
   <!-- Analytics configured via ANALYTICS_ID={{ analytics_id }} (snippet disabled in MVP) -->
@@ -126,6 +128,9 @@
           {% endfor %}
         </select>
       </label>
+      <input type="hidden" name="source" value="nabz-waitlist">
+      <input type="hidden" name="_subject" value="Nabz Waitlist Signup">
+      <p id="waitlist-error" hidden role="alert" style="margin:0;font-size:0.85rem;color:var(--color-down-text);"></p>
       <button type="submit" class="btn btn-primary">
         {% if waitlist_form_action %}Join waitlist{% else %}Preview signup{% endif %}
       </button>

@@ -13,9 +13,15 @@
     <div class="grid" style="gap:20px;">
       {% for b in briefs %}
       <article class="panel" data-brief-card data-brief-text="{{ b.date }} {{ b.text }}">
-        <div class="snap-head" style="margin-bottom:14px;">
+        <div class="snap-head" style="margin-bottom:14px;flex-wrap:wrap;gap:10px;">
           <h2 class="font-serif" style="margin:0;font-size:1.75rem;">{{ b.date }}</h2>
-          <span class="tag">PSX EOD DB</span>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="tag">PSX EOD DB</span>
+            <button type="button" class="btn btn-secondary" data-copy-brief style="padding:6px 12px;font-size:0.8rem;">Copy for WhatsApp</button>
+            {% if b.image_rel %}
+            <a class="btn btn-secondary" href="{{ root_prefix }}{{ b.image_rel }}" download="nabz-brief-{{ b.date }}.png" style="padding:6px 12px;font-size:0.8rem;">Download PNG</a>
+            {% endif %}
+          </div>
         </div>
         <div class="grid grid-2">
           <pre class="brief-pre">{{ b.text }}</pre>

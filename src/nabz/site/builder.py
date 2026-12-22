@@ -100,7 +100,9 @@ def build_site(
     methodology_html = render_markdown(meth_md)
 
     base_url = (os.getenv("NABZ_BASE_URL") or "https://mfknbs-nabz.vercel.app").rstrip("/")
-    waitlist_action = os.getenv("WAITLIST_FORM_ACTION", "").strip()
+    waitlist_action = (
+        os.getenv("WAITLIST_FORM_ACTION") or "https://formspree.io/f/mpprozyr"
+    ).strip()
     analytics_id = os.getenv("ANALYTICS_ID", "").strip()
 
     env = Environment(
@@ -118,10 +120,13 @@ def build_site(
     (site_dir / "assets" / "style.css").write_text(css_text, encoding="utf-8")
     shutil.copy2(TEMPLATES_DIR / "screener.js", site_dir / "assets" / "screener.js")
     shutil.copy2(TEMPLATES_DIR / "site.js", site_dir / "assets" / "site.js")
-    for asset_name in ("favicon.png", "nabz-market.webp"):
+    for asset_name in ("favicon.svg", "favicon.png", "nabz-market.webp"):
         src_asset = STATIC_DIR / asset_name
         if src_asset.exists():
             shutil.copy2(src_asset, site_dir / "assets" / asset_name)
+    ico_src = STATIC_DIR / "favicon.ico"
+    if ico_src.exists():
+        shutil.copy2(ico_src, site_dir / "favicon.ico")
 
     # Copy editorial promo photography and optional MP4 video renders
     promo_src = STATIC_DIR / "promo"

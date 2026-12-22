@@ -9,7 +9,9 @@
   <meta property="og:title" content="CEMENT Sector — Nabz">
   <meta property="og:description" content="KSE-30 constituents in the CEMENT sector on PSX.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/png" href="../../assets/favicon.png">
+  <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="64x64" href="../../assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../../assets/favicon.png?v=2">
   <link rel="stylesheet" href="../../assets/style.css">
   
   <!-- Analytics placeholder disabled; set ANALYTICS_ID env var to configure later -->
@@ -160,10 +162,10 @@
       <p id="waitlist-done-text" class="muted" style="font-size:0.9375rem;"></p>
       <button type="button" class="btn btn-primary" data-close-waitlist>Back to Nabz</button>
     </div>
-    <form id="waitlist-form" action="" method="post" style="display:grid;gap:14px;margin-top:10px;">
+    <form id="waitlist-form" action="https://formspree.io/f/mpprozyr" method="post" style="display:grid;gap:14px;margin-top:10px;">
       <p class="muted" style="margin:0;font-size:0.875rem;">
         
-        Preview the signup flow. Set <code>WAITLIST_FORM_ACTION</code> in <code>.env</code> to enable live form submissions.
+        Subscribe for updates when WhatsApp Channel broadcasts and study packs open.
         
       </p>
       <label style="font-size:0.875rem;font-weight:500;">Email address
@@ -180,8 +182,11 @@
           
         </select>
       </label>
+      <input type="hidden" name="source" value="nabz-waitlist">
+      <input type="hidden" name="_subject" value="Nabz Waitlist Signup">
+      <p id="waitlist-error" hidden role="alert" style="margin:0;font-size:0.85rem;color:var(--color-down-text);"></p>
       <button type="submit" class="btn btn-primary">
-        Preview signup
+        Join waitlist
       </button>
     </form>
   </dialog>
