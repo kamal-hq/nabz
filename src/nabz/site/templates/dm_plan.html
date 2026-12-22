@@ -7,14 +7,15 @@
 
   <nav class="toc-pills" aria-label="DM Plan sections">
     <a class="toc-pill" href="#checklist">01 Checklist (18)</a>
-    <a class="toc-pill" href="#foundation">02 Foundation</a>
-    <a class="toc-pill" href="#market">03 Market & Pricing</a>
-    <a class="toc-pill" href="#seo">04 SEO & Keywords</a>
-    <a class="toc-pill" href="#channels">05 Channels</a>
-    <a class="toc-pill" href="#launch">06 Launch & UTMs</a>
-    <a class="toc-pill" href="#creatives">07 Photos & Creatives</a>
+    <a class="toc-pill" href="#foundation">02 Foundation &amp; SWOT</a>
+    <a class="toc-pill" href="#market">03 Persona &amp; 7Ps</a>
+    <a class="toc-pill" href="#seo">04 SEO &amp; Keywords</a>
+    <a class="toc-pill" href="#channels">05 Channels &amp; Funnel</a>
+    <a class="toc-pill" href="#launch">06 Launch &amp; Budget</a>
+    <a class="toc-pill" href="#creatives">07 Photos &amp; Creatives</a>
     <a class="toc-pill" href="#videos">08 Promo Videos</a>
-    <a class="toc-pill" href="#kpis">09 KPI & Budget</a>
+    <a class="toc-pill" href="#kpis">09 KPIs &amp; Model</a>
+    <a class="toc-pill" href="#viva">10 Viva Q&amp;A</a>
   </nav>
 
   <div class="page-body">
@@ -108,14 +109,58 @@
           </tbody>
         </table>
       </article>
+
+      {% if dm_plan.foundation.swot %}
+      <div class="grid grid-2" style="margin-top:16px;">
+        <article class="panel">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">SWOT — Internal</span>
+          <h3 class="font-serif" style="margin:6px 0 8px;">Strengths</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            {% for item in dm_plan.foundation.swot.strengths %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </article>
+        <article class="panel">
+          <span class="mono muted" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">SWOT — Internal</span>
+          <h3 class="font-serif" style="margin:6px 0 8px;">Weaknesses</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            {% for item in dm_plan.foundation.swot.weaknesses %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </article>
+        <article class="panel">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">SWOT — External</span>
+          <h3 class="font-serif" style="margin:6px 0 8px;">Opportunities</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            {% for item in dm_plan.foundation.swot.opportunities %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </article>
+        <article class="panel">
+          <span class="mono muted" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">SWOT — External</span>
+          <h3 class="font-serif" style="margin:6px 0 8px;">Threats</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            {% for item in dm_plan.foundation.swot.threats %}<li>{{ item }}</li>{% endfor %}
+          </ul>
+        </article>
+      </div>
+      {% endif %}
     </section>
 
     <!-- 3. Market, Segment & Pricing Strategy -->
     <section id="market" class="dm-section">
       <div class="dm-section-head">
-        <h2 class="section-title" style="margin:0;">Market & Pricing Strategy</h2>
-        <span class="tag">Segment · Launch Location · Why</span>
+        <h2 class="section-title" style="margin:0;">Market, Persona &amp; 7Ps Strategy</h2>
+        <span class="tag">Pakistan Data · Persona · Pricing · 7Ps</span>
       </div>
+      {% if dm_plan.market.pakistan_market_stats %}
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        {% for st in dm_plan.market.pakistan_market_stats %}
+        <article class="panel" style="padding:18px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.75rem;font-weight:700;line-height:1.1;">{{ st.value }}</p>
+          <strong style="display:block;margin:6px 0 2px;">{{ st.label }}</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">{{ st.detail }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
       <div class="grid grid-2" style="margin-bottom:16px;">
         <article class="panel">
           <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Target Segment</span>
@@ -148,14 +193,83 @@
           {% endfor %}
         </div>
       </article>
+
+      {% if dm_plan.market.persona %}
+      <article class="panel" style="margin-top:16px;">
+        <div class="snap-head" style="margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Target Audience Persona</span>
+            <h3 class="font-serif" style="margin:4px 0 0;">{{ dm_plan.market.persona.name }}</h3>
+          </div>
+          <span class="tag">Primary Gen Z Segment</span>
+        </div>
+        <p class="muted" style="margin:0 0 14px;font-size:0.875rem;">{{ dm_plan.market.persona.profile }}</p>
+        <div class="grid grid-3">
+          <div style="border-top:var(--border-default);padding-top:10px;">
+            <strong class="mono text-teal" style="font-size:0.78rem;text-transform:uppercase;">Goals</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:0.85rem;display:grid;gap:5px;">
+              {% for g in dm_plan.market.persona.goals %}<li>{{ g }}</li>{% endfor %}
+            </ul>
+          </div>
+          <div style="border-top:var(--border-default);padding-top:10px;">
+            <strong class="mono text-teal" style="font-size:0.78rem;text-transform:uppercase;">Pain Points</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:0.85rem;display:grid;gap:5px;">
+              {% for p in dm_plan.market.persona.pain_points %}<li>{{ p }}</li>{% endfor %}
+            </ul>
+          </div>
+          <div style="border-top:var(--border-default);padding-top:10px;">
+            <strong class="mono text-teal" style="font-size:0.78rem;text-transform:uppercase;">Adoption Triggers</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:0.85rem;display:grid;gap:5px;">
+              {% for a in dm_plan.market.persona.adoption_triggers %}<li>{{ a }}</li>{% endfor %}
+            </ul>
+          </div>
+        </div>
+      </article>
+      {% endif %}
+
+      {% if dm_plan.market.marketing_mix_7ps %}
+      <article class="panel table-wrap" style="margin-top:16px;">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">7Ps Marketing Mix</h3>
+          <span class="tag">Service Marketing Framework</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Element</th>
+              <th>Nabz Execution &amp; Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for row in dm_plan.market.marketing_mix_7ps %}
+            <tr>
+              <td class="mono text-teal"><strong>{{ row.p }}</strong></td>
+              <td>{{ row.nabz_implementation }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+      {% endif %}
     </section>
 
     <!-- 4. SEO & Keywords -->
     <section id="seo" class="dm-section">
       <div class="dm-section-head">
-        <h2 class="section-title" style="margin:0;">SEO Architecture & Keywords</h2>
+        <h2 class="section-title" style="margin:0;">SEO Architecture &amp; Keywords</h2>
         <span class="tag">{{ html_pages_count }} static pages indexed</span>
       </div>
+      {% if dm_plan.discoverability.seo_proof %}
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        {% for sp in dm_plan.discoverability.seo_proof %}
+        <article class="panel" style="padding:16px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.5rem;font-weight:700;">{{ sp.metric }}</p>
+          <strong style="display:block;margin:4px 0 2px;">{{ sp.label }}</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">{{ sp.detail }}</p>
+        </article>
+        {% endfor %}
+      </div>
+      {% endif %}
       <div class="grid grid-2" style="margin-bottom:16px;">
         {% for p in dm_plan.discoverability.pillars %}
         <article class="panel">
@@ -194,6 +308,35 @@
           </tbody>
         </table>
       </article>
+
+      {% if dm_plan.discoverability.long_tail_clusters %}
+      <article class="panel table-wrap" style="margin-top:16px;">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">Long-Tail Search Query Clusters</h3>
+          <span class="tag">Programmatic SEO Map</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster</th>
+              <th>Example Queries</th>
+              <th>Landing Page</th>
+              <th>Intent</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for cl in dm_plan.discoverability.long_tail_clusters %}
+            <tr>
+              <td><strong>{{ cl.cluster }}</strong></td>
+              <td class="muted">{{ cl.example_queries }}</td>
+              <td class="mono" style="font-size:0.8rem;">{{ cl.landing_page }}</td>
+              <td>{{ cl.intent }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+      {% endif %}
     </section>
 
     <!-- 5. Channels -->
@@ -208,6 +351,7 @@
           <thead>
             <tr>
               <th>Platform</th>
+              <th>Pakistan Reach</th>
               <th>Strategic Role</th>
               <th>Cadence</th>
               <th>Creative Format</th>
@@ -218,6 +362,7 @@
             {% for pl in dm_plan.channels.platforms %}
             <tr>
               <td><strong>{{ pl.platform }}</strong></td>
+              <td class="mono" style="font-size:0.8rem;">{{ pl.pakistan_reach }}</td>
               <td>{{ pl.role }}</td>
               <td class="mono" style="font-size:0.8rem;">{{ pl.cadence }}</td>
               <td>{{ pl.format }}</td>
@@ -226,7 +371,36 @@
             {% endfor %}
           </tbody>
         </table>
+        {% if dm_plan.channels.channel_exclusion_note %}
+        <p class="muted" style="margin:12px 0 0;font-size:0.8125rem;"><strong>Channel Discipline:</strong> {{ dm_plan.channels.channel_exclusion_note }}</p>
+        {% endif %}
       </article>
+      {% if dm_plan.channels.funnel_aarrr %}
+      <article class="panel table-wrap" style="margin-bottom:16px;">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">AARRR Marketing Funnel</h3>
+          <span class="tag">Growth &amp; Measurement</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Nabz Tactic</th>
+              <th>Tracked KPI</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for fn in dm_plan.channels.funnel_aarrr %}
+            <tr>
+              <td class="mono text-teal"><strong>{{ fn.stage }}</strong></td>
+              <td>{{ fn.tactic }}</td>
+              <td class="muted">{{ fn.kpi }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+      {% endif %}
       <div class="grid grid-2" style="margin-bottom:16px;">
         <article class="panel">
           <h3 class="font-serif" style="margin:0 0 8px;">WhatsApp Channel Strategy</h3>
@@ -313,6 +487,35 @@
           </tbody>
         </table>
       </article>
+
+      {% if dm_plan.launch.launch_budget %}
+      <article class="panel table-wrap" style="margin-top:16px;">
+        <div class="snap-head" style="margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <h3 class="font-serif" style="margin:0;">{{ dm_plan.launch.launch_budget.headline }}</h3>
+          <span class="tag">Synced to GTM Model</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Line Item</th>
+              <th>Monthly Allocation</th>
+              <th>Assumption Basis</th>
+              <th>Expected Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for br in dm_plan.launch.launch_budget.rows %}
+            <tr>
+              <td><strong>{{ br.item }}</strong></td>
+              <td class="mono text-teal">{{ br.allocation }}</td>
+              <td class="muted">{{ br.basis }}</td>
+              <td>{{ br.expected_output }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </article>
+      {% endif %}
     </section>
 
     <!-- 7. Photographical Representation & Social Creatives -->
@@ -508,6 +711,25 @@
       </div>
       {% endif %}
     </section>
+
+    {% if dm_plan.viva_qa %}
+    <section id="viva" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Professor Viva Q&amp;A Cheat Sheet</h2>
+        <span class="tag">Click any question to expand</span>
+      </div>
+      <div class="grid" style="gap:10px;">
+        {% for qa in dm_plan.viva_qa %}
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">{{ qa.q }}</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">{{ qa.a }}</p>
+          </details>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+    {% endif %}
   </div>
 </div>
 {% endblock %}

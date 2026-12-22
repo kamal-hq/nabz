@@ -5,6 +5,11 @@
   <h1 class="page-title">Companies.</h1>
   <p class="page-desc">Select any KSE-30 constituent to inspect its financial-health snapshot, raw annual inputs, and PSX price history.</p>
   <div class="page-body">
+    <div class="panel" style="margin-bottom:20px;padding:16px 20px;display:grid;gap:6px;font-size:0.875rem;">
+      <p style="margin:0;"><strong>How this directory is ordered:</strong> Live-scored KSE-30 companies appear first (highest score to lowest across <strong>Healthy</strong>, <strong>Mixed</strong>, and <strong>Stretched</strong>), followed by incomplete filings and excluded financial institutions.</p>
+      <p class="muted" style="margin:0;"><strong>Why 8 banks &amp; investment firms show <em>Not Scored (Financial Sector)</em>:</strong> Commercial banks hold customer deposits as liabilities, so standard industrial debt-to-equity and current-ratio rules do not apply (banks are evaluated on Capital Adequacy Ratio and Net Interest Margin instead). Live PSX prices and 4-year revenue/profit tables remain open on each company page.</p>
+      <p class="muted" style="margin:0;"><strong>Why <em>HUBC</em> and <em>SNGP</em> show <em>Insufficient Data</em>:</strong> Where audited balance-sheet sub-lines are not yet verified against primary filings, Nabz labels them <code>Missing</code> rather than estimating.</p>
+    </div>
     <div class="grid grid-3">
       {% for c in companies %}
       <article class="panel">

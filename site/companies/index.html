@@ -72,6 +72,11 @@
   <h1 class="page-title">Companies.</h1>
   <p class="page-desc">Select any KSE-30 constituent to inspect its financial-health snapshot, raw annual inputs, and PSX price history.</p>
   <div class="page-body">
+    <div class="panel" style="margin-bottom:20px;padding:16px 20px;display:grid;gap:6px;font-size:0.875rem;">
+      <p style="margin:0;"><strong>How this directory is ordered:</strong> Live-scored KSE-30 companies appear first (highest score to lowest across <strong>Healthy</strong>, <strong>Mixed</strong>, and <strong>Stretched</strong>), followed by incomplete filings and excluded financial institutions.</p>
+      <p class="muted" style="margin:0;"><strong>Why 8 banks &amp; investment firms show <em>Not Scored (Financial Sector)</em>:</strong> Commercial banks hold customer deposits as liabilities, so standard industrial debt-to-equity and current-ratio rules do not apply (banks are evaluated on Capital Adequacy Ratio and Net Interest Margin instead). Live PSX prices and 4-year revenue/profit tables remain open on each company page.</p>
+      <p class="muted" style="margin:0;"><strong>Why <em>HUBC</em> and <em>SNGP</em> show <em>Insufficient Data</em>:</strong> Where audited balance-sheet sub-lines are not yet verified against primary filings, Nabz labels them <code>Missing</code> rather than estimating.</p>
+    </div>
     <div class="grid grid-3">
       
       <article class="panel">
@@ -176,6 +181,21 @@
         <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
           PKR 673.07
            · Score 83.89
+        </p>
+      </article>
+      
+      <article class="panel">
+        <div class="snap-head">
+          <a class="mono text-teal" href="../companies/PPL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">PPL</a>
+          <span class="badge badge-healthy">✓ Healthy</span>
+        </div>
+        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
+          <a href="../companies/PPL/index.html" style="text-decoration:none;">Pakistan Petroleum Limited</a>
+        </h2>
+        <p class="muted" style="margin:0;font-size:0.8125rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
+        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
+          PKR 197.63
+           · Score 81.31
         </p>
       </article>
       
@@ -370,21 +390,6 @@
         <p class="muted" style="margin:0;font-size:0.8125rem;">POWER GENERATION &amp; DISTRIBUTION</p>
         <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
           PKR 207.66
-          
-        </p>
-      </article>
-      
-      <article class="panel">
-        <div class="snap-head">
-          <a class="mono text-teal" href="../companies/PPL/index.html" style="font-size:1.15rem;font-weight:600;text-decoration:none;">PPL</a>
-          <span class="badge badge-muted">○ Insufficient Data</span>
-        </div>
-        <h2 class="font-serif" style="margin:10px 0 4px;font-size:1.35rem;line-height:1.2;">
-          <a href="../companies/PPL/index.html" style="text-decoration:none;">Pakistan Petroleum Limited</a>
-        </h2>
-        <p class="muted" style="margin:0;font-size:0.8125rem;">OIL &amp; GAS EXPLORATION COMPANIES</p>
-        <p class="mono" style="margin:12px 0 0;font-size:0.875rem;">
-          PKR 197.63
           
         </p>
       </article>

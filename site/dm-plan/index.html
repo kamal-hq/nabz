@@ -74,14 +74,15 @@
 
   <nav class="toc-pills" aria-label="DM Plan sections">
     <a class="toc-pill" href="#checklist">01 Checklist (18)</a>
-    <a class="toc-pill" href="#foundation">02 Foundation</a>
-    <a class="toc-pill" href="#market">03 Market & Pricing</a>
-    <a class="toc-pill" href="#seo">04 SEO & Keywords</a>
-    <a class="toc-pill" href="#channels">05 Channels</a>
-    <a class="toc-pill" href="#launch">06 Launch & UTMs</a>
-    <a class="toc-pill" href="#creatives">07 Photos & Creatives</a>
+    <a class="toc-pill" href="#foundation">02 Foundation &amp; SWOT</a>
+    <a class="toc-pill" href="#market">03 Persona &amp; 7Ps</a>
+    <a class="toc-pill" href="#seo">04 SEO &amp; Keywords</a>
+    <a class="toc-pill" href="#channels">05 Channels &amp; Funnel</a>
+    <a class="toc-pill" href="#launch">06 Launch &amp; Budget</a>
+    <a class="toc-pill" href="#creatives">07 Photos &amp; Creatives</a>
     <a class="toc-pill" href="#videos">08 Promo Videos</a>
-    <a class="toc-pill" href="#kpis">09 KPI & Budget</a>
+    <a class="toc-pill" href="#kpis">09 KPIs &amp; Model</a>
+    <a class="toc-pill" href="#viva">10 Viva Q&amp;A</a>
   </nav>
 
   <div class="page-body">
@@ -219,7 +220,7 @@
               <td><strong>Add it to WhatsApp</strong></td>
               <td>Channels</td>
               <td>
-                <span class="status-chip status-chip--warn">Templates Ready</span>
+                <span class="status-chip status-chip--warn">Brief Ready · Channel Soon</span>
               </td>
               <td><a href="#channels" class="text-teal" style="font-size:0.8125rem;font-weight:600;">View →</a></td>
             </tr>
@@ -366,14 +367,76 @@
           </tbody>
         </table>
       </article>
+
+      
+      <div class="grid grid-2" style="margin-top:16px;">
+        <article class="panel">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">SWOT — Internal</span>
+          <h3 class="font-serif" style="margin:6px 0 8px;">Strengths</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            <li>Live, deployed service on Vercel (not a slide mockup) with automated Mon-Fri PSX EOD updates.</li><li>100/100 Lighthouse SEO, Accessibility, and Best Practices with 51 indexable static pages.</li><li>Strict transparency: every number traces to SQLite; missing filings are labeled Missing, never estimated.</li><li>Zero running infrastructure cost (GitHub Actions + Vercel static CDN + stdlib RSS/email).</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <span class="mono muted" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">SWOT — Internal</span>
+          <h3 class="font-serif" style="margin:6px 0 8px;">Weaknesses</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            <li>Financial-sector KSE-30 constituents (8 banks/investment firms) are excluded from v1.0 scoring.</li><li>Two non-financial firms (HUBC, SNGP) remain Insufficient Data pending full audited sub-lines.</li><li>End-of-day updates only (no paid intraday tick feed) and WhatsApp Channel not yet launched publicly.</li><li>Small initial brand awareness requiring consistent campus and content-led distribution.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">SWOT — External</span>
+          <h3 class="font-serif" style="margin:6px 0 8px;">Opportunities</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            <li>Pakistan has a median age of 20.7 years (~66% under 30) and ~180,000 reachable business/finance learners.</li><li>Unmet gap between expensive retail data suites (~PKR 4,000-5,200/mo) and noisy social tip groups.</li><li>Expansion into Shariah screening, banking-specific CAMEL metrics, and Urdu/Roman-Urdu explainers.</li><li>University finance-society partnerships and RSS/daily email digest habits driving organic retention.</li>
+          </ul>
+        </article>
+        <article class="panel">
+          <span class="mono muted" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">SWOT — External</span>
+          <h3 class="font-serif" style="margin:6px 0 8px;">Threats</h3>
+          <ul style="margin:0;padding-left:18px;font-size:0.875rem;display:grid;gap:6px;">
+            <li>Unofficial PSX portal backend could change headers or rate-limit cloud runner IPs.</li><li>Incumbent broker apps expanding their own free student education hubs (e.g., KTrade Varsity).</li><li>Platform algorithm shifts on Instagram/TikTok raising paid acquisition costs during peak seasons.</li><li>Regulatory sensitivity around public financial commentary (mitigated via strict copy lint &amp; disclaimer).</li>
+          </ul>
+        </article>
+      </div>
+      
     </section>
 
     <!-- 3. Market, Segment & Pricing Strategy -->
     <section id="market" class="dm-section">
       <div class="dm-section-head">
-        <h2 class="section-title" style="margin:0;">Market & Pricing Strategy</h2>
-        <span class="tag">Segment · Launch Location · Why</span>
+        <h2 class="section-title" style="margin:0;">Market, Persona &amp; 7Ps Strategy</h2>
+        <span class="tag">Pakistan Data · Persona · Pricing · 7Ps</span>
       </div>
+      
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        
+        <article class="panel" style="padding:18px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.75rem;font-weight:700;line-height:1.1;">20.7 yrs</p>
+          <strong style="display:block;margin:6px 0 2px;">Pakistan Median Age</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">~66% under age 30; ~80M Gen Z cohort (Pakistan Economic Survey)</p>
+        </article>
+        
+        <article class="panel" style="padding:18px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.75rem;font-weight:700;line-height:1.1;">164.2M</p>
+          <strong style="display:block;margin:6px 0 2px;">Broadband Subscribers</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">65.1% penetration; 71.6% smartphone adoption (PTA Annual Report)</p>
+        </article>
+        
+        <article class="panel" style="padding:18px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.75rem;font-weight:700;line-height:1.1;">1.95M</p>
+          <strong style="display:block;margin:6px 0 2px;">University Enrollment</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">HEC enrollment; ~180K reachable business, finance, ACCA &amp; CFA cohort</p>
+        </article>
+        
+        <article class="panel" style="padding:18px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.75rem;font-weight:700;line-height:1.1;">79.9M+</p>
+          <strong style="display:block;margin:6px 0 2px;">TikTok Ad Reach (PK)</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">22-24M Instagram · 18-22M LinkedIn · 54M+ YouTube (DataReportal)</p>
+        </article>
+        
+      </div>
+      
       <div class="grid grid-2" style="margin-bottom:16px;">
         <article class="panel">
           <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Target Segment</span>
@@ -427,14 +490,131 @@
           
         </div>
       </article>
+
+      
+      <article class="panel" style="margin-top:16px;">
+        <div class="snap-head" style="margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+          <div>
+            <span class="mono text-teal" style="font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;">Target Audience Persona</span>
+            <h3 class="font-serif" style="margin:4px 0 0;">Ayesha / Hamza — Final-Year BBA &amp; BS Finance Student</h3>
+          </div>
+          <span class="tag">Primary Gen Z Segment</span>
+        </div>
+        <p class="muted" style="margin:0 0 14px;font-size:0.875rem;">Age 20-24 · Karachi, Lahore &amp; Islamabad campuses · Mobile-first (WhatsApp, Instagram, LinkedIn, TikTok)</p>
+        <div class="grid grid-3">
+          <div style="border-top:var(--border-default);padding-top:10px;">
+            <strong class="mono text-teal" style="font-size:0.78rem;text-transform:uppercase;">Goals</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:0.85rem;display:grid;gap:5px;">
+              <li>Understand daily PSX moves in 60 seconds before class, case competitions, or analyst interviews.</li><li>Learn how Leverage, Liquidity, Profitability, and Earnings Trend connect to real Pakistani annual reports.</li><li>Build portfolio-ready financial literacy without paying PKR 4,000+/mo for institutional terminals.</li>
+            </ul>
+          </div>
+          <div style="border-top:var(--border-default);padding-top:10px;">
+            <strong class="mono text-teal" style="font-size:0.78rem;text-transform:uppercase;">Pain Points</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:0.85rem;display:grid;gap:5px;">
+              <li>Noisy Telegram/WhatsApp tip groups push hype without sources or balance-sheet reasoning.</li><li>Raw 300-page annual report PDFs take hours to scan across 20-30 companies.</li><li>Broker portals prioritize order execution rather than calm, student-friendly education.</li>
+            </ul>
+          </div>
+          <div style="border-top:var(--border-default);padding-top:10px;">
+            <strong class="mono text-teal" style="font-size:0.78rem;text-transform:uppercase;">Adoption Triggers</strong>
+            <ul style="margin:6px 0 0;padding-left:16px;font-size:0.85rem;display:grid;gap:5px;">
+              <li>Scanning a campus easel QR code linking directly to a real KSE-30 company page (e.g., LUCK).</li><li>Seeing a clean 5-slide Instagram carousel explaining a ratio using real FY2026 numbers.</li><li>Zero-friction browser access with no mandatory app download or credit card.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+      
+
+      
+      <article class="panel table-wrap" style="margin-top:16px;">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">7Ps Marketing Mix</h3>
+          <span class="tag">Service Marketing Framework</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Element</th>
+              <th>Nabz Execution &amp; Proof</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Product</strong></td>
+              <td>Live PSX market-intelligence web service: daily &lt;150-word briefs, 1080x1080 PNG cards, RSS feed, 4-pillar KSE-30 health snapshots, and client-side screener.</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Price</strong></td>
+              <td>Freemium ladder anchored below Pakistan retail suites (~PKR 4,000-5,200/mo): Free (PKR 0), Student (PKR 299/mo), Pro (PKR 1,499/mo).</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Place</strong></td>
+              <td>Online-first on Vercel global edge CDN (https://mfknbs-nabz.vercel.app) + offline QR touchpoints at Karachi, Lahore &amp; Islamabad business schools.</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Promotion</strong></td>
+              <td>Organic SEO (51 pages), 3 GravityCut marketing videos with neural VO, Instagram carousels, LinkedIn methodology notes, campus QR posters, and UTM tracking.</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>People</strong></td>
+              <td>Student finance-society ambassadors, peer study groups, faculty reviewers, and transparent editorial ownership.</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Process</strong></td>
+              <td>Automated Mon-Fri 5:30 PM PKT GitHub Action (ingest -&gt; safety guard -&gt; score -&gt; brief -&gt; lint-copy -&gt; deploy) with zero invented figures.</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Physical Evidence</strong></td>
+              <td>Live deployed web UI, downloadable 1080x1080 brief cards, 5-slide social SVGs, printed campus easel posters, and 100/100 Lighthouse SEO proof.</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </article>
+      
     </section>
 
     <!-- 4. SEO & Keywords -->
     <section id="seo" class="dm-section">
       <div class="dm-section-head">
-        <h2 class="section-title" style="margin:0;">SEO Architecture & Keywords</h2>
+        <h2 class="section-title" style="margin:0;">SEO Architecture &amp; Keywords</h2>
         <span class="tag">51 static pages indexed</span>
       </div>
+      
+      <div class="grid grid-2" style="margin-bottom:16px;">
+        
+        <article class="panel" style="padding:16px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.5rem;font-weight:700;">100 / 100</p>
+          <strong style="display:block;margin:4px 0 2px;">Lighthouse SEO</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">Verified live on mfknbs-nabz.vercel.app</p>
+        </article>
+        
+        <article class="panel" style="padding:16px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.5rem;font-weight:700;">100 / 100</p>
+          <strong style="display:block;margin:4px 0 2px;">Accessibility</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">Semantic landmarks, alt text &amp; AA contrast</p>
+        </article>
+        
+        <article class="panel" style="padding:16px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.5rem;font-weight:700;">100 / 100</p>
+          <strong style="display:block;margin:4px 0 2px;">Best Practices</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">HTTPS, clean HTML &amp; zero third-party ad bloat</p>
+        </article>
+        
+        <article class="panel" style="padding:16px 20px;">
+          <p class="mono text-teal" style="margin:0;font-size:1.5rem;font-weight:700;">87 / 100</p>
+          <strong style="display:block;margin:4px 0 2px;">Performance</strong>
+          <p class="muted" style="margin:0;font-size:0.8125rem;">Static edge delivery with zero JS framework</p>
+        </article>
+        
+      </div>
+      
       <div class="grid grid-2" style="margin-bottom:16px;">
         
         <article class="panel">
@@ -560,6 +740,56 @@
           </tbody>
         </table>
       </article>
+
+      
+      <article class="panel table-wrap" style="margin-top:16px;">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">Long-Tail Search Query Clusters</h3>
+          <span class="tag">Programmatic SEO Map</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster</th>
+              <th>Example Queries</th>
+              <th>Landing Page</th>
+              <th>Intent</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>Daily KSE-100 Summary</strong></td>
+              <td class="muted">PSX closing summary today; KSE-100 daily brief; Pakistan stock market update</td>
+              <td class="mono" style="font-size:0.8rem;">/ &amp; /briefs/ &amp; /feed.xml</td>
+              <td>Informational (Habit)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>KSE-30 Ticker Snapshots</strong></td>
+              <td class="muted">LUCK financial health; OGDC FY2026 ratios; SYS debt to equity</td>
+              <td class="mono" style="font-size:0.8rem;">/companies/SYMBOL/</td>
+              <td>Informational (High-intent)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>Financial Ratio Education</strong></td>
+              <td class="muted">current ratio formula Pakistan; how to read PSX annual report; ROE vs net margin</td>
+              <td class="mono" style="font-size:0.8rem;">/methodology/</td>
+              <td>Informational (Top-of-funnel)</td>
+            </tr>
+            
+            <tr>
+              <td><strong>Sector &amp; Screener Discovery</strong></td>
+              <td class="muted">PSX cement companies comparison; KSE-30 stock screener free; fertilizer sector PSX</td>
+              <td class="mono" style="font-size:0.8rem;">/screener/ &amp; /sectors/</td>
+              <td>Commercial (Evaluation)</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </article>
+      
     </section>
 
     <!-- 5. Channels -->
@@ -574,6 +804,7 @@
           <thead>
             <tr>
               <th>Platform</th>
+              <th>Pakistan Reach</th>
               <th>Strategic Role</th>
               <th>Cadence</th>
               <th>Creative Format</th>
@@ -583,8 +814,9 @@
           <tbody>
             
             <tr>
-              <td><strong>WhatsApp Channel</strong></td>
-              <td>Core retention &amp; daily habit engine</td>
+              <td><strong>WhatsApp Channel (Soon)</strong></td>
+              <td class="mono" style="font-size:0.8rem;">Ubiquitous daily messaging</td>
+              <td>Future retention &amp; daily habit engine</td>
               <td class="mono" style="font-size:0.8rem;">Every trading day post-close (Mon-Fri)</td>
               <td>&lt;=150-word brief + 1080x1080 PNG data card</td>
               <td class="muted">Channel subscribers &amp; link CTR (utm_source=whatsapp)</td>
@@ -592,6 +824,7 @@
             
             <tr>
               <td><strong>Instagram</strong></td>
+              <td class="mono" style="font-size:0.8rem;">22-24M (DataReportal PK)</td>
               <td>Top-of-funnel visual education for Gen Z</td>
               <td class="mono" style="font-size:0.8rem;">3-4 posts/week + Reels</td>
               <td>5-slide 1080x1350 explainer carousels &amp; 30s Reels</td>
@@ -600,6 +833,7 @@
             
             <tr>
               <td><strong>LinkedIn</strong></td>
+              <td class="mono" style="font-size:0.8rem;">18-22M (DataReportal PK)</td>
               <td>Credibility with early-career analysts &amp; faculty</td>
               <td class="mono" style="font-size:0.8rem;">2 posts/week</td>
               <td>Methodology walkthroughs, sector snapshots &amp; data-quality notes</td>
@@ -608,15 +842,69 @@
             
             <tr>
               <td><strong>TikTok / Short Reels</strong></td>
+              <td class="mono" style="font-size:0.8rem;">79.9M+ (DataReportal PK)</td>
               <td>Discovery engine for Term of the Day explainers</td>
               <td class="mono" style="font-size:0.8rem;">2 short videos/week</td>
-              <td>Vertical 9:16 30-45s whiteboard/motion explainers</td>
+              <td>Vertical 9:16 18-30s motion explainers</td>
               <td class="muted">3-second hold rate &amp; completion rate</td>
             </tr>
             
           </tbody>
         </table>
+        
+        <p class="muted" style="margin:12px 0 0;font-size:0.8125rem;"><strong>Channel Discipline:</strong> We intentionally avoid unmoderated Facebook/X trading tip groups to protect Nabz&#39;s calm, verified, educational brand positioning.</p>
+        
       </article>
+      
+      <article class="panel table-wrap" style="margin-bottom:16px;">
+        <div class="snap-head" style="margin-bottom:12px;">
+          <h3 class="font-serif" style="margin:0;">AARRR Marketing Funnel</h3>
+          <span class="tag">Growth &amp; Measurement</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Nabz Tactic</th>
+              <th>Tracked KPI</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Awareness</strong></td>
+              <td>TikTok/Reels hooks, Instagram carousels, Google SEO (51 pages), campus easel QR posters</td>
+              <td class="muted">Impressions, organic search clicks, video 3s hold rate</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Acquisition</strong></td>
+              <td>UTM-tagged deep links straight to /companies/LUCK/, /screener/, and /briefs/</td>
+              <td class="muted">Sessions by utm_source, campus QR scans, CAC (PKR)</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Activation</strong></td>
+              <td>Zero-login browsing of first KSE-30 snapshot + reading latest post-close brief</td>
+              <td class="muted">Screener interactions, company snapshot views per session</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Retention</strong></td>
+              <td>Daily 5:30 PM PKT site brief, RSS /feed.xml, Formspree waitlist &amp; optional email digest</td>
+              <td class="muted">Repeat weekly visitors, RSS subscribers, waitlist signups</td>
+            </tr>
+            
+            <tr>
+              <td class="mono text-teal"><strong>Revenue (Planned)</strong></td>
+              <td>Freemium ladder from Free -&gt; Student (PKR 299/mo) -&gt; Pro (PKR 1,499/mo)</td>
+              <td class="muted">Free-&gt;Student conv. (4% base), Student-&gt;Pro conv. (4% base), LTV/CAC</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </article>
+      
       <div class="grid grid-2" style="margin-bottom:16px;">
         <article class="panel">
           <h3 class="font-serif" style="margin:0 0 8px;">WhatsApp Channel Strategy</h3>
@@ -703,7 +991,7 @@
             
             <li>Daily proof-of-work posts showing real PSX EOD briefs rather than empty teaser graphics.</li>
             
-            <li>Waitlist modal on every page (powered by WAITLIST_FORM_ACTION env var) capturing email + preferred plan.</li>
+            <li>Waitlist modal on every page (live Formspree AJAX endpoint) capturing email + preferred plan.</li>
             
           </ul>
         </article>
@@ -824,6 +1112,63 @@
           </tbody>
         </table>
       </article>
+
+      
+      <article class="panel table-wrap" style="margin-top:16px;">
+        <div class="snap-head" style="margin-bottom:12px;flex-wrap:wrap;gap:8px;">
+          <h3 class="font-serif" style="margin:0;">Month-1 Base Launch Budget — PKR 48,650 (from config/assumptions.yaml)</h3>
+          <span class="tag">Synced to GTM Model</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Line Item</th>
+              <th>Monthly Allocation</th>
+              <th>Assumption Basis</th>
+              <th>Expected Output</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+            <tr>
+              <td><strong>Hosting, CI Automation &amp; Daily Brief Pipeline</strong></td>
+              <td class="mono text-teal">PKR 0 / mo</td>
+              <td class="muted">Vercel static free tier + GitHub Actions scheduled cron</td>
+              <td>51 HTTPS pages, daily PSX refresh, RSS feed &amp; PNG cards</td>
+            </tr>
+            
+            <tr>
+              <td><strong>Instagram Reels &amp; Meta Ads (Testing)</strong></td>
+              <td class="mono text-teal">PKR 10,800 / mo</td>
+              <td class="muted">90 new free users × PKR 120 benchmarked CAC</td>
+              <td>Top-of-funnel reach to Pakistani Gen Z finance students</td>
+            </tr>
+            
+            <tr>
+              <td><strong>LinkedIn Analyst Reach</strong></td>
+              <td class="mono text-teal">PKR 10,800 / mo</td>
+              <td class="muted">60 new free users × PKR 180 benchmarked CAC</td>
+              <td>Early-career analyst &amp; faculty credibility + waitlist leads</td>
+            </tr>
+            
+            <tr>
+              <td><strong>Campus QR Posters &amp; Society Mini-Sessions</strong></td>
+              <td class="mono text-teal">PKR 7,150 / mo</td>
+              <td class="muted">110 new free users × PKR 65 blended offline/print CAC</td>
+              <td>High-intent QR scans across 3 university finance hubs</td>
+            </tr>
+            
+            <tr>
+              <td><strong>WhatsApp / Referral Ops + Domain &amp; Tools</strong></td>
+              <td class="mono text-teal">PKR 19,900 / mo</td>
+              <td class="muted">PKR 4,900 referral seed (140 × PKR 35) + PKR 15,000 fixed allowance</td>
+              <td>Sustainable operations, creative refreshes &amp; copy QA</td>
+            </tr>
+            
+          </tbody>
+        </table>
+      </article>
+      
     </section>
 
     <!-- 7. Photographical Representation & Social Creatives -->
@@ -1264,6 +1609,74 @@
       </div>
       
     </section>
+
+    
+    <section id="viva" class="dm-section">
+      <div class="dm-section-head">
+        <h2 class="section-title" style="margin:0;">Professor Viva Q&amp;A Cheat Sheet</h2>
+        <span class="tag">Click any question to expand</span>
+      </div>
+      <div class="grid" style="gap:10px;">
+        
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">Why build a live working platform instead of a dummy product?</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">A live service proves execution instead of guessing slides. Every number on Nabz traces to real PSX closing data (37,296+ equity rows) and audited annual reports, so marketing claims match verifiable product output.</p>
+          </details>
+        </article>
+        
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">Why do 8 commercial banks &amp; investment firms show Not Scored (Financial Sector)?</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">Banks hold customer deposits as liabilities, so industrial Debt-to-Equity and Current Ratio formulas distort bank health. Methodology v1.0 excludes them transparently (banking uses Capital Adequacy and Net Interest Margin instead) while keeping their live PSX price history and 4-year audited revenue/profit open.</p>
+          </details>
+        </article>
+        
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">Why do HUBC and SNGP show Insufficient Data and 3 firms show Stretched?</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">Nabz never invents missing financial figures. Where audited balance-sheet sub-lines are not yet verified to primary filings, we label them Missing. Likewise, NRL (36.42), PTC (5.88), and KEL (2.93) reflect lower liquidity or recent losses in their audited statements—showing honest objectivity builds far more user trust than inflating every company.</p>
+          </details>
+        </article>
+        
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">How did you validate your PKR 299 Student and PKR 1,499 Pro pricing?</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">Both tiers are benchmarked directly against the Pakistani PSX ecosystem: full retail data suites like Sarmaaya charge ~PKR 4,000-5,200/mo, while broker apps (Finqalab, KTrade, SCS Trade) offer portals free only for funded trading clients (~0.15% commission + 15% SST). PKR 299/mo sits ~93% below retail suites—affordable from student pocket money.</p>
+          </details>
+        </article>
+        
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">Why launch as a static web app first instead of a mobile app?</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">Three marketing reasons: zero install friction from QR codes or social links, full Google search indexability across 51 static HTML pages (closed native apps cannot rank for ticker searches), and PKR 0/mo hosting on Vercel edge CDN.</p>
+          </details>
+        </article>
+        
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">How do you prove your SEO strategy actually works?</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">We ran a live Lighthouse audit on mfknbs-nabz.vercel.app: SEO 100/100, Accessibility 100/100, Best Practices 100/100, and Performance 87/100. Every page has unique title/meta tags, OpenGraph tags, semantic landmarks, sitemap.xml, robots.txt, and an RSS feed.</p>
+          </details>
+        </article>
+        
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">How do you measure marketing ROI and attribution?</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">Every campaign link uses standardized UTM tags (output/exports/utm_links.csv) across whatsapp, campus, linkedin, and instagram. Combined with our 12-month KPI model (output/exports/dim_scenario.csv), Base case reaches monthly break-even in Month 5 (cumulative Month 7) with 5,056 Month-12 subscribers.</p>
+          </details>
+        </article>
+        
+        <article class="panel" style="padding:14px 18px;">
+          <details class="script-details" style="margin:0;border:0;padding:0;">
+            <summary style="font-size:0.95rem;font-weight:600;color:var(--color-ink);">Why keep WhatsApp Channel as coming soon while keeping live site briefs, RSS, and email digest active?</summary>
+            <p class="muted" style="margin:10px 0 0;font-size:0.9rem;line-height:1.6;">Meta offers no free public API to auto-post to WhatsApp Channels, and unofficial bots risk number bans. Publishing daily briefs automatically on /, /briefs/, and /feed.xml—plus an optional free personal Gmail digest—delivers 100% reliable daily automation at PKR 0/mo while keeping WhatsApp copy tools ready for launch.</p>
+          </details>
+        </article>
+        
+      </div>
+    </section>
+    
   </div>
 </div>
 
