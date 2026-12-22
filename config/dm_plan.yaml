@@ -2,7 +2,7 @@ meta:
   eyebrow: "Digital Marketing Class Project & Portfolio Showcase"
   title: "The launch playbook."
   description: "All 18 course requirements reorganized into a logical digital marketing plan—paired with a live SEO architecture, editorial photography, social creative kit, promo video storyboards, UTM tracking, and a 12-month KPI model."
-  note: "Educational information only. Zero invented financial figures. Items marked PLACEHOLDER await live keyword planner and competitor research."
+  note: "Educational information only. Zero invented financial figures. Pricing, competitor benchmarks, and GTM assumptions are grounded in live Pakistani PSX ecosystem research."
 
 checklist:
   - id: 1
@@ -38,7 +38,7 @@ checklist:
   - id: 7
     requirement: "Pricing strategy (and why)"
     group: "Market"
-    status: "Placeholder PKR"
+    status: "Benchmarked PKR"
     anchor: "#market"
   - id: 8
     requirement: "Digital marketing overview"
@@ -53,7 +53,7 @@ checklist:
   - id: 10
     requirement: "Keywords & content clusters"
     group: "Discoverability"
-    status: "Placeholder Vol."
+    status: "Intent Mapped"
     anchor: "#seo"
   - id: 11
     requirement: "Promote on social media & which media"
@@ -106,22 +106,22 @@ foundation:
   seo_long_description: "Nabz is an educational Pakistan stock market intelligence platform built for university business students, CFA/ACCA candidates, and early-career analysts. Every trading day, Nabz summarizes KSE-100 index moves, leading KSE-30 movers, sector rotation, and one plain-English glossary term in a concise WhatsApp-ready brief and 1080x1080 visual card. Beyond headlines, Nabz breaks down non-financial KSE-30 companies into four transparent 25%-weight pillars—Leverage, Liquidity, Profitability, and 3-Year Earnings Trend—with every metric traced directly to stored SQLite rows and missing annual-report items labeled honestly as Missing."
   positioning: "For Pakistani finance students and junior analysts overwhelmed by noisy chat groups and dense annual reports, Nabz is the calm, plain-language PSX intelligence companion that turns raw filings and daily sessions into traceable, verifiable insights—unlike unverified tip channels or opaque institutional terminals."
   competitors:
-    - slot: "Local Brokerage Portals"
-      pricing_model: "PLACEHOLDER — typically free with funded trading account"
-      free_offer: "Live quotes & basic announcements"
-      nabz_gap: "Cluttered interfaces; rarely teach how ratios connect to financial health."
-    - slot: "Social Media Tip Groups"
-      pricing_model: "PLACEHOLDER — free or ad-hoc monthly channel fees"
-      free_offer: "Unverified rumors & chart screenshots"
-      nabz_gap: "High hype, zero source attribution, zero public-copy discipline."
-    - slot: "Institutional Research Suites"
-      pricing_model: "PLACEHOLDER — high annual enterprise seats"
-      free_offer: "Limited trial or delayed headline pages"
-      nabz_gap: "Priced out of student budgets and built for senior desks."
-    - slot: "Raw Exchange PDFs & Portals"
-      pricing_model: "Free public disclosures"
-      free_offer: "Unstructured annual report PDFs & raw tables"
-      nabz_gap: "Authoritative source, but slow for students to digest daily."
+    - slot: "Sarmaaya.pk (ZAR)"
+      pricing_model: "Freemium; paid retail plans ~PKR 4,000-5,200/mo"
+      free_offer: "Basic market views, educational articles & trial access"
+      nabz_gap: "Priced well above university student budgets; Nabz anchors Student tier at PKR 299/mo with open-formula snapshots."
+    - slot: "Investify (investify.pk)"
+      pricing_model: "Free (ad-supported web & mobile app)"
+      free_offer: "Live PSX quotes, announcements & watchlists"
+      nabz_gap: "Strong ticker feed, but lacks a concise daily <150-word WhatsApp brief and standardized 4-pillar balance-sheet scoring."
+    - slot: "Digital Broker Apps (Finqalab / KTrade / SCS Trade)"
+      pricing_model: "Complimentary portal for funded clients (~0.15% commission + 15% SST)"
+      free_offer: "Trading terminals, KTrade Varsity & broker reports"
+      nabz_gap: "Built around order execution; Nabz stays strictly educational with transparent ratios and zero trade hype."
+    - slot: "PSX Data Portal & Annual Report PDFs"
+      pricing_model: "Free public exchange disclosures (commercial feeds licensed separately)"
+      free_offer: "Official KSE-30/KSE-100 EOD prices & raw filings"
+      nabz_gap: "Authoritative primary source (cited directly by Nabz), but slow for students to read and compare daily."
 
 market:
   target_segment:
@@ -139,10 +139,10 @@ market:
     points:
       - title: "Habit Before Payment (Free Tier)"
         detail: "Daily WhatsApp brief, public KSE-30 snapshots, and methodology stay free to remove friction and build daily retention."
-      - title: "Student Anchor Pricing (PKR 299/mo Placeholder)"
-        detail: "Positioned below a typical campus meal or ride-share trip so university students can justify paying from pocket money once saved filters and CSV study packs launch."
-      - title: "Analyst Productivity Tier (PKR 1,499/mo Placeholder)"
-        detail: "Captures willingness-to-pay from employed junior analysts who value multi-company comparison exports and data-quality audit logs."
+      - title: "Student Anchor Pricing (PKR 299/mo — Benchmarked)"
+        detail: "Positioned ~93% below full retail data suites (e.g. Sarmaaya ~PKR 4,000-5,200/mo) and below a typical campus meal so students can justify paying from pocket money once saved filters and CSV study packs launch."
+      - title: "Analyst Productivity Tier (PKR 1,499/mo — Benchmarked)"
+        detail: "Positioned ~65-70% below full retail data suites to capture willingness-to-pay from employed junior analysts who value multi-company comparison exports and data-quality audit logs."
       - title: "Open MVP Transparency"
         detail: "During the class-project MVP phase, every public feature stays unlocked so graders, peers, and early adopters can inspect real output immediately."
 

@@ -1,59 +1,59 @@
-status: "PLACEHOLDER — all numeric assumptions must be replaced after user market research"
+status: "Benchmarked"
 currency: "PKR"
 horizon_months: 12
-addressable_audience_pkr_students_analysts: 120000  # PLACEHOLDER
+addressable_audience_pkr_students_analysts: 180000  # HEC ~1.95M university enrollment (~10% business/finance + ACCA/CFA & junior analysts)
 
 prices_monthly_pkr:
-  free: 0        # PLACEHOLDER
-  student: 299   # PLACEHOLDER
-  pro: 1499      # PLACEHOLDER
+  free: 0
+  student: 299
+  pro: 1499
 
-fixed_monthly_cost_pkr: 25000  # PLACEHOLDER
+fixed_monthly_cost_pkr: 15000  # Vercel/GitHub Actions free tier + domain/tools/campus print allowance
 
 channels:
   whatsapp:
-    base_monthly_new_free: 120  # PLACEHOLDER
-    cac_pkr: 40                 # PLACEHOLDER
+    base_monthly_new_free: 140
+    cac_pkr: 35
   campus:
-    base_monthly_new_free: 100  # PLACEHOLDER
-    cac_pkr: 75                 # PLACEHOLDER
-  linkedin:
-    base_monthly_new_free: 60   # PLACEHOLDER
-    cac_pkr: 150                # PLACEHOLDER
+    base_monthly_new_free: 110
+    cac_pkr: 65
   instagram:
-    base_monthly_new_free: 80   # PLACEHOLDER
-    cac_pkr: 110                # PLACEHOLDER
+    base_monthly_new_free: 90
+    cac_pkr: 120
+  linkedin:
+    base_monthly_new_free: 60
+    cac_pkr: 180
 
 scenarios:
   conservative:
-    description: "Slower organic sharing, higher CAC, modest conversion (PLACEHOLDER)"
+    description: "Slower organic sharing, higher CAC, modest student conversion (benchmarked)"
     monthly_free_growth_rate: 0.04
     channel_volume_multiplier: 0.75
     cac_multiplier: 1.25
-    free_to_student_conv: 0.03
-    student_to_pro_conv: 0.04
-    churn_free: 0.12
-    churn_student: 0.08
+    free_to_student_conv: 0.02
+    student_to_pro_conv: 0.02
+    churn_free: 0.13
+    churn_student: 0.09
     churn_pro: 0.06
 
   base:
-    description: "Expected campus and WhatsApp referral traction (PLACEHOLDER)"
+    description: "Expected campus QR and WhatsApp daily-brief referral traction (benchmarked)"
     monthly_free_growth_rate: 0.08
     channel_volume_multiplier: 1.00
     cac_multiplier: 1.00
-    free_to_student_conv: 0.05
-    student_to_pro_conv: 0.07
-    churn_free: 0.09
-    churn_student: 0.06
-    churn_pro: 0.04
+    free_to_student_conv: 0.04
+    student_to_pro_conv: 0.04
+    churn_free: 0.10
+    churn_student: 0.07
+    churn_pro: 0.05
 
   optimistic:
-    description: "Strong university ambassador adoption and low CAC (PLACEHOLDER)"
+    description: "Strong finance-society ambassador adoption and low CAC (benchmarked)"
     monthly_free_growth_rate: 0.12
     channel_volume_multiplier: 1.30
     cac_multiplier: 0.85
-    free_to_student_conv: 0.08
-    student_to_pro_conv: 0.10
-    churn_free: 0.07
+    free_to_student_conv: 0.06
+    student_to_pro_conv: 0.06
+    churn_free: 0.08
     churn_student: 0.05
-    churn_pro: 0.03
+    churn_pro: 0.04

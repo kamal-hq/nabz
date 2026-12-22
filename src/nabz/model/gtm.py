@@ -12,7 +12,7 @@ from nabz.paths import CONFIG_DIR, EXPORTS_DIR
 
 
 def load_assumptions(assumptions_path: Path | None = None) -> dict[str, Any]:
-    """Load placeholder GTM assumptions from config/assumptions.yaml."""
+    """Load GTM model assumptions from config/assumptions.yaml."""
     path = assumptions_path or (CONFIG_DIR / "assumptions.yaml")
     with path.open("r", encoding="utf-8") as f:
         return yaml.safe_load(f)
@@ -168,6 +168,7 @@ def build_sensitivity_table(cfg: dict[str, Any]) -> list[dict[str, Any]]:
 
 def flatten_assumptions(cfg: dict[str, Any]) -> list[dict[str, Any]]:
     """Flatten assumptions.yaml into tidy long-format rows for Power BI."""
+    status_label = str(cfg.get("status", "Benchmarked"))
     rows: list[dict[str, Any]] = [
         {
             "scope": "global",
@@ -175,7 +176,7 @@ def flatten_assumptions(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             "parameter": "horizon_months",
             "value": cfg["horizon_months"],
             "unit": "months",
-            "status": "PLACEHOLDER",
+            "status": status_label,
         },
         {
             "scope": "global",
@@ -183,7 +184,7 @@ def flatten_assumptions(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             "parameter": "addressable_audience",
             "value": cfg["addressable_audience_pkr_students_analysts"],
             "unit": "people",
-            "status": "PLACEHOLDER",
+            "status": status_label,
         },
         {
             "scope": "global",
@@ -191,7 +192,7 @@ def flatten_assumptions(cfg: dict[str, Any]) -> list[dict[str, Any]]:
             "parameter": "fixed_monthly_cost_pkr",
             "value": cfg["fixed_monthly_cost_pkr"],
             "unit": "PKR",
-            "status": "PLACEHOLDER",
+            "status": status_label,
         },
     ]
     for tier, price in cfg["prices_monthly_pkr"].items():
@@ -202,7 +203,7 @@ def flatten_assumptions(cfg: dict[str, Any]) -> list[dict[str, Any]]:
                 "parameter": f"price_{tier}",
                 "value": price,
                 "unit": "PKR/month",
-                "status": "PLACEHOLDER",
+                "status": status_label,
             }
         )
     for ch, ch_vals in cfg["channels"].items():
@@ -214,7 +215,7 @@ def flatten_assumptions(cfg: dict[str, Any]) -> list[dict[str, Any]]:
                     "parameter": k,
                     "value": v,
                     "unit": "PKR_or_subs",
-                    "status": "PLACEHOLDER",
+                    "status": status_label,
                 }
             )
     for sc_name, sc_vals in cfg["scenarios"].items():
@@ -228,7 +229,7 @@ def flatten_assumptions(cfg: dict[str, Any]) -> list[dict[str, Any]]:
                     "parameter": k,
                     "value": v,
                     "unit": "rate_or_mult",
-                    "status": "PLACEHOLDER",
+                    "status": status_label,
                 }
             )
     return rows
@@ -251,6 +252,7 @@ def run_gtm_model(
 ) -> dict[str, Any]:
     """Run all 3 scenarios + sensitivity and export Power BI CSVs."""
     cfg = load_assumptions(assumptions_path)
+    status_label = str(cfg.get("status", "Benchmarked"))
     fact_monthly: list[dict[str, Any]] = []
     dim_scenario: list[dict[str, Any]] = []
 
@@ -266,7 +268,7 @@ def run_gtm_model(
                 "m12_total_subs": sim["m12_total_subs"],
                 "m12_total_revenue_pkr": sim["m12_total_revenue_pkr"],
                 "m12_ltv_cac_ratio": sim["m12_ltv_cac_ratio"],
-                "status": "PLACEHOLDER",
+                "status": status_label,
             }
         )
 

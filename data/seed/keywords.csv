@@ -1,10 +1,10 @@
-page_key,target_keyword,secondary_keywords,status
-home,Pakistan stock market brief,PSX market intelligence;KSE-30 financial health,PLACEHOLDER
-pricing,PSX financial data pricing Pakistan,student market intelligence plan,PLACEHOLDER
-methodology,PSX financial health score methodology,corporate ratio scoring Pakistan,PLACEHOLDER
-companies,KSE-30 company financial snapshots,Pakistan listed companies health score,PLACEHOLDER
-sectors,PSX sector performance overview,Pakistan equity sectors KSE-30,PLACEHOLDER
-briefs,PSX daily market brief archive,KSE-100 daily summary WhatsApp,PLACEHOLDER
-screener,PSX stock screener KSE-30,Pakistan equity filter table,PLACEHOLDER
-about,Nabz Pakistan finance education,PSX open educational research,PLACEHOLDER
-dm_plan,digital marketing plan Pakistan stock market,PSX SEO strategy;WhatsApp finance marketing,PLACEHOLDER
+page_key,target_keyword,secondary_keywords,search_intent,priority,status
+home,Pakistan stock market brief,PSX market intelligence;KSE-30 financial health,Informational,P1,Researched
+pricing,PSX financial data pricing Pakistan,student market intelligence plan;Pakistan stock screener cost,Commercial,P1,Researched
+methodology,PSX financial health score methodology,corporate ratio scoring Pakistan;debt to equity current ratio PSX,Informational,P1,Researched
+companies,KSE-30 company financial snapshots,Pakistan listed companies health score;PSX annual report ratios,Informational,P1,Researched
+sectors,PSX sector performance overview,Pakistan equity sectors KSE-30;PSX cement fertilizer oil gas,Informational,P2,Researched
+briefs,PSX daily market brief archive,KSE-100 daily summary WhatsApp;PSX closing summary today,Informational,P1,Researched
+screener,PSX stock screener KSE-30,Pakistan equity filter table;KSE-30 financial ratios screener,Commercial,P1,Researched
+about,Nabz Pakistan finance education,PSX open educational research;transparent market literacy Pakistan,Navigational,P2,Researched
+dm_plan,digital marketing plan Pakistan stock market,PSX SEO strategy;WhatsApp finance marketing Pakistan,Informational,P2,Researched

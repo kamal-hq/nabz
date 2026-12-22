@@ -1,4 +1,4 @@
 scenario,description,break_even_month,cumulative_break_even_month,m12_total_subs,m12_total_revenue_pkr,m12_ltv_cac_ratio,status
-conservative,"Slower organic sharing, higher CAC, modest conversion (PLACEHOLDER)",7,12,2384.19,154950.76,23.09,PLACEHOLDER
-base,Expected campus and WhatsApp referral traction (PLACEHOLDER),5,7,4757.7,559048.55,107.48,PLACEHOLDER
-optimistic,Strong university ambassador adoption and low CAC (PLACEHOLDER),3,4,8762.51,1624724.44,294.85,PLACEHOLDER
+conservative,"Slower organic sharing, higher CAC, modest student conversion (benchmarked)",9,,2525.79,92746.84,9.97,Benchmarked
+base,Expected campus QR and WhatsApp daily-brief referral traction (benchmarked),5,7,5056.01,392103.99,51.54,Benchmarked
+optimistic,Strong finance-society ambassador adoption and low CAC (benchmarked),3,5,9385.52,1121282.27,158.34,Benchmarked

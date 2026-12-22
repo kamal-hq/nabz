@@ -1,12 +1,12 @@
-status: "PLACEHOLDER"
+status: "BENCHMARKED"
 currency: "PKR"
-mvp_notice: "All MVP features and snapshots are publicly accessible at no charge. Tier pricing and saved features below are PLACEHOLDER values pending market research."
+mvp_notice: "All MVP features and KSE-30 snapshots are publicly accessible at no charge during launch. Planned Student and Pro tiers below are benchmarked against Pakistani market-data platforms (Sarmaaya retail tiers ~PKR 4,000-5,200/mo; broker portals complimentary with ~0.15% trade commissions)."
 
 tiers:
   - id: "free"
     name: "Free"
     price_monthly_pkr: 0
-    price_label: "PKR 0 / month (PLACEHOLDER)"
+    price_label: "PKR 0 / month"
     tagline: "Daily market brief and public KSE-30 company snapshots."
     cta_label: "Browse Snapshots"
     cta_href: "/screener/"
@@ -20,27 +20,27 @@ tiers:
   - id: "student"
     name: "Student"
     price_monthly_pkr: 299
-    price_label: "PKR 299 / month (PLACEHOLDER)"
+    price_label: "PKR 299 / month"
     tagline: "Built for business and finance students tracking PSX coursework."
     cta_label: "Explore Student Plan"
     cta_href: "/#waitlist"
     highlighted: true
     features:
       - "Everything in Free"
-      - "Saved custom screener filters (illustrative)"
-      - "Full 5-year financial inputs CSV export (illustrative)"
+      - "Saved custom screener filters (planned)"
+      - "Full 5-year financial inputs CSV export (planned)"
       - "Campus study-pack brief archive"
 
   - id: "pro"
     name: "Pro"
     price_monthly_pkr: 1499
-    price_label: "PKR 1,499 / month (PLACEHOLDER)"
+    price_label: "PKR 1,499 / month"
     tagline: "Designed for early-career analysts needing faster workflow exports."
     cta_label: "Switch to Pro"
     cta_href: "/#waitlist"
     highlighted: false
     features:
       - "Everything in Student"
-      - "Extended multi-company comparison exports (illustrative)"
-      - "Data-quality and trading-gap audit logs (illustrative)"
+      - "Extended multi-company comparison exports (planned)"
+      - "Data-quality and trading-gap audit logs (planned)"
       - "Priority feature feedback channel"
