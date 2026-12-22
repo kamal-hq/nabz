@@ -81,7 +81,21 @@ The repository includes [vercel.json](vercel.json) (`"framework": null`, `"outpu
 
 ## Results
 
-- *PLACEHOLDER — Populate after manual annual-report verification, Power BI dashboard build, Lighthouse audit, and GTM research.*
+- **Live deployment & automation**: Deployed at https://mfknbs-nabz.vercel.app (with `.vercelignore` anchored so `/data/screener.json` and `/screener/` serve HTTP 200). Automated daily PSX EOD refresh runs Mon–Fri at 12:30 UTC (5:30 PM PKT) via [.github/workflows/daily-update.yml](.github/workflows/daily-update.yml) (verified live run `51076225307`, data through `2026-12-22`, `37,296` equity EOD rows, `1,244` KSE-100 rows).
+- **KSE-30 scoring coverage (18/22 non-financial live-scored)**:
+  - **Healthy (8)**: `MARI` (100.00), `LUCK` (98.26), `SYS` (90.81), `SAZEW` (89.78), `FATIMA` (87.90), `OGDC` (85.12), `POL` (78.52), `FFC` (78.02)
+  - **Mixed (7)**: `PAEL` (73.85), `MLCF` (69.64), `FCCL` (65.78), `SEARL` (64.72), `DGKC` (60.05), `EFERT` (55.92), `PSO` (53.71)
+  - **Stretched (3)**: `NRL` (26.60), `PTC` (5.88), `KEL` (2.93)
+  - **Insufficient Data (4)**: `ATRL`, `HUBC`, `PPL`, `SNGP` (awaiting full audited balance-sheet sub-lines)
+  - **Not Scored — Financial Sector (8)**: `BAFL`, `BOP`, `ENGROH`, `HBL`, `MCB`, `MEBL`, `NBP`, `UBL`
+- **3 audited score verifications (`python -m nabz explain SYMBOL`)**:
+  - `LUCK` (FY2026, Healthy): Leverage 100.00 · Liquidity 100.00 · Profitability 93.05 · Trend 100.00 → **98.26**
+  - `EFERT` (FY2025, Mixed): Leverage 29.22 · Liquidity 13.70 · Profitability 80.75 · Trend 100.00 → **55.92**
+  - `NRL` (FY2026, Stretched): Leverage Missing · Liquidity 14.46 · Profitability 25.34 · Trend 40.00 (loss-year cap) → **26.60**
+- **5 audited daily briefs (`2026-12-16` to `2026-12-22`)**: 77, 74, 65, 72, and 75 words (all `<= 150`), exact educational disclaimer present, `validate_brief` passed 5/5, `lint-copy` 0 violations.
+- **Live Lighthouse audit (`https://mfknbs-nabz.vercel.app`)**: Performance **87** · Accessibility **100** · Best Practices **100** · SEO **100**.
+- **Benchmarked GTM KPI model (`output/exports/*.csv`)**: Base break-even month **5** (cumulative month **7**), 12-month Base subs **5,056.01**, revenue **PKR 392,103.99**, LTV/CAC **51.54×** (Conservative BE month 9; Optimistic BE month 3, cumulative month 5).
+- **Verification suite**: `pytest` **26/26 passed**, `ruff check .` **0 errors**, `python -m nabz lint-copy` **0 violations**, glossary **30/30 reviewed**.
 
 ---
 

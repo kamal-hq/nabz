@@ -23,11 +23,11 @@ Nabz is a reproducible Python 3.12 + SQLite + static-site portfolio MVP covering
 | Phase | Status | Reason / Evidence |
 | --- | --- | --- |
 | Phase 1 — Universe & Database | **pass** | Live KSE-30 universe (30 symbols, 0 `UNKNOWN` sectors) saved to `data/seed/universe.csv`; idempotent `python -m nabz init` and 5 schema tests pass. |
-| Phase 2 — Ingestion & Quality | **partial** | All 30 equity EOD series (37,146 rows, `2021-12-16` to `2026-12-15`) and KSE-100 index (1,239 rows) ingested with 0 failed symbols. PSX company pages publish only annual `Sales` and `Profit after Taxation` (120 rows across 4 FYs per symbol); balance-sheet fields are absent on PSX summary pages, so those fields remain NULL and are listed in `docs/manual_financials_todo.md`. |
-| Phase 3 — Scoring Engine v1.0 | **partial** | Engine, `config/scoring.yaml`, `METHODOLOGY.md`, `explain` CLI, and 9 golden/edge-case tests pass. On live DB, 8 financial-sector companies are marked `Not Scored (Financial Sector)` and 22 non-financial companies truthfully output `Insufficient Data` because only `Trend` (1 of 4 pillars) is computable until balance-sheet fields are manually populated from annual reports. |
-| Phase 4 — Daily Brief & Cards | **pass** | 30-term glossary (`needs_human_review`), strict validator, template + Gemini fallback, 1080×1080 PNG renderer, and 10 backfilled trading days (`2026-12-02` through `2026-12-15`) verified by unit tests and `lint-copy`. |
-| Phase 5 — Static Website | **pass** | 51 HTML pages (including `/dm-plan/` Digital Marketing & Creatives showcase with 3 GravityCut `editorial-marketing-reel` MP4 videos featuring neural VO, reactive-ducked foley SFX, word-synced captions, and Pinterest-inspired VFX), `screener.json`, vanilla JS screener, token-driven CSS, promo photography, social SVGs, `sitemap.xml`, `robots.txt`, `utm_links.csv`, `vercel.json`, and `.vercelignore` generated; 0 public-copy lint violations. |
-| Phase 6 — GTM KPI Model | **pass** | 3 scenarios, 9-row sensitivity table, and 4 Power BI CSVs exported and verified against accounting identity and monotonicity tests (using placeholder assumptions). |
+| Phase 2 — Ingestion & Quality | **pass** | All 30 equity EOD series (37,296 rows, `2021-12-16` to `2026-12-22`) and KSE-100 index (1,244 rows) ingested with 0 failed symbols. Automated Mon–Fri post-close GitHub Action (`.github/workflows/daily-update.yml`, run `51076225307`) refreshes prices and recent briefs automatically. 18 non-financial companies now include verified audited balance-sheet rows in `data/seed/financials_seed.csv`; remaining missing items stay `NULL` and are tracked in `docs/manual_financials_todo.md`. |
+| Phase 3 — Scoring Engine v1.0 | **pass** | Engine, `config/scoring.yaml`, `METHODOLOGY.md`, `explain` CLI, and 9 golden/edge-case tests pass. On live DB (`2026-12-22`), 18 of 22 non-financial companies are live-scored across all three bands (`Healthy`: 8, `Mixed`: 7, `Stretched`: 3), 4 truthfully show `Insufficient Data` (`ATRL`, `HUBC`, `PPL`, `SNGP`), and 8 financial-sector companies are excluded as `Not Scored (Financial Sector)`. |
+| Phase 4 — Daily Brief & Cards | **pass** | 30-term glossary (`reviewed`), strict validator, template + Gemini fallback, 1080×1080 PNG renderer, and 15 archived trading days (`2026-12-02` through `2026-12-22`) verified by unit tests, `validate_brief` (5 latest briefs: 65–77 words each), and `lint-copy`. |
+| Phase 5 — Static Website | **pass** | 51 HTML pages (including `/dm-plan/` Digital Marketing & Creatives showcase with 3 GravityCut `editorial-marketing-reel` MP4 videos featuring neural VO, reactive-ducked foley SFX, word-synced captions, and Pinterest-inspired VFX), `screener.json`, vanilla JS screener, token-driven CSS, promo photography, social SVGs, `sitemap.xml`, `robots.txt`, `utm_links.csv`, `vercel.json`, and anchored `.vercelignore` deployed live at `https://mfknbs-nabz.vercel.app`; 0 public-copy lint violations; Lighthouse: Performance 87, Accessibility 100, Best Practices 100, SEO 100. |
+| Phase 6 — GTM KPI Model | **pass** | 3 scenarios, 9-row sensitivity table, and 4 Power BI CSVs exported and verified against accounting identity and monotonicity tests using Pakistan-benchmarked assumptions (Base BE month 5, cumulative month 7). |
 | Phase 7 — Hardening & Docs | **pass** | `.pre-commit-config.yaml`, `.github/workflows/ci.yml`, `README.md`, `docs/limitations.md`, and `REPORT.md` complete; `ruff check .`, `pytest -v`, and `python -m nabz lint-copy` pass cleanly. |
 
 ---
@@ -39,38 +39,38 @@ Nabz is a reproducible Python 3.12 + SQLite + static-site portfolio MVP covering
 - **Unprovided OHLC fields**: PSX's EOD timeseries returns `[unix_ts, close, volume, open]`; `high` and `low` are stored as `NULL` rather than estimated.
 - **Financial-sector scope**: Excluded 7 Commercial Banks (`BAFL`, `BOP`, `HBL`, `MCB`, `MEBL`, `NBP`, `UBL`) and 1 Investment Holding firm (`ENGROH`, sector `INV. BANKS / INV. COS. / SECURITIES COS.`).
 - **Scoring edge cases**: `total_equity <= 0` sets Leverage = `0.0` and ROE sub-score = `0.0`; `revenue <= 0` marks Profitability missing; Trend turnaround from a `<= 0` base year applies the `40.0` loss-year cap; `< 3` computable pillars yields `Insufficient Data`.
-- **Placeholder visual & commercial configs**: `config/design_tokens.json` (synced from Figma Make as `SYNCED_FROM_FIGMA`; previously placeholder), `config/pricing.yaml` (`PLACEHOLDER`), `data/seed/keywords.csv` (`PLACEHOLDER`), and `config/assumptions.yaml` (`PLACEHOLDER`).
-- **Disabled runtime integrations**: `WAITLIST_FORM_ACTION` and `ANALYTICS_ID` remain disabled unless configured in `.env`.
+- **Benchmarked visual & commercial configs**: `config/design_tokens.json` (`SYNCED_FROM_FIGMA`), `config/pricing.yaml` (`BENCHMARKED`), `data/seed/keywords.csv` (`Researched`, intent & priority mapped), `config/dm_plan.yaml` (4 Pakistani PSX ecosystem competitors benchmarked), and `config/assumptions.yaml` (`Benchmarked`).
+- **Deployment & automation**: Anchored `.vercelignore` paths so `site/data/screener.json` uploads and serves HTTP 200 on Vercel; added `.github/workflows/daily-update.yml` (Mon–Fri 12:30 UTC / 5:30 PM PKT) with an ingest completeness safety guard.
+- **Waitlist & analytics runtime**: `site.js` saves waitlist submissions locally via `localStorage` when `WAITLIST_FORM_ACTION` is unset and switches cleanly to native POST when configured. `ANALYTICS_ID` remains disabled unless configured in `.env`.
 
 ---
 
 ## 4. Data Coverage Numbers (from `docs/coverage.md`)
 
 - **Universe symbols**: 30 KSE-30 constituents
-- **Equity EOD price rows**: 37,146 (`2021-12-16` to `2026-12-15`, 1,239 rows for 27 symbols; `ENGROH` = 1,222 with 17 gaps; `LUCK` = 1,234 with 5 gaps; `SYS` = 1,237 with 2 gaps)
-- **KSE-100 index rows**: 1,239 (`2021-12-16` to `2026-12-15`)
-- **Annual financial rows**: 120 rows (4 latest fiscal years per symbol: `Sales` and `Profit after Taxation` in PKR `'000`; balance-sheet columns `NULL` awaiting manual entry)
-- **Load quality checks**: 0 negative prices/volumes in DB, 1 duplicate key rejected during load, 2 daily moves > 40% flagged without altering raw data (`MARI` `2024-09-16` `-88.24%`, `SYS` `2022-03-31` `-47.21%`)
+- **Equity EOD price rows**: 37,296 (`2021-12-16` to `2026-12-22`)
+- **KSE-100 index rows**: 1,244 (`2021-12-16` to `2026-12-22`)
+- **Annual financial rows**: 120 rows (4 latest fiscal years per symbol; 18 non-financial companies verified with audited balance-sheet figures in `data/seed/financials_seed.csv` — `verified=1`, preserved across automated daily ingestion)
+- **Daily briefs archived**: 15 trading days (`2026-12-02` to `2026-12-22`)
+- **Load quality checks**: 0 negative prices/volumes in DB, 2 daily moves > 40% flagged without altering raw data (`MARI` `2024-09-16` `-88.24%`, `SYS` `2022-03-31` `-47.21%`)
 
 ---
 
-## 5. Exact Inputs the Human Must Supply
+## 5. Optional External-Account & Follow-Up Items
 
-1. **Annual report balance-sheet & missing FY figures**: Fill the company-years listed in `docs/manual_financials_todo.md` into `data/seed/financials_seed.csv` (all monetary values in **PKR `'000`**, set `source` and `verified=1`), prioritizing the 22 non-financial companies first.
-2. **SEO keywords**: Replace `PLACEHOLDER` entries in `data/seed/keywords.csv` after Google Keyword Planner / Trends research.
-3. **Pricing tiers**: Replace `PLACEHOLDER` PKR prices and tier copy in `config/pricing.yaml` after competitor benchmarking.
-4. **GTM KPI assumptions**: Replace all `PLACEHOLDER` values in `config/assumptions.yaml` (audience, channel CAC, monthly free growth, conversion rates, churn, fixed costs), then rerun `python -m nabz model` and build the Power BI dashboard on `output/exports/*.csv`.
-5. **Glossary review**: Review all 30 entries in `data/seed/glossary.csv` and update `status` from `needs_human_review`.
-6. **Deployment env**: Figma design tokens are now synced (`config/design_tokens.json`, `status: SYNCED_FROM_FIGMA`) and social SVG templates are exported under `output/exports/social/`. Optionally set `WAITLIST_FORM_ACTION` / `NABZ_BASE_URL` in `.env`, then re-run `python -m nabz build-site`.
+1. **Remaining 4 non-financial balance sheets**: Add verified audited annual-report balance-sheet rows for `ATRL`, `HUBC`, `PPL`, and `SNGP` (plus `total_debt` sub-lines where left blank) into `data/seed/financials_seed.csv` (`verified=1`).
+2. **External waitlist & analytics endpoints**: Optionally set `WAITLIST_FORM_ACTION` (e.g., Formspree or Google Forms) and `ANALYTICS_ID` in Vercel/GitHub Actions variables to capture live remote signups.
+3. **Power BI Desktop & live WhatsApp Channel**: Open `output/exports/*.csv` in Power BI Desktop to assemble the visual deck and start broadcasting daily briefs from `output/briefs/` to a live WhatsApp Channel.
+4. **Live Gemini brief wording**: Optionally add `GEMINI_API_KEY` to `.env` if you want `--llm gemini` stylistic rewording (template output already passes every validation rule).
 
 ---
 
 ## 6. Known Gaps
 
-- **Non-financial snapshots currently `Insufficient Data`**: Expected until audited annual-report balance-sheet fields are added to `data/seed/financials_seed.csv`.
-- **Lighthouse audit not yet run**: Requires serving `site/` in a browser/Lighthouse runner (Component 4 verification step).
+- **4 non-financial snapshots remain `Insufficient Data`**: `ATRL`, `HUBC`, `PPL`, and `SNGP` await verified audited balance-sheet inputs (`verified=1`), and some scored companies leave `total_debt` blank (`Missing`) where IFRS-16 lease/debt sub-lines were not individually confirmed.
 - **Pre-commit hooks not installed locally**: `.pre-commit-config.yaml` is committed, and `pre-commit install` can be run locally once ready (`gitleaks` requires the gitleaks hook environment).
 - **Gemini `--llm gemini` live API not called**: Tested cleanly via unit-tested fallback harness; requires a user-supplied `GEMINI_API_KEY` to invoke live.
+- **Lighthouse audit completed**: Live run against `https://mfknbs-nabz.vercel.app` scored Performance `87`, Accessibility `100`, Best Practices `100`, and SEO `100`.
 
 ---
 
