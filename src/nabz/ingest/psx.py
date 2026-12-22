@@ -191,6 +191,7 @@ def run_ingestion(
     # Live session handshake to obtain fresh cookies + X-Req-Id token when fetching EOD
     req_headers: dict[str, str] = {}
     handshake_res = cli.get(COMPANY_URL_TMPL.format(symbol=symbols[0]), use_cache=False)
+    handshake_status = handshake_res.status_code
     if handshake_res.ok:
         token = extract_ps_token(handshake_res.text())
         if token:
@@ -200,10 +201,12 @@ def run_ingestion(
                 "Accept": "application/json",
                 "Referer": COMPANY_URL_TMPL.format(symbol=symbols[0]),
             }
+    handshake_has_token = bool(req_headers.get("X-Req-Id"))
 
     all_price_rows: list[dict[str, object]] = []
     all_fin_rows: list[dict[str, object]] = []
     failed_symbols: list[str] = []
+    first_eod_error: dict[str, object] | None = None
 
     for sym in symbols:
         # 1. EOD prices
@@ -212,10 +215,24 @@ def run_ingestion(
         if eod_res.ok:
             try:
                 all_price_rows.extend(parse_eod_payload(sym, eod_res.json()))
-            except json.JSONDecodeError:
+            except json.JSONDecodeError as exc:
                 failed_symbols.append(sym)
+                if first_eod_error is None:
+                    first_eod_error = {
+                        "symbol": sym,
+                        "status": eod_res.status_code,
+                        "error": str(exc),
+                        "snippet": eod_res.text()[:160],
+                    }
         else:
             failed_symbols.append(sym)
+            if first_eod_error is None:
+                first_eod_error = {
+                    "symbol": sym,
+                    "status": eod_res.status_code,
+                    "error": eod_res.error,
+                    "snippet": eod_res.text()[:160],
+                }
 
         # 2. Company page financial highlights
         comp_url = COMPANY_URL_TMPL.format(symbol=sym)
@@ -257,7 +274,10 @@ def run_ingestion(
 
     return {
         "symbols": len(symbols),
+        "handshake_status": handshake_status,
+        "handshake_has_token": handshake_has_token,
         "failed_eod_symbols": failed_symbols,
+        "first_eod_error": first_eod_error,
         "prices_inserted": price_stats.inserted,
         "index_inserted": index_stats.inserted,
         "financial_rows_loaded": fin_loaded,
