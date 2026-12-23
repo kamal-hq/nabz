@@ -4,15 +4,33 @@ from __future__ import annotations
 
 import html
 import re
+from urllib.parse import urlparse
+
+
+def _is_safe_href(href: str) -> bool:
+    """Allow only safe link schemes and relative paths."""
+    cleaned = href.strip()
+    if not cleaned or any(ord(ch) < 32 for ch in cleaned):
+        return False
+    if cleaned.startswith(("/", "#", "./", "../")):
+        return True
+    parsed = urlparse(cleaned)
+    if not parsed.scheme:
+        prefix = re.split(r"[/?#]", cleaned, maxsplit=1)[0]
+        return ":" not in prefix
+    return parsed.scheme.lower() in {"http", "https", "mailto"}
 
 
 def _render_inline(text: str) -> str:
     escaped = html.escape(text, quote=False)
-    escaped = re.sub(
-        r"\[([^\]]+)\]\(([^)]+)\)",
-        lambda m: f'<a href="{html.escape(m.group(2), quote=True)}">{m.group(1)}</a>',
-        escaped,
-    )
+
+    def _replace_link(match: re.Match[str]) -> str:
+        label, raw_href = match.group(1), html.unescape(match.group(2))
+        if not _is_safe_href(raw_href):
+            return label
+        return f'<a href="{html.escape(raw_href.strip(), quote=True)}">{label}</a>'
+
+    escaped = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", _replace_link, escaped)
     escaped = re.sub(r"`([^`]+)`", r"<code>\1</code>", escaped)
     escaped = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", escaped)
     escaped = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", escaped)

@@ -137,3 +137,17 @@ def test_public_copy_lint_catches_forbidden_language() -> None:
     no_disc = "<html><body><p>Neutral market overview.</p></body></html>"
     v2 = lint_text_content(no_disc, "test.html")
     assert any("disclaimer" in v.lower() for v in v2)
+
+
+def test_markdown_renderer_blocks_unsafe_schemes() -> None:
+    from nabz.site.markdown_render import render_markdown
+
+    rendered = render_markdown(
+        "[safe](https://example.com) [rel](/methodology/) "
+        "[bad1](javascript:alert(1)) [bad2](data:text/html,hi)"
+    )
+    assert '<a href="https://example.com">safe</a>' in rendered
+    assert '<a href="/methodology/">rel</a>' in rendered
+    assert "javascript:" not in rendered.lower()
+    assert "data:" not in rendered.lower()
+    assert "bad1" in rendered and "bad2" in rendered
