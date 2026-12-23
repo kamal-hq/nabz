@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-23",
+  "prev_date": "2026-12-22",
+  "kse100": {
+    "close": 167471.17,
+    "prev_close": 167507.72,
+    "pct_change": -0.02
+  },
+  "top_gainers": [
+    {
+      "symbol": "POL",
+      "name": "Pakistan Oilfields Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 688.97,
+      "pct_change": 2.36,
+      "volume": 302470
+    },
+    {
+      "symbol": "PPL",
+      "name": "Pakistan Petroleum Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 199.8,
+      "pct_change": 1.1,
+      "volume": 2291799
+    },
+    {
+      "symbol": "FATIMA",
+      "name": "Fatima Fertilizer Company Limited",
+      "sector": "FERTILIZER",
+      "close": 146.94,
+      "pct_change": 0.67,
+      "volume": 304797
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 410.45,
+      "pct_change": -0.85,
+      "volume": 357434
+    },
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 298.11,
+      "pct_change": -0.69,
+      "volume": 799728
+    },
+    {
+      "symbol": "ENGROH",
+      "name": "Engro Holdings Limited",
+      "sector": "INV. BANKS / INV. COS. / SECURITIES COS.",
+      "close": 296.1,
+      "pct_change": -0.64,
+      "volume": 793126
+    }
+  ],
+  "best_sector": {
+    "sector": "OIL & GAS EXPLORATION COMPANIES",
+    "avg_pct_change": 0.98,
+    "count": 4
+  },
+  "worst_sector": {
+    "sector": "INV. BANKS / INV. COS. / SECURITIES COS.",
+    "avg_pct_change": -0.64,
+    "count": 1
+  },
+  "unusual_volume": {
+    "symbol": "POL",
+    "volume": 302470,
+    "avg_20d_volume": 117932.0,
+    "ratio": 2.6
+  },
+  "term_of_the_day": {
+    "term": "Average Daily Volume",
+    "definition": "Mean number of shares traded per session over a trailing window such as twenty trading days.",
+    "status": "reviewed"
+  },
+  "universe_covered": 30
+}

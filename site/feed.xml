@@ -6,6 +6,19 @@
     <description>Educational post-close Pakistan Stock Exchange (PSX) summaries. Not investment advice. Not a credit rating.</description>
     <language>en-pk</language>
     <item>
+      <title>Nabz Daily PSX Brief — 2026-12-23</title>
+      <link>https://mfknbs-nabz.vercel.app/briefs/</link>
+      <guid isPermaLink="false">nabz-brief-2026-12-23</guid>
+      <description>Nabz PSX Brief - 2026-12-23
+KSE-100: 167,471.17 (-0.02%)
+Top gainers: POL +2.36% (302.5K), PPL +1.10% (2.29M), FATIMA +0.67% (304.8K)
+Top losers: NRL -0.85% (357.4K), UBL -0.69% (799.7K), ENGROH -0.64% (793.1K)
+Sectors: Oil &amp; Gas Exploration Companies +0.98%; Inv. Banks / Inv. Cos. / Securities Cos. -0.64%
+Volume spike: POL traded 2.6x 20d avg (302.5K)
+Term: Average Daily Volume - Mean number of shares traded per session over a trailing window such as twenty trading days.
+Educational information only. Not investment advice. Not a credit rating.</description>
+    </item>
+    <item>
       <title>Nabz Daily PSX Brief — 2026-12-22</title>
       <link>https://mfknbs-nabz.vercel.app/briefs/</link>
       <guid isPermaLink="false">nabz-brief-2026-12-22</guid>
@@ -183,19 +196,6 @@ Top losers: UBL -10.00% (1.70M), BAFL -3.17% (7.91M), MCB -3.16% (327.6K)
 Sectors: Cement +1.78%; Commercial Banks -3.83%
 Volume spike: MEBL traded 4.5x 20d avg (3.16M)
 Term: Free Float - Shares of a listed company that are available for public trading rather than held by sponsors or government.
-Educational information only. Not investment advice. Not a credit rating.</description>
-    </item>
-    <item>
-      <title>Nabz Daily PSX Brief — 2026-12-02</title>
-      <link>https://mfknbs-nabz.vercel.app/briefs/</link>
-      <guid isPermaLink="false">nabz-brief-2026-12-02</guid>
-      <description>Nabz PSX Brief - 2026-12-02
-KSE-100: 177,094.88 (-0.27%)
-Top gainers: SYS +4.18% (5.75M), FATIMA +3.52% (4.02M), EFERT +0.52% (962.1K)
-Top losers: NRL -2.42% (1.23M), MLCF -2.05% (3.63M), ATRL -1.28% (338.9K)
-Sectors: Technology &amp; Communication +2.12%; Refinery -1.85%
-Volume spike: PTC traded 8.1x 20d avg (21.09M)
-Term: Net Profit Margin - Percentage of total revenue remaining as net profit after operating expenses financing costs and taxes.
 Educational information only. Not investment advice. Not a credit rating.</description>
     </item>
   </channel>
