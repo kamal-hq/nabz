@@ -8,7 +8,7 @@ from PIL import Image
 
 from nabz.brief.card import render_brief_card
 from nabz.brief.facts import build_daily_facts
-from nabz.brief.llm import generate_brief_text
+from nabz.brief.llm import call_gemini_reword, generate_brief_text
 from nabz.brief.template import DISCLAIMER, render_brief_template
 from nabz.brief.validator import validate_brief
 from nabz.ingest.loader import load_index, load_prices
@@ -104,3 +104,34 @@ def test_render_1080x1080_png_card(tmp_db: Path, tmp_path: Path) -> None:
     assert out_png.exists()
     with Image.open(out_png) as im:
         assert im.size == (1080, 1080)
+
+
+def test_gemini_sends_key_in_header_not_url(tmp_db: Path, monkeypatch: object) -> None:
+    _seed_sample_prices(tmp_db)
+    facts = build_daily_facts("2026-12-15", db_path=tmp_db)
+    captured: dict[str, object] = {}
+
+    class FakeResp:
+        def raise_for_status(self) -> None:
+            return None
+
+        def json(self) -> dict[str, object]:
+            return {"candidates": [{"content": {"parts": [{"text": "ok"}]}}]}
+
+    def fake_post(url: str, **kwargs: object) -> FakeResp:
+        captured["url"] = url
+        captured["headers"] = kwargs.get("headers")
+        return FakeResp()
+
+    monkeypatch.setattr("nabz.brief.llm.requests.post", fake_post)  # type: ignore[attr-defined]
+    call_gemini_reword(facts, "test-dummy-token")
+    assert "?key=" not in str(captured["url"])
+    assert captured["headers"] == {"x-goog-api-key": "test-dummy-token"}
+
+    def failing_post(f: object, k: str) -> str:
+        raise RuntimeError("secret-token-should-not-leak")
+
+    _text, used_llm, notes = generate_brief_text(facts, llm="gemini", reword_fn=failing_post)
+    assert used_llm is False
+    assert all("secret-token-should-not-leak" not in n for n in notes)
+    assert any("RuntimeError" in n for n in notes)

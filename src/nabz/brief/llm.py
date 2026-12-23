@@ -28,7 +28,8 @@ def call_gemini_reword(facts: dict[str, Any], api_key: str) -> str:
         f"{json.dumps(facts, ensure_ascii=True)}"
     )
     resp = requests.post(
-        f"{GEMINI_ENDPOINT}?key={api_key}",
+        GEMINI_ENDPOINT,
+        headers={"x-goog-api-key": api_key},
         json={"contents": [{"parts": [{"text": prompt}]}]},
         timeout=20,
     )
@@ -57,7 +58,7 @@ def generate_brief_text(
         fn = reword_fn or call_gemini_reword
         candidate = fn(facts, api_key)
     except Exception as exc:
-        return template_text, False, [f"Gemini call failed ({exc}); used template."]
+        return template_text, False, [f"Gemini call failed ({type(exc).__name__}); used template."]
 
     ok, errors = validate_brief(candidate, facts)
     if not ok:
