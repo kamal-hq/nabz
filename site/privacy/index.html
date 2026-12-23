@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Nabz</title>
+  <meta name="description" content="Privacy policy, third-party processors, and data deletion guide.">
+  <meta name="keywords" content="Nabz privacy policy, Nabz data deletion request, PSX educational site privacy">
+  <meta property="og:title" content="Privacy Policy — Nabz">
+  <meta property="og:description" content="Privacy policy, third-party processors, and data deletion guide.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../assets/favicon.png?v=2">
+  <link rel="alternate" type="application/rss+xml" title="Nabz Daily PSX Briefs" href="../feed.xml">
+  <link rel="stylesheet" href="../assets/style.css">
+  
+  <!-- Analytics placeholder disabled; set ANALYTICS_ID env var to configure later -->
+  
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="disclaimer-top">
+    <div class="wrap">Educational information only. Not investment advice. Not a credit rating.</div>
+  </div>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-logo" href="../index.html" aria-label="Nabz home">
+        <span class="brand-wordmark">nabz</span>
+        <svg class="brand-pulse" width="76" height="12" viewBox="0 0 78 13" fill="none" aria-hidden="true">
+          <path d="M1 8h39l4-3 4 6 5-10 4 7h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+      <nav class="desktop-nav" aria-label="Main navigation">
+        <a href="../briefs/index.html">Brief Archive</a>
+        <a href="../companies/index.html">Companies</a>
+        <a href="../screener/index.html">Screener</a>
+        <a href="../sectors/index.html">Sectors</a>
+        <a href="../methodology/index.html">Methodology</a>
+        <a href="../pricing/index.html">Pricing</a>
+        <a href="../dm-plan/index.html">DM Plan</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-primary" type="button" data-open-waitlist data-waitlist-tier="Free">
+          Join the waitlist
+        </button>
+        <button id="mobile-menu-toggle" class="mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" hidden>
+      <div class="wrap">
+        <a href="../briefs/index.html">Brief Archive</a>
+        <a href="../companies/index.html">Companies</a>
+        <a href="../screener/index.html">Screener</a>
+        <a href="../sectors/index.html">Sectors</a>
+        <a href="../methodology/index.html">Methodology</a>
+        <a href="../pricing/index.html">Pricing</a>
+        <a href="../dm-plan/index.html">DM Plan</a>
+        <a href="../about/index.html">About</a>
+        <a href="../privacy/index.html">Privacy</a>
+        <a href="../terms/index.html">Terms</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    
+<div class="wrap page-shell">
+  <span class="eyebrow">Compliance</span>
+  <h1 class="page-title">Privacy policy.</h1>
+  <p class="page-desc">
+    Effective date: <strong>2026-12-23</strong> · Plain-language summary tailored strictly to what
+    Nabz actually runs. This page is an informational template, not legal advice.
+  </p>
+
+  <div class="page-body grid" style="gap:20px;">
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">1. No accounts, no login, no tracking cookies</h2>
+      <p>
+        Nabz has <strong>no user registration, no password login, and no payment processing</strong>.
+        Analytics are disabled by default (<code>ANALYTICS_ID</code> is unset) and Nabz sets zero
+        advertising or cross-site tracking cookies.
+      </p>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">2. What data is collected &amp; why</h2>
+      <ul>
+        <li><strong>Waitlist form (optional):</strong> If you choose to submit the waitlist modal, your <strong>email address</strong> and <strong>selected plan tier</strong> (Free, Student, or Pro) are collected solely to notify you about future study packs or WhatsApp Channel launches.</li>
+        <li><strong>Browser storage fallback:</strong> In self-hosted builds where no form endpoint is configured, the modal saves your entry only inside your own browser's <code>localStorage</code> (<code>nabz_waitlist_entry</code>) and sends nothing over the network. On the live Vercel deployment, submissions go directly to Formspree over HTTPS.</li>
+        <li><strong>Standard web requests:</strong> As with any website, basic connection metadata (such as IP address, browser type, and requested path) is processed briefly by hosting and font delivery providers to serve pages reliably and prevent abuse.</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">3. Third-party processors actually used</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Role</th>
+              <th>Data Received</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Formspree</strong> (<code>formspree.io</code>)</td>
+              <td>Waitlist form submission &amp; forwarding</td>
+              <td>Email address, selected plan, form metadata (<code>source=nabz-waitlist</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Vercel</strong> (<code>vercel.com</code>)</td>
+              <td>Static HTTPS hosting &amp; edge delivery</td>
+              <td>Standard HTTP request metadata (IP, User-Agent, path)</td>
+            </tr>
+            <tr>
+              <td><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>)</td>
+              <td>Web typography delivery</td>
+              <td>Standard HTTP request metadata when fonts load</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin:12px 0 0;font-size:0.875rem;">
+        Nabz never shares waitlist emails with marketers and does not store submitted emails in this
+        repository or in its local market-data SQLite database.
+      </p>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">4. Retention, your rights &amp; data deletion</h2>
+      <p>
+        Waitlist submissions remain in the project owner's Formspree account and email inbox only
+        until the waitlist closes or you ask for removal. You may request access to, correction of,
+        or permanent deletion of your submitted email at any time:
+      </p>
+      <ul>
+        <li>Email <a href="mailto:muhammad.kamal.hq@gmail.com?subject=Nabz%20Data%20Deletion%20Request" class="text-teal"><strong>muhammad.kamal.hq@gmail.com</strong></a> with the subject <code>Nabz Data Deletion Request</code> from the email address you submitted.</li>
+        <li>Requests are processed and confirmed within <strong>30 days</strong> by removing the entry from Formspree and the owner's inbox.</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">5. Children's privacy &amp; contact</h2>
+      <p>
+        Nabz is intended for university students and adult finance learners, not children under 13.
+        If you believe a child under 13 submitted an email address, contact
+        <a href="mailto:muhammad.kamal.hq@gmail.com" class="text-teal"><strong>muhammad.kamal.hq@gmail.com</strong></a>
+        and it will be removed promptly.
+      </p>
+      <p class="muted" style="margin-bottom:0;font-size:0.875rem;">
+        Privacy contact: <a href="mailto:muhammad.kamal.hq@gmail.com" class="text-teal">muhammad.kamal.hq@gmail.com</a>
+      </p>
+    </article>
+  </div>
+</div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <a class="brand-logo brand-logo--mono" href="../index.html" aria-label="Nabz home">
+          <span class="brand-wordmark">nabz</span>
+          <svg class="brand-pulse" width="76" height="12" viewBox="0 0 78 13" fill="none" aria-hidden="true">
+            <path d="M1 8h39l4-3 4 6 5-10 4 7h19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="../methodology/index.html">Methodology</a>
+          <a href="../about/index.html">About</a>
+          <a href="../briefs/index.html">Daily Briefs</a>
+          <a href="../screener/index.html">Screener</a>
+          <a href="../dm-plan/index.html">DM Plan</a>
+          <a href="../privacy/index.html">Privacy</a>
+          <a href="../terms/index.html">Terms</a>
+        </nav>
+      </div>
+      <div class="disclaimer-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:2px" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/>
+        </svg>
+        <span>Educational information only. Not investment advice. Not a credit rating.</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="waitlist-dialog" class="waitlist-dialog" aria-labelledby="waitlist-title">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+      <span class="eyebrow">Early access</span>
+      <button type="button" class="mobile-menu-btn" style="display:grid;" aria-label="Close waitlist" data-close-waitlist>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="m6 6 12 12M6 18 18 6"/>
+        </svg>
+      </button>
+    </div>
+    <h2 id="waitlist-title" class="font-serif" style="margin:10px 0 8px;font-size:2rem;line-height:1.1;">Join the waitlist.</h2>
+    <div id="waitlist-done" hidden role="status">
+      <p id="waitlist-done-text" class="muted" style="font-size:0.9375rem;"></p>
+      <button type="button" class="btn btn-primary" data-close-waitlist>Back to Nabz</button>
+    </div>
+    <form id="waitlist-form" action="https://formspree.io/f/mpprozyr" method="post" style="display:grid;gap:14px;margin-top:10px;">
+      <p class="muted" style="margin:0;font-size:0.875rem;">
+        
+        Join the waitlist for upcoming study packs and future WhatsApp Channel alerts. Live daily briefs are already published on the site after market close.
+        
+      </p>
+      <label style="font-size:0.875rem;font-weight:500;">Email address
+        <input type="email" name="email" required placeholder="you@university.edu.pk" class="field field-block">
+      </label>
+      <label style="font-size:0.875rem;font-weight:500;">Plan
+        <select id="waitlist-tier-select" name="tier" class="field field-block">
+          
+          <option value="Free">Free</option>
+          
+          <option value="Student">Student</option>
+          
+          <option value="Pro">Pro</option>
+          
+        </select>
+      </label>
+      <input type="hidden" name="source" value="nabz-waitlist">
+      <input type="hidden" name="_subject" value="Nabz Waitlist Signup">
+      <p id="waitlist-error" hidden role="alert" style="margin:0;font-size:0.85rem;color:var(--color-down-text);"></p>
+      <button type="submit" class="btn btn-primary">
+        Join waitlist
+      </button>
+    </form>
+  </dialog>
+
+  <script src="../assets/site.js" defer></script>
+</body>
+</html>

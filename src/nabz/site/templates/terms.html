@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap page-shell">
+  <span class="eyebrow">Compliance</span>
+  <h1 class="page-title">Terms of service.</h1>
+  <p class="page-desc">
+    Effective date: <strong>2026-12-23</strong> · Plain-language terms governing use of the Nabz
+    educational website and daily market briefs. This page is an informational template, not legal advice.
+  </p>
+
+  <div class="page-body grid" style="gap:20px;">
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">1. Educational purpose only</h2>
+      <p>
+        <strong>{{ disclaimer }}</strong> Nothing published on Nabz — including daily briefs,
+        financial-health scores, descriptive bands (Healthy, Mixed, Stretched, Insufficient Data),
+        glossary terms, charts, or promotional videos — constitutes financial, tax, legal, or
+        investment advice, or a solicitation to enter into any securities transaction.
+      </p>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">2. "As-is" service &amp; limitation of liability</h2>
+      <p>
+        Nabz is provided on an <strong>"as-is" and "as-available"</strong> basis without warranties
+        of any kind, express or implied, including accuracy, completeness, timeliness, or fitness
+        for a particular purpose. Market prices, financial filings, and automated summaries may
+        contain delays, omissions, or upstream portal changes. To the fullest extent permitted by
+        applicable law, Nabz and its maintainers are not liable for any direct, indirect, or
+        consequential loss arising from use of this website or reliance on its content.
+      </p>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">3. Acceptable use</h2>
+      <ul>
+        <li>Do not use Nabz for unlawful activity, automated flooding, or attempting to disrupt hosting or form endpoints.</li>
+        <li>Do not misrepresent Nabz educational scores as official exchange publications, credit assessments, or licensed advisory reports.</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">4. Data sources, attribution &amp; licensing</h2>
+      <p>
+        End-of-day market prices and index levels reference publicly visible disclosures from the
+        Pakistan Stock Exchange (PSX) data portal (<code>dps.psx.com.pk</code>), and balance-sheet
+        inputs cite each company's published annual report. Nabz is an independent educational
+        project and is <strong>not affiliated with, endorsed by, or licensed as a real-time data
+        distributor by Pakistan Stock Exchange Limited</strong>. All third-party trademarks and
+        exchange data remain the property of their respective owners.
+      </p>
+      <p class="muted" style="margin-bottom:0;font-size:0.875rem;">
+        Open-source dependencies include Python, Jinja2, Pillow, Matplotlib, Requests, Beautiful Soup,
+        PyYAML, and python-dotenv under their respective permissive licenses.
+      </p>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">5. Updates &amp; contact</h2>
+      <p style="margin-bottom:0;">
+        These terms may be updated as features evolve. Questions or takedown notices can be sent to
+        <a href="mailto:muhammad.kamal.hq@gmail.com" class="text-teal"><strong>muhammad.kamal.hq@gmail.com</strong></a>.
+      </p>
+    </article>
+  </div>
+</div>
+{% endblock %}

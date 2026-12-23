@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="wrap page-shell">
+  <span class="eyebrow">Compliance</span>
+  <h1 class="page-title">Privacy policy.</h1>
+  <p class="page-desc">
+    Effective date: <strong>2026-12-23</strong> · Plain-language summary tailored strictly to what
+    Nabz actually runs. This page is an informational template, not legal advice.
+  </p>
+
+  <div class="page-body grid" style="gap:20px;">
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">1. No accounts, no login, no tracking cookies</h2>
+      <p>
+        Nabz has <strong>no user registration, no password login, and no payment processing</strong>.
+        Analytics are disabled by default (<code>ANALYTICS_ID</code> is unset) and Nabz sets zero
+        advertising or cross-site tracking cookies.
+      </p>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">2. What data is collected &amp; why</h2>
+      <ul>
+        <li><strong>Waitlist form (optional):</strong> If you choose to submit the waitlist modal, your <strong>email address</strong> and <strong>selected plan tier</strong> (Free, Student, or Pro) are collected solely to notify you about future study packs or WhatsApp Channel launches.</li>
+        <li><strong>Browser storage fallback:</strong> In self-hosted builds where no form endpoint is configured, the modal saves your entry only inside your own browser's <code>localStorage</code> (<code>nabz_waitlist_entry</code>) and sends nothing over the network. On the live Vercel deployment, submissions go directly to Formspree over HTTPS.</li>
+        <li><strong>Standard web requests:</strong> As with any website, basic connection metadata (such as IP address, browser type, and requested path) is processed briefly by hosting and font delivery providers to serve pages reliably and prevent abuse.</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">3. Third-party processors actually used</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Role</th>
+              <th>Data Received</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Formspree</strong> (<code>formspree.io</code>)</td>
+              <td>Waitlist form submission &amp; forwarding</td>
+              <td>Email address, selected plan, form metadata (<code>source=nabz-waitlist</code>)</td>
+            </tr>
+            <tr>
+              <td><strong>Vercel</strong> (<code>vercel.com</code>)</td>
+              <td>Static HTTPS hosting &amp; edge delivery</td>
+              <td>Standard HTTP request metadata (IP, User-Agent, path)</td>
+            </tr>
+            <tr>
+              <td><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>)</td>
+              <td>Web typography delivery</td>
+              <td>Standard HTTP request metadata when fonts load</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted" style="margin:12px 0 0;font-size:0.875rem;">
+        Nabz never shares waitlist emails with marketers and does not store submitted emails in this
+        repository or in its local market-data SQLite database.
+      </p>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">4. Retention, your rights &amp; data deletion</h2>
+      <p>
+        Waitlist submissions remain in the project owner's Formspree account and email inbox only
+        until the waitlist closes or you ask for removal. You may request access to, correction of,
+        or permanent deletion of your submitted email at any time:
+      </p>
+      <ul>
+        <li>Email <a href="mailto:muhammad.kamal.hq@gmail.com?subject=Nabz%20Data%20Deletion%20Request" class="text-teal"><strong>muhammad.kamal.hq@gmail.com</strong></a> with the subject <code>Nabz Data Deletion Request</code> from the email address you submitted.</li>
+        <li>Requests are processed and confirmed within <strong>30 days</strong> by removing the entry from Formspree and the owner's inbox.</li>
+      </ul>
+    </article>
+
+    <article class="panel">
+      <h2 class="font-serif" style="margin-top:0;">5. Children's privacy &amp; contact</h2>
+      <p>
+        Nabz is intended for university students and adult finance learners, not children under 13.
+        If you believe a child under 13 submitted an email address, contact
+        <a href="mailto:muhammad.kamal.hq@gmail.com" class="text-teal"><strong>muhammad.kamal.hq@gmail.com</strong></a>
+        and it will be removed promptly.
+      </p>
+      <p class="muted" style="margin-bottom:0;font-size:0.875rem;">
+        Privacy contact: <a href="mailto:muhammad.kamal.hq@gmail.com" class="text-teal">muhammad.kamal.hq@gmail.com</a>
+      </p>
+    </article>
+  </div>
+</div>
+{% endblock %}

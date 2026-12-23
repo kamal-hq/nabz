@@ -459,6 +459,32 @@ def build_site(
     )
     sitemap_urls.append(f"{base_url}/about/")
 
+    _write_html(
+        site_dir / "privacy" / "index.html",
+        env.get_template("privacy.html").render(
+            **base_ctx,
+            root_prefix="../",
+            nav_active="privacy",
+            page_title="Privacy Policy — Nabz",
+            meta_description="Privacy policy, third-party processors, and data deletion guide.",
+            meta_keywords=keywords.get("privacy", ""),
+        ),
+    )
+    sitemap_urls.append(f"{base_url}/privacy/")
+
+    _write_html(
+        site_dir / "terms" / "index.html",
+        env.get_template("terms.html").render(
+            **base_ctx,
+            root_prefix="../",
+            nav_active="terms",
+            page_title="Terms of Service — Nabz",
+            meta_description="Educational terms of service, disclaimers, and data attribution.",
+            meta_keywords=keywords.get("terms", ""),
+        ),
+    )
+    sitemap_urls.append(f"{base_url}/terms/")
+
     featured = next((c for c in company_cards if c["symbol"] == "LUCK"), None) or (
         company_cards[0] if company_cards else None
     )
