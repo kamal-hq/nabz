@@ -134,3 +134,43 @@ def test_parse_eod_and_company_financials() -> None:
     assert by_yr[2025]["net_profit"] == -5000.0
     assert by_yr[2024]["net_profit"] == 12500.0
     assert by_yr[2025]["total_equity"] is None
+
+
+def test_ssrf_guard_and_max_response_bytes(tmp_path: Path) -> None:
+    class BigResp:
+        def __init__(self, status_code: int, payload: bytes) -> None:
+            self.status_code = status_code
+            self.content = payload
+            self.text = payload.decode("utf-8", errors="replace")
+
+    class FakeSession:
+        def __init__(self) -> None:
+            self.headers: dict[str, str] = {}
+            self.calls: list[str] = []
+
+        def get(self, url: str, **kwargs: object) -> BigResp:
+            self.calls.append(url)
+            if url.endswith("/robots.txt"):
+                return BigResp(404, b"")
+            return BigResp(200, b"x" * 2048)
+
+    sess = FakeSession()
+    client = PoliteClient(
+        cache_dir=tmp_path / "raw",
+        min_interval_seconds=0.0,
+        max_response_bytes=1024,
+        session=sess,  # type: ignore[arg-type]
+    )
+    for bad_url in (
+        "http://169.254.169.254/latest/meta-data/",
+        "http://127.0.0.1:8000/",
+        "file:///etc/passwd",
+        "http://localhost/admin",
+    ):
+        res = client.get(bad_url)
+        assert not res.ok and res.error is not None
+    assert sess.calls == []
+
+    oversized = client.get("https://example.test/huge")
+    assert not oversized.ok
+    assert oversized.error == "Response exceeded max_response_bytes limit"

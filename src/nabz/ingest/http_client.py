@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
 import time
 from dataclasses import dataclass
@@ -60,16 +61,69 @@ class PoliteClient:
         user_agent: str = DEFAULT_USER_AGENT,
         min_interval_seconds: float = 1.05,
         timeout_seconds: float = 20.0,
+        max_response_bytes: int = 10 * 1024 * 1024,
+        allow_private_hosts: bool = False,
         session: requests.Session | None = None,
     ) -> None:
         self.cache_dir = cache_dir
         self.user_agent = user_agent
         self.min_interval_seconds = min_interval_seconds
         self.timeout_seconds = timeout_seconds
+        self.max_response_bytes = max_response_bytes
+        self.allow_private_hosts = allow_private_hosts
         self.session = session or requests.Session()
         self.session.headers.update({"User-Agent": self.user_agent})
         self._last_request_ts: float = 0.0
         self._robots_cache: dict[str, RobotFileParser | None] = {}
+
+    def _validate_url(self, url: str) -> str | None:
+        """Return an error reason if URL scheme or host violates SSRF guardrails."""
+        parsed = urlparse(url)
+        if parsed.scheme.lower() not in {"http", "https"}:
+            return f"Blocked unsupported URL scheme: {parsed.scheme or 'none'}"
+        host = (parsed.hostname or "").strip().lower()
+        if not host:
+            return "Blocked URL with empty host"
+        if self.allow_private_hosts:
+            return None
+        if host == "localhost" or host.endswith(".local") or host.endswith(".internal"):
+            return f"Blocked internal/local host: {host}"
+        try:
+            ip_obj = ipaddress.ip_address(host)
+        except ValueError:
+            return None
+        if (
+            ip_obj.is_private
+            or ip_obj.is_loopback
+            or ip_obj.is_link_local
+            or ip_obj.is_multicast
+            or ip_obj.is_reserved
+            or ip_obj.is_unspecified
+        ):
+            return f"Blocked non-public IP address: {host}"
+        return None
+
+    def _read_bounded_content(self, resp: object) -> tuple[bytes | None, str | None]:
+        """Read HTTP response bytes up to max_response_bytes."""
+        iter_fn = getattr(resp, "iter_content", None)
+        if callable(iter_fn):
+            chunks: list[bytes] = []
+            total = 0
+            for chunk in iter_fn(chunk_size=65536):
+                if not chunk:
+                    continue
+                total += len(chunk)
+                if total > self.max_response_bytes:
+                    close_fn = getattr(resp, "close", None)
+                    if callable(close_fn):
+                        close_fn()
+                    return None, "Response exceeded max_response_bytes limit"
+                chunks.append(chunk)
+            return b"".join(chunks), None
+        raw = getattr(resp, "content", b"")
+        if len(raw) > self.max_response_bytes:
+            return None, "Response exceeded max_response_bytes limit"
+        return raw, None
 
     def _throttle(self) -> None:
         now = time.monotonic()
@@ -100,15 +154,21 @@ class PoliteClient:
         else:
             try:
                 self._throttle()
-                resp = self.session.get(robots_url, timeout=self.timeout_seconds)
+                resp = self.session.get(
+                    robots_url, timeout=self.timeout_seconds, stream=True
+                )
+                content, size_err = self._read_bounded_content(resp)
+                if size_err or content is None:
+                    self._robots_cache[base_url] = None
+                    return None
                 body_path.parent.mkdir(parents=True, exist_ok=True)
-                body_path.write_bytes(resp.content)
+                body_path.write_bytes(content)
                 meta_path.write_text(
                     json.dumps({"url": robots_url, "status_code": resp.status_code}),
                     encoding="utf-8",
                 )
                 if resp.status_code == 200:
-                    robots_text = resp.text
+                    robots_text = content.decode("utf-8", errors="replace")
             except requests.RequestException:
                 self._robots_cache[base_url] = None
                 return None
@@ -137,7 +197,18 @@ class PoliteClient:
         use_cache: bool = True,
         headers: dict[str, str] | None = None,
     ) -> FetchResult:
-        """Fetch a URL politely, using disk cache if available."""
+        """Fetch a URL politely, enforcing SSRF guardrails, robots.txt, and size limits."""
+        url_err = self._validate_url(url)
+        if url_err:
+            return FetchResult(
+                url=url,
+                status_code=None,
+                content=None,
+                from_cache=False,
+                blocked_by_robots=False,
+                error=url_err,
+            )
+
         body_path, meta_path = self._cache_paths(url)
         if use_cache and body_path.exists() and meta_path.exists():
             meta = json.loads(meta_path.read_text(encoding="utf-8"))
@@ -163,9 +234,21 @@ class PoliteClient:
 
         try:
             self._throttle()
-            resp = self.session.get(url, headers=headers, timeout=self.timeout_seconds)
+            resp = self.session.get(
+                url, headers=headers, timeout=self.timeout_seconds, stream=True
+            )
+            content, size_err = self._read_bounded_content(resp)
+            if size_err or content is None:
+                return FetchResult(
+                    url=url,
+                    status_code=resp.status_code,
+                    content=None,
+                    from_cache=False,
+                    blocked_by_robots=False,
+                    error=size_err or "Empty response",
+                )
             body_path.parent.mkdir(parents=True, exist_ok=True)
-            body_path.write_bytes(resp.content)
+            body_path.write_bytes(content)
             meta_path.write_text(
                 json.dumps(
                     {
@@ -180,7 +263,7 @@ class PoliteClient:
             return FetchResult(
                 url=url,
                 status_code=resp.status_code,
-                content=resp.content,
+                content=content,
                 from_cache=False,
                 blocked_by_robots=False,
             )
