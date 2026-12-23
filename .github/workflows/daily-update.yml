@@ -5,6 +5,12 @@ on:
     # Mon-Fri at 12:30 UTC (5:30 PM PKT, after PSX close and EOD settlement)
     - cron: "30 12 * * 1-5"
   workflow_dispatch:
+    inputs:
+      force_email:
+        description: "Send test email for the latest brief even if no new PSX data was committed"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -139,36 +145,58 @@ jobs:
           echo "latest_date=${LATEST_DATE}" >> "$GITHUB_OUTPUT"
 
       - name: Send optional daily email digest to owner
-        if: steps.commit_data.outputs.changed == 'true'
+        if: steps.commit_data.outputs.changed == 'true' || inputs.force_email == true
         env:
           DIGEST_EMAIL: ${{ secrets.DIGEST_EMAIL }}
           SMTP_APP_PASSWORD: ${{ secrets.SMTP_APP_PASSWORD }}
           LATEST_DATE: ${{ steps.commit_data.outputs.latest_date }}
+          FORCE_EMAIL: ${{ inputs.force_email }}
+          DATA_CHANGED: ${{ steps.commit_data.outputs.changed }}
           NABZ_BASE_URL: ${{ vars.NABZ_BASE_URL || 'https://mfknbs-nabz.vercel.app' }}
         run: |
           python - <<'PY'
           import os
           import smtplib
+          import sys
           from email.message import EmailMessage
           from pathlib import Path
 
           recipient = os.getenv("DIGEST_EMAIL", "").strip()
           app_password = os.getenv("SMTP_APP_PASSWORD", "").strip()
           latest_date = os.getenv("LATEST_DATE", "").strip()
+          force_email = os.getenv("FORCE_EMAIL", "").strip().lower() == "true"
+          data_changed = os.getenv("DATA_CHANGED", "").strip().lower() == "true"
           base_url = os.getenv("NABZ_BASE_URL", "https://mfknbs-nabz.vercel.app").rstrip("/")
 
-          if not recipient or not app_password:
-              print("Email digest secrets not configured; skipping personal email.")
+          missing = []
+          if not recipient:
+              missing.append("DIGEST_EMAIL")
+          if not app_password:
+              missing.append("SMTP_APP_PASSWORD")
+          if missing:
+              msg_text = f"Email digest secrets not configured: {', '.join(missing)}"
+              if force_email:
+                  print(f"ERROR: {msg_text}", file=sys.stderr)
+                  raise SystemExit(1)
+              print(f"{msg_text}; skipping personal email.")
               raise SystemExit(0)
+
+          if not latest_date:
+              brief_files = sorted(Path("output/briefs").glob("*.txt"))
+              if not brief_files:
+                  print("No brief files found in output/briefs/; skipping personal email.")
+                  raise SystemExit(1 if force_email else 0)
+              latest_date = brief_files[-1].stem
 
           txt_path = Path(f"output/briefs/{latest_date}.txt")
           png_path = Path(f"output/briefs/{latest_date}.png")
           if not txt_path.exists():
               print(f"No brief text found for {latest_date}; skipping personal email.")
-              raise SystemExit(0)
+              raise SystemExit(1 if force_email else 0)
 
+          subject_prefix = "[TEST] " if (force_email and not data_changed) else ""
           msg = EmailMessage()
-          msg["Subject"] = f"Nabz Daily PSX Brief — {latest_date}"
+          msg["Subject"] = f"{subject_prefix}Nabz Daily PSX Brief — {latest_date}"
           msg["From"] = recipient
           msg["To"] = recipient
           body = txt_path.read_text(encoding="utf-8").strip()
