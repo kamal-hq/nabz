@@ -1,0 +1,83 @@
+{
+  "date": "2026-12-24",
+  "prev_date": "2026-12-23",
+  "kse100": {
+    "close": 167226.65,
+    "prev_close": 167471.17,
+    "pct_change": -0.15
+  },
+  "top_gainers": [
+    {
+      "symbol": "POL",
+      "name": "Pakistan Oilfields Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 702.34,
+      "pct_change": 1.94,
+      "volume": 414187
+    },
+    {
+      "symbol": "OGDC",
+      "name": "Oil & Gas Development Company Limited",
+      "sector": "OIL & GAS EXPLORATION COMPANIES",
+      "close": 279.12,
+      "pct_change": 0.74,
+      "volume": 2781458
+    },
+    {
+      "symbol": "EFERT",
+      "name": "Engro Fertilizers Limited",
+      "sector": "FERTILIZER",
+      "close": 224.02,
+      "pct_change": 0.67,
+      "volume": 766935
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 400.8,
+      "pct_change": -2.35,
+      "volume": 334394
+    },
+    {
+      "symbol": "BOP",
+      "name": "The Bank of Punjab",
+      "sector": "COMMERCIAL BANKS",
+      "close": 27.53,
+      "pct_change": -1.92,
+      "volume": 11900131
+    },
+    {
+      "symbol": "PTC",
+      "name": "Pakistan Telecommunication Company Ltd",
+      "sector": "TECHNOLOGY & COMMUNICATION",
+      "close": 40.29,
+      "pct_change": -1.4,
+      "volume": 1107670
+    }
+  ],
+  "best_sector": {
+    "sector": "OIL & GAS EXPLORATION COMPANIES",
+    "avg_pct_change": 0.52,
+    "count": 4
+  },
+  "worst_sector": {
+    "sector": "REFINERY",
+    "avg_pct_change": -1.85,
+    "count": 2
+  },
+  "unusual_volume": {
+    "symbol": "POL",
+    "volume": 414187,
+    "avg_20d_volume": 130284.0,
+    "ratio": 3.2
+  },
+  "term_of_the_day": {
+    "term": "Bonus Shares",
+    "definition": "Additional shares issued free of cash cost to existing shareholders by capitalizing retained reserves.",
+    "status": "reviewed"
+  },
+  "universe_covered": 30
+}

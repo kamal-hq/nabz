@@ -6,6 +6,19 @@
     <description>Educational post-close Pakistan Stock Exchange (PSX) summaries. Not investment advice. Not a credit rating.</description>
     <language>en-pk</language>
     <item>
+      <title>Nabz Daily PSX Brief — 2026-12-24</title>
+      <link>https://mfknbs-nabz.vercel.app/briefs/</link>
+      <guid isPermaLink="false">nabz-brief-2026-12-24</guid>
+      <description>Nabz PSX Brief - 2026-12-24
+KSE-100: 167,226.65 (-0.15%)
+Top gainers: POL +1.94% (414.2K), OGDC +0.74% (2.78M), EFERT +0.67% (766.9K)
+Top losers: NRL -2.35% (334.4K), BOP -1.92% (11.90M), PTC -1.40% (1.11M)
+Sectors: Oil &amp; Gas Exploration Companies +0.52%; Refinery -1.85%
+Volume spike: POL traded 3.2x 20d avg (414.2K)
+Term: Bonus Shares - Additional shares issued free of cash cost to existing shareholders by capitalizing retained reserves.
+Educational information only. Not investment advice. Not a credit rating.</description>
+    </item>
+    <item>
       <title>Nabz Daily PSX Brief — 2026-12-23</title>
       <link>https://mfknbs-nabz.vercel.app/briefs/</link>
       <guid isPermaLink="false">nabz-brief-2026-12-23</guid>
@@ -183,19 +196,6 @@ Top losers: UBL -10.00% (1.88M), MLCF -6.18% (39.48M), FCCL -5.40% (32.52M)
 Sectors: Inv. Banks / Inv. Cos. / Securities Cos. +1.81%; Cement -3.69%
 Volume spike: FCCL traded 3.7x 20d avg (32.52M)
 Term: Market Capitalization - Total rupee value of a company's listed shares calculated as share price multiplied by shares outstanding.
-Educational information only. Not investment advice. Not a credit rating.</description>
-    </item>
-    <item>
-      <title>Nabz Daily PSX Brief — 2026-12-03</title>
-      <link>https://mfknbs-nabz.vercel.app/briefs/</link>
-      <guid isPermaLink="false">nabz-brief-2026-12-03</guid>
-      <description>Nabz PSX Brief - 2026-12-03
-KSE-100: 174,242.79 (-1.61%)
-Top gainers: FCCL +3.20% (11.15M), MLCF +2.22% (14.93M), SYS +1.69% (2.62M)
-Top losers: UBL -10.00% (1.70M), BAFL -3.17% (7.91M), MCB -3.16% (327.6K)
-Sectors: Cement +1.78%; Commercial Banks -3.83%
-Volume spike: MEBL traded 4.5x 20d avg (3.16M)
-Term: Free Float - Shares of a listed company that are available for public trading rather than held by sponsors or government.
 Educational information only. Not investment advice. Not a credit rating.</description>
     </item>
   </channel>
