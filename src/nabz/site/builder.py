@@ -145,6 +145,16 @@ def build_site(
             if item.is_file():
                 shutil.copy2(item, videos_dst / item.name)
 
+    fonts_src = STATIC_DIR / "fonts"
+    if fonts_src.exists():
+        fonts_dst = site_dir / "assets" / "fonts"
+        fonts_dst.mkdir(parents=True, exist_ok=True)
+        for item in sorted(fonts_src.iterdir()):
+            if item.is_file() and (
+                item.suffix.lower() in {".woff2", ".woff"} or item.name == "OFL-LICENSE.txt"
+            ):
+                shutil.copy2(item, fonts_dst / item.name)
+
     # 2. Load DB data
     as_of = get_latest_as_of(db_path)
     with get_connection(db_path) as conn:

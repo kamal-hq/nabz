@@ -50,13 +50,13 @@ No real secrets were found anywhere in the working tree or full git history, and
 | Client-side waitlist form | **Yes** | Formspree AJAX endpoint `https://formspree.io/f/mpprozyr` (`src/nabz/site/builder.py:104`); `localStorage` fallback when unset (`src/nabz/site/templates/site.js:86`) |
 | External site fetching / scraping | **Yes** | Polite PSX EOD ingestion against `https://dps.psx.com.pk` (`src/nabz/ingest/psx.py:25`, `src/nabz/ingest/http_client.py`) |
 | Third-party APIs | **Yes (optional)** | Gemini REST API for optional brief rewording (`src/nabz/brief/llm.py:14-35`); optional Gmail SMTP digest in `.github/workflows/daily-update.yml` |
-| External web fonts | **Yes** | Google Fonts CSS `@import` (`src/nabz/site/templates/style.css.j2:1`) |
+| External web fonts | **No (self-hosted)** | Local Latin WOFF2 files in `src/nabz/site/static/fonts/` (`@font-face` in `src/nabz/site/templates/style.css.j2`) |
 
 ### Personal Data Flow Summary
 
 - **Collected:** Only what a visitor voluntarily types into the waitlist modal (name/email/optional note). No accounts, no passive analytics, no advertising cookies.
 - **Stored / Processed:** Sent client-side over HTTPS to Formspree (`formspree.io`), which forwards notifications to the owner's inbox (`muhammad.kamal.hq@gmail.com`). If self-hosted with no endpoint configured, entries stay strictly in the visitor's own browser `localStorage` (`src/nabz/site/templates/site.js:86`).
-- **Passive third-party disclosure:** Loading pages triggers browser requests to Vercel (static hosting logs) and Google Fonts (font CSS/files, disclosing visitor IP & user-agent to Google).
+- **Passive third-party disclosure:** Loading pages triggers browser requests to Vercel (static hosting logs) only. All web fonts are self-hosted from Nabz static assets, making zero requests to Google Fonts.
 - **Owner-only automation:** Optional daily digest emails are sent exclusively to the repository owner via GitHub Actions Secrets (`GMAIL_*`); no subscriber list is stored in the repo or database.
 
 ### Phase Status
@@ -87,7 +87,7 @@ No real secrets were found anywhere in the working tree or full git history, and
 | `SEC-06` | Low | `.env.example:5,11` | Example environment file contained concrete project values rather than generic blank/example placeholders. | **Fixed** (`c864a70`) | Inspect `.env.example`: `WAITLIST_FORM_ACTION=` is blank and `NABZ_BASE_URL=https://your-site.vercel.app`. |
 | `COMP-01` | Medium | `src/nabz/site/templates/base.html:66-67,91-92`, `src/nabz/site/templates/privacy.html`, `src/nabz/site/templates/terms.html` | Public site lacked a Privacy Policy, Terms of Service, third-party processor disclosure, and documented data deletion contact path. | **Fixed** (`eb28ed6`) | Open `/privacy/` and `/terms/` locally or on live site after deploy; verify both links appear in desktop footer and mobile nav, contact email is `muhammad.kamal.hq@gmail.com`, and effective date is `2026-12-23`. |
 | `COMP-02` | Medium | `src/nabz/ingest/psx.py:25` | PSX portal footer states market data feeds may not be redistributed without permission (`marketdatarequest@psx.com.pk`). Fine for private/academic educational MVP evaluation, but represents a Terms-of-Service risk if commercialized. | **Manual action** | Keep educational disclaimer prominent on all pages; contact PSX for a data licensing inquiry before launching any paid tier or commercial redistribution. |
-| `COMP-03` | Low | `src/nabz/site/templates/style.css.j2:1` | Google Fonts stylesheet is loaded from `fonts.googleapis.com`, disclosing visitor IP addresses and user-agents to Google. | **Manual action** (documented) | Disclosed honestly in `/privacy/`. Optional future improvement: self-host Barlow Condensed, Fraunces, IBM Plex Mono, and Inter under `site/assets/fonts/`. |
+| `COMP-03` | Low | `src/nabz/site/templates/style.css.j2`, `src/nabz/site/static/fonts/` | Google Fonts stylesheet previously loaded from `fonts.googleapis.com`, disclosing visitor IP addresses and user-agents to Google. | **Fixed** (self-hosted WOFF2) | Confirm zero `fonts.googleapis.com` / `fonts.gstatic.com` references in `site/assets/style.css`, 8 valid `wOF2` files copied to `site/assets/fonts/`, and `/privacy/` updated. |
 | `DEP-01` | Informational | `pyproject.toml:12-25` | `pip-audit` was not installed locally, so automated CVE lookup against Python dependencies could not be executed offline. Installed runtime versions checked manually: `beautifulsoup4==4.14.3`, `jinja2==3.1.6`, `matplotlib==3.10.8`, `pillow==12.1.1`, `python-dotenv==1.0.1`, `pyyaml==6.0.3`, `requests==2.34.2` (dev: `pytest==9.1.1`, `ruff==0.17.4`). | **Done** (GitHub Dependabot enabled) | Verify alerts remain active under `https://github.com/kamal-hq/nabz/security/dependabot`. (Optional later: run `pip-audit` in a clean venv if desired.) |
 | `UI-01` | Medium | `src/nabz/site/templates/style.css.j2:57-64,912-936` | Wide tables, code snippets, grids, and pill navs caused horizontal overflow on small mobile screens (~375px wide). | **Fixed** (`0acc916`) | Verified via single-origin 375px iframe check (`docScrollWidth=356 <= innerWidth=371` across `/`, `/dm-plan/`, `/companies/`, `/screener/`) and visual screenshot inspection. |
 
@@ -138,7 +138,7 @@ All commits are isolated on `security-compliance-audit` (branched from `main` at
      ```json
      {
        "key": "Content-Security-Policy-Report-Only",
-       "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formspree.io"
+       "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://formspree.io; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://formspree.io"
      }
      ```
    - Once you verify zero unexpected violations on `/`, `/companies/`, `/screener/`, `/briefs/`, `/dm-plan/`, `/privacy/`, and `/terms/` (including submitting a test waitlist entry), rename `Content-Security-Policy-Report-Only` to `Content-Security-Policy`.
@@ -164,8 +164,7 @@ All commits are isolated on `security-compliance-audit` (branched from `main` at
 
 ## 7. Items Deliberately Not Changed (and Why)
 
-- **Enforced Content-Security-Policy (`SEC-05`):** Left out of `vercel.json` to avoid silently breaking Google Fonts (`@import`), existing inline styles/scripts, or Formspree AJAX submissions. Provided a safe `Report-Only` rollout snippet in Section 5 instead.
-- **Google Fonts CDN `@import` (`COMP-03`):** Kept as-is to avoid bloating the repo with binary font files or changing typography/Lighthouse behavior mid-audit. Fully disclosed in `/privacy/`.
+- **Enforced Content-Security-Policy (`SEC-05`):** Left out of `vercel.json` to avoid silently breaking existing inline styles/scripts or Formspree AJAX submissions. Provided a safe `Report-Only` rollout snippet in Section 5 instead (now tightened to `font-src 'self'` after self-hosting fonts).
 - **PSX EOD Ingestion Source (`COMP-02`):** Left intact because replacing PSX ingestion would alter core product behavior and live daily updates. Guarded HTTP client against SSRF/oversized responses and documented ToS risk plainly.
 - **Public Waitlist Fallback in `site.js`:** Preserved `localStorage` fallback strictly for self-hosted builds without `WAITLIST_FORM_ACTION` so local demos keep working.
 - **No Auth / Cookie Banner / Account Deletion Flow Added:** Per audit scope rules, skipped because the app has zero user accounts, zero tracking cookies, and zero server-side user DB.
@@ -185,6 +184,6 @@ All commits are isolated on `security-compliance-audit` (branched from `main` at
 - [x] Complete Formspree Allowed Domains + spam protection configuration (completed & verified live by owner `2026-12-26`).
 - [x] Configure and verify automated daily email digest (Gmail App Password secrets added; verified live on scheduled `2026-12-24` run with text + PNG brief card attachment delivered).
 - [ ] Roll out `Content-Security-Policy-Report-Only` in Vercel preview, verify zero console reports, then promote to enforcing `Content-Security-Policy`.
-- [ ] Consider self-hosting the 4 Google Fonts locally to eliminate visitor IP disclosure to Google Fonts and boost privacy/offline resilience.
+- [x] Self-host the 4 Google Fonts locally as WOFF2 files (eliminates visitor IP disclosure to Google Fonts and boosts offline/caching resilience).
 - [ ] Add automated secret scanning (`gitleaks` GitHub Action) to CI workflow.
 - [ ] If transitioning Nabz from a class/portfolio project to a commercial service, obtain written PSX data licensing and review privacy/terms text with a qualified lawyer.

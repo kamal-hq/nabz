@@ -92,7 +92,7 @@
       <ul>
         <li><strong>Waitlist form (optional):</strong> If you choose to submit the waitlist modal, your <strong>email address</strong> and <strong>selected plan tier</strong> (Free, Student, or Pro) are collected solely to notify you about future study packs or WhatsApp Channel launches.</li>
         <li><strong>Browser storage fallback:</strong> In self-hosted builds where no form endpoint is configured, the modal saves your entry only inside your own browser's <code>localStorage</code> (<code>nabz_waitlist_entry</code>) and sends nothing over the network. On the live Vercel deployment, submissions go directly to Formspree over HTTPS.</li>
-        <li><strong>Standard web requests:</strong> As with any website, basic connection metadata (such as IP address, browser type, and requested path) is processed briefly by hosting and font delivery providers to serve pages reliably and prevent abuse.</li>
+        <li><strong>Standard web requests:</strong> As with any website, basic connection metadata (such as IP address, browser type, and requested path) is processed briefly by our static hosting provider to serve pages reliably and prevent abuse. Web fonts are self-hosted directly from Nabz static assets, so loading pages makes zero third-party font requests.</li>
       </ul>
     </article>
 
@@ -117,11 +117,6 @@
               <td><strong>Vercel</strong> (<code>vercel.com</code>)</td>
               <td>Static HTTPS hosting &amp; edge delivery</td>
               <td>Standard HTTP request metadata (IP, User-Agent, path)</td>
-            </tr>
-            <tr>
-              <td><strong>Google Fonts</strong> (<code>fonts.googleapis.com</code>)</td>
-              <td>Web typography delivery</td>
-              <td>Standard HTTP request metadata when fonts load</td>
             </tr>
           </tbody>
         </table>

@@ -1,0 +1,24 @@
+Self-Hosted Web Fonts — SIL Open Font License 1.1 Attribution
+==============================================================
+
+The WOFF2 web font files in this directory are self-hosted directly from Nabz
+static assets so visitor browsers make zero external requests to Google Fonts.
+
+Included font families (Latin subset):
+1. Barlow Condensed (weights 600, 700, 800)
+   Copyright (c) 2017 The Barlow Project Authors
+   License: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+
+2. Fraunces (variable optical size 9..144, weights 400–700)
+   Copyright (c) 2020 The Fraunces Project Authors
+   License: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+
+3. IBM Plex Mono (weights 400, 500, 600)
+   Copyright (c) 2017 IBM Corp.
+   License: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+
+4. Inter (variable, weights 400–700)
+   Copyright (c) 2020 The Inter Project Authors
+   License: SIL Open Font License, Version 1.1 (https://openfontlicense.org)
+
+Full license text: https://scripts.sil.org/OFL

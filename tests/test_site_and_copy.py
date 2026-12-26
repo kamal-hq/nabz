@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import csv
 import json
+import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
@@ -117,12 +118,20 @@ def test_build_site_generates_pages_seo_and_passes_lint(
         assert soup.find("main") is not None
         assert DISCLAIMER in soup.get_text(" ")
 
-    # Check CSS uses synced Figma design tokens
+    # Check CSS uses synced Figma design tokens and self-hosted WOFF2 fonts
     css_text = (site_dir / "assets" / "style.css").read_text(encoding="utf-8")
     assert "--color-paper: #F9FCFB;" in css_text
     assert "--color-pulse: #CB382F;" in css_text
     assert "--color-teal: #00664E;" in css_text
     assert "--color-marigold: #FFDB45;" in css_text
+    assert "fonts.googleapis.com" not in css_text
+    assert "fonts.gstatic.com" not in css_text
+    font_refs = re.findall(r"url\('\./fonts/([^']+\.woff2)'\)", css_text)
+    assert len(font_refs) >= 8
+    for fname in font_refs:
+        fpath = site_dir / "assets" / "fonts" / fname
+        assert fpath.exists(), f"Missing self-hosted font: {fpath}"
+        assert fpath.read_bytes()[:4] == b"wOF2", f"Invalid WOFF2 magic bytes: {fpath}"
 
     # Public-copy lint must pass cleanly
     violations = run_public_copy_lint(site_dir=site_dir, briefs_dir=briefs_dir)
