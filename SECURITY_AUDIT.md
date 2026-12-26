@@ -88,14 +88,14 @@ No real secrets were found anywhere in the working tree or full git history, and
 | `COMP-01` | Medium | `src/nabz/site/templates/base.html:66-67,91-92`, `src/nabz/site/templates/privacy.html`, `src/nabz/site/templates/terms.html` | Public site lacked a Privacy Policy, Terms of Service, third-party processor disclosure, and documented data deletion contact path. | **Fixed** (`eb28ed6`) | Open `/privacy/` and `/terms/` locally or on live site after deploy; verify both links appear in desktop footer and mobile nav, contact email is `muhammad.kamal.hq@gmail.com`, and effective date is `2026-12-23`. |
 | `COMP-02` | Medium | `src/nabz/ingest/psx.py:25` | PSX portal footer states market data feeds may not be redistributed without permission (`marketdatarequest@psx.com.pk`). Fine for private/academic educational MVP evaluation, but represents a Terms-of-Service risk if commercialized. | **Manual action** | Keep educational disclaimer prominent on all pages; contact PSX for a data licensing inquiry before launching any paid tier or commercial redistribution. |
 | `COMP-03` | Low | `src/nabz/site/templates/style.css.j2:1` | Google Fonts stylesheet is loaded from `fonts.googleapis.com`, disclosing visitor IP addresses and user-agents to Google. | **Manual action** (documented) | Disclosed honestly in `/privacy/`. Optional future improvement: self-host Barlow Condensed, Fraunces, IBM Plex Mono, and Inter under `site/assets/fonts/`. |
-| `DEP-01` | Informational | `pyproject.toml:12-25` | `pip-audit` was not installed locally, so automated CVE lookup against Python dependencies could not be executed offline. Installed runtime versions checked manually: `beautifulsoup4==4.14.3`, `jinja2==3.1.6`, `matplotlib==3.10.8`, `pillow==12.1.1`, `python-dotenv==1.0.1`, `pyyaml==6.0.3`, `requests==2.34.2` (dev: `pytest==9.1.1`, `ruff==0.17.4`). | **Manual action** | Run `pip install pip-audit && pip-audit` on an internet-connected environment and enable GitHub Dependabot alerts. |
+| `DEP-01` | Informational | `pyproject.toml:12-25` | `pip-audit` was not installed locally, so automated CVE lookup against Python dependencies could not be executed offline. Installed runtime versions checked manually: `beautifulsoup4==4.14.3`, `jinja2==3.1.6`, `matplotlib==3.10.8`, `pillow==12.1.1`, `python-dotenv==1.0.1`, `pyyaml==6.0.3`, `requests==2.34.2` (dev: `pytest==9.1.1`, `ruff==0.17.4`). | **Done** (GitHub Dependabot enabled) | Verify alerts remain active under `https://github.com/kamal-hq/nabz/security/dependabot`. (Optional later: run `pip-audit` in a clean venv if desired.) |
 | `UI-01` | Medium | `src/nabz/site/templates/style.css.j2:57-64,912-936` | Wide tables, code snippets, grids, and pill navs caused horizontal overflow on small mobile screens (~375px wide). | **Fixed** (`0acc916`) | Verified via single-origin 375px iframe check (`docScrollWidth=356 <= innerWidth=371` across `/`, `/dm-plan/`, `/companies/`, `/screener/`) and visual screenshot inspection. |
 
 ### Suspected Issues (Require Owner Dashboard Verification)
 
 | ID | Severity | Location | Issue | Status | How to verify |
 |---|---|---|---|---|---|
-| `COMP-04` | Low | `src/nabz/site/builder.py:104` (external Formspree dashboard) | Cannot verify from repo alone whether Formspree **Allowed Domains** restriction and spam protection (honeypot/filtering) are enabled on form `mpprozyr`. | **Manual action** | Check Formspree Dashboard → Form `mpprozyr` → Settings → Restrict to Allowed Domains. |
+| `COMP-04` | Low | `src/nabz/site/builder.py:104` (external Formspree dashboard) | Cannot verify from repo alone whether Formspree **Allowed Domains** restriction and spam protection (honeypot/filtering) are enabled on form `mpprozyr`. | **Done** (owner confirmed) | Formspree dashboard configured and live form submission confirmed working by owner (`2026-12-26`). |
 
 ---
 
@@ -181,8 +181,9 @@ All commits are isolated on `security-compliance-audit` (branched from `main` at
 - Local offline environment lacked `gitleaks` and `pip-audit`; regex/history scan found zero secrets, but periodic automated scanning is still best practice.
 
 **30-Day Follow-Up Checklist:**
-- [ ] Run `pip-audit` and enable GitHub Dependabot alerts.
-- [ ] Complete Formspree Allowed Domains + spam protection configuration.
+- [x] Enable GitHub Dependabot alerts (completed by owner `2026-12-26`; local `pip-audit` optional later in a clean venv).
+- [x] Complete Formspree Allowed Domains + spam protection configuration (completed & verified live by owner `2026-12-26`).
+- [x] Configure and verify automated daily email digest (Gmail App Password secrets added; verified live on scheduled `2026-12-24` run with text + PNG brief card attachment delivered).
 - [ ] Roll out `Content-Security-Policy-Report-Only` in Vercel preview, verify zero console reports, then promote to enforcing `Content-Security-Policy`.
 - [ ] Consider self-hosting the 4 Google Fonts locally to eliminate visitor IP disclosure to Google Fonts and boost privacy/offline resilience.
 - [ ] Add automated secret scanning (`gitleaks` GitHub Action) to CI workflow.
