@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-28",
+  "prev_date": "2026-12-24",
+  "kse100": {
+    "close": 166739.28,
+    "prev_close": 167226.65,
+    "pct_change": -0.29
+  },
+  "top_gainers": [
+    {
+      "symbol": "MCB",
+      "name": "MCB Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 387.98,
+      "pct_change": 0.79,
+      "volume": 98778
+    },
+    {
+      "symbol": "HUBC",
+      "name": "The Hub Power Company Limited",
+      "sector": "POWER GENERATION & DISTRIBUTION",
+      "close": 208.52,
+      "pct_change": 0.59,
+      "volume": 998204
+    },
+    {
+      "symbol": "UBL",
+      "name": "United Bank Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 296.0,
+      "pct_change": 0.44,
+      "volume": 843100
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "SEARL",
+      "name": "The Searle Company Limited",
+      "sector": "PHARMACEUTICALS",
+      "close": 71.66,
+      "pct_change": -2.13,
+      "volume": 594571
+    },
+    {
+      "symbol": "SAZEW",
+      "name": "Sazgar Engineering Works Limited",
+      "sector": "AUTOMOBILE ASSEMBLER",
+      "close": 1239.52,
+      "pct_change": -1.68,
+      "volume": 60230
+    },
+    {
+      "symbol": "PAEL",
+      "name": "Pak Elektron Limited",
+      "sector": "CABLE & ELECTRICAL GOODS",
+      "close": 27.8,
+      "pct_change": -1.59,
+      "volume": 2749277
+    }
+  ],
+  "best_sector": {
+    "sector": "POWER GENERATION & DISTRIBUTION",
+    "avg_pct_change": 0.39,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "PHARMACEUTICALS",
+    "avg_pct_change": -2.13,
+    "count": 1
+  },
+  "unusual_volume": null,
+  "term_of_the_day": {
+    "term": "Annual General Meeting",
+    "definition": "Yearly statutory gathering where shareholders review audited accounts and approve dividends.",
+    "status": "reviewed"
+  },
+  "universe_covered": 30
+}
