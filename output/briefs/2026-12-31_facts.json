@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-31",
+  "prev_date": "2026-12-30",
+  "kse100": {
+    "close": 168254.74,
+    "prev_close": 167060.83,
+    "pct_change": 0.71
+  },
+  "top_gainers": [
+    {
+      "symbol": "NRL",
+      "name": "National Refinery Limited",
+      "sector": "REFINERY",
+      "close": 405.69,
+      "pct_change": 4.17,
+      "volume": 829019
+    },
+    {
+      "symbol": "ATRL",
+      "name": "Attock Refinery Limited",
+      "sector": "REFINERY",
+      "close": 861.88,
+      "pct_change": 4.0,
+      "volume": 586576
+    },
+    {
+      "symbol": "SEARL",
+      "name": "The Searle Company Limited",
+      "sector": "PHARMACEUTICALS",
+      "close": 73.84,
+      "pct_change": 2.53,
+      "volume": 860727
+    }
+  ],
+  "top_losers": [
+    {
+      "symbol": "SAZEW",
+      "name": "Sazgar Engineering Works Limited",
+      "sector": "AUTOMOBILE ASSEMBLER",
+      "close": 1239.28,
+      "pct_change": -0.54,
+      "volume": 90640
+    },
+    {
+      "symbol": "FCCL",
+      "name": "Fauji Cement Company Limited",
+      "sector": "CEMENT",
+      "close": 57.4,
+      "pct_change": -0.5,
+      "volume": 1550014
+    },
+    {
+      "symbol": "BAFL",
+      "name": "Bank Alfalah Limited",
+      "sector": "COMMERCIAL BANKS",
+      "close": 58.21,
+      "pct_change": -0.43,
+      "volume": 831461
+    }
+  ],
+  "best_sector": {
+    "sector": "REFINERY",
+    "avg_pct_change": 4.08,
+    "count": 2
+  },
+  "worst_sector": {
+    "sector": "AUTOMOBILE ASSEMBLER",
+    "avg_pct_change": -0.54,
+    "count": 1
+  },
+  "unusual_volume": null,
+  "term_of_the_day": {
+    "term": "Return on Equity",
+    "definition": "Net profit divided by average shareholders equity measuring how efficiently a business earns on owner capital.",
+    "status": "reviewed"
+  },
+  "universe_covered": 30
+}
